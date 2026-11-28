@@ -21,11 +21,11 @@ const HOW_FAQ = [
   },
   {
     question: "How long is a typical coaching session?",
-    answer: "Sessions are designed to be 30 minutes. Long enough to make real progress, short enough to fit after school. Your child can do more if they want to: the session doesn't end at 30 minutes, but the coach is designed to deliver meaningful practice in that time.",
+    answer: "Long enough to work properly on a skill, short enough to fit after school. Your child can stop and pick up where they left off, so a session never has to happen in one sitting.",
   },
   {
     question: "How often should my child practise?",
-    answer: "4 sessions per week is the target. The adaptive model gets better the more your child practises: more data means better question selection. But even 2 sessions per week will show progress over a term.",
+    answer: "Whatever fits your family. Little and often works better than one long sitting, and the practice adapts the more your child does, because every answer tells the coach more about what to work on next.",
   },
   {
     question: "What does the Friday parent email include?",
@@ -50,7 +50,7 @@ export default function HowItWorks() {
     <PageLayout>
       <SEO
         title="How ClassUp works, free diagnostic, adaptive coaching, weekly report"
-        description="ClassUp starts with a free 30-minute diagnostic that maps your child's exact gaps. Then Luna or Leo works on those gaps every session, four times a week."
+        description="ClassUp starts with a free 30-minute diagnostic that maps your child's exact gaps. Then Luna or Leo works on those gaps, every session."
         canonicalPath="/how-it-works"
       />
       <section className="cu-section" style={{ paddingTop: 32 }}>
@@ -188,29 +188,29 @@ export default function HowItWorks() {
           {/* TYPICAL WEEK */}
           <div className="cu-eyebrow mb-4">WHAT A TYPICAL WEEK LOOKS LIKE</div>
           <h2 className="cu-h2 mb-6">
-            30 minutes, four times a week.{" "}
-            <em className="cu-italic-accent">That's the target.</em>
+            Little and often.{" "}
+            <em className="cu-italic-accent">On your schedule.</em>
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginBottom: 24 }} className="week-grid">
             {[
               {
                 day: "Monday",
-                task: "30-min session",
+                task: "Practice session",
                 detail: "Coach picks up from last week. Works on the specific skill that needs the most attention.",
                 color: "#EAF3DE",
                 textColor: "#4A7515",
               },
               {
                 day: "Tuesday",
-                task: "30-min session",
+                task: "Practice session",
                 detail: "Different domain. Continues from Monday's gaps.",
                 color: "#FAEEDA",
                 textColor: "#B36B0A",
               },
               {
                 day: "Wednesday",
-                task: "30-min session",
-                detail: "Coach continues from Tuesday. If Monday's skill is now solid, moves to the next gap.",
+                task: "Rest day",
+                detail: "Rest is part of learning. Next session, the coach picks up where Tuesday left off.",
                 color: "#EEEDFE",
                 textColor: "#534AB7",
               },
@@ -226,7 +226,7 @@ export default function HowItWorks() {
             {[
               {
                 day: "Thursday",
-                task: "30-min session",
+                task: "Practice session",
                 detail: "Final session of the week. Light review + new questions on the next gap.",
                 color: "#F5F2EC",
                 textColor: "#444",
@@ -257,9 +257,8 @@ export default function HowItWorks() {
           {/* Two hours rationale */}
           <div style={{ background: "#F5F2EC", borderRadius: 16, padding: "20px 28px", marginBottom: 48, borderLeft: "4px solid #7F77DD" }}>
             <p style={{ fontSize: 15, color: "#333", lineHeight: 1.75, margin: 0, fontStyle: "italic" }}>
-              "Two hours a week. That is the realistic effort. Less than that and you should expect awareness,
-              not improvement. More than that and the diminishing returns kick in for most Year 5 and Year 7
-              children. Two hours, well-targeted by the diagnostic, is the sweet spot."
+              "A few focused sessions a week beats one long cram. The diagnostic decides what to work on, so
+              your child's time goes on the skills that actually need it, not the ones they already have."
             </p>
           </div>
 

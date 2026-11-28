@@ -118,7 +118,7 @@ export function BlogPostWhyWeBuilt() {
         <h2>What we built instead</h2>
         <p>ClassUp starts with a free 30-minute diagnostic that maps your child's performance across three NAPLAN domains: <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link>, <Link href="/naplan-year-5-reading" style={{ color: "#7F77DD", fontWeight: 600 }}>Reading</Link>, and Language Conventions. The diagnostic does not just score them. It identifies the specific sub-skills that are weak, so the coaching that follows is targeted from the first session.</p>
         <p>After the diagnostic, your child is matched with a coach, either Luna or Leo, who works on exactly those gaps. Not a fixed curriculum. Not a worksheet. A coach who gives a different question on the same skill until it is solid, and who explains the specific reasoning error, not just "incorrect".</p>
-        <p>The sessions are 30 minutes, four times a week. That is two hours of targeted practice per week, which is enough to produce measurable improvement in eight to twelve weeks if the gaps are specific and the practice is consistent.</p>
+        <p>Sessions are short and fit around family life. What matters is that the practice is aimed at the right skills, so every session counts.</p>
 
         <h2>The principle we build by</h2>
         <p>Every product decision at ClassUp goes through one filter: is this good enough for Kavya?</p>
@@ -126,7 +126,7 @@ export function BlogPostWhyWeBuilt() {
         <p>The diagnostic is free because we wanted every family to be able to see where their child actually stands, not just the families who can afford a private tutor. The coaching is $59 per month because that is what it costs to build and maintain something that actually works at this level of specificity.</p>
 
         <h3>A note on what ClassUp is not</h3>
-        <p>ClassUp is not a replacement for school. It is not a guarantee of a particular band score. It is a targeted preparation tool for children in <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> who have specific, identifiable gaps in the skills NAPLAN tests. If your child's gaps are different from what NAPLAN covers, ClassUp is not the right tool. But if they are preparing for NAPLAN and you want to know exactly where to focus, this is what we built it for.</p>
+        <p>ClassUp is not a replacement for school. It is not a guarantee of a particular NAPLAN result. It is a targeted preparation tool for children in <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> who have specific, identifiable gaps in the skills NAPLAN tests. If your child's gaps are different from what NAPLAN covers, ClassUp is not the right tool. But if they are preparing for NAPLAN and you want to know exactly where to focus, this is what we built it for.</p>
         <p>Kavya is our quality standard. She is also our most honest critic.</p>
         <InPostCTA />
       </div>
@@ -1017,7 +1017,7 @@ export function BlogPostLunaVsLeo() {
 
         <h2>The honest answer</h2>
         <p>The coach matters less than the consistency of practice. Both Luna and Leo are effective. The research on skill acquisition is clear that the most important variable is not the style of instruction but the frequency and quality of practice.</p>
-        <p>The best coach is the one your child will actually show up for, four times a week, for the eight to twelve weeks before NAPLAN. Read more about <Link href="/coaches/luna" style={{ color: "#7F77DD", fontWeight: 600 }}>Luna</Link> and <Link href="/coaches/leo" style={{ color: "#7F77DD", fontWeight: 600 }}>Leo</Link> on their coach pages.</p>
+        <p>The best coach is the one your child will actually want to show up for. Read more about <Link href="/coaches/luna" style={{ color: "#7F77DD", fontWeight: 600 }}>Luna</Link> and <Link href="/coaches/leo" style={{ color: "#7F77DD", fontWeight: 600 }}>Leo</Link> on their coach pages.</p>
         <p>If your child is indifferent between the two, start with Luna. If they find her too slow after a week, switch to Leo. The goal is to find the environment where your child does their best work, and then to make sure they show up to it consistently.</p>
         <InPostCTA />
       </div>
@@ -1071,7 +1071,7 @@ export function BlogPostNAPLANAnxiety() {
 
         <h3>Preparation, started early</h3>
         <p>The most effective way to reduce NAPLAN anxiety is genuine preparation, started well before the test. Children who feel prepared are less anxious. This is not a circular argument: it reflects the well-established relationship between competence and confidence. A child who has practised <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link> questions until they are automatic will not feel anxious about a numeracy question on the test. A child who has never practised them will.</p>
-        <p>The key word is "early". Preparation that starts in Term 1 for a March test gives eight to twelve weeks of consistent practice, which is enough time to close most specific skill gaps. Preparation that starts in the week before the test is too late to build competence and too late to reduce anxiety.</p>
+        <p>The key word is "early". Preparation that starts in Term 1 for a March test gives your child time for steady, unhurried practice on the specific skills that need it. Preparation that starts in the week before the test is too late to build competence and too late to reduce anxiety.</p>
 
         <h3>Normalising mistakes during practice</h3>
         <p>Children who are afraid of making mistakes are more anxious and learn less efficiently. If your child's practice sessions at home involve frustration when they get something wrong, that frustration is teaching them that mistakes are bad, which increases anxiety and reduces the willingness to attempt difficult questions.</p>
@@ -1205,7 +1205,7 @@ export function BlogPostReadingCatchup() {
         </ul>
 
         <h2>How long does it take</h2>
-        <p>Comprehension gaps at this age typically close in two to four school terms with consistent, targeted practice. The key word is consistent: fifteen to twenty minutes of focused reading with discussion three or four times a week produces more improvement than an hour of silent reading once a week.</p>
+        <p>Reading comprehension builds gradually, over terms rather than weeks. The key word is consistent: fifteen to twenty minutes of focused reading with discussion three or four times a week produces more improvement than an hour of silent reading once a week.</p>
         <p>The goal is not to make your child love reading, though that sometimes happens. The goal is to give them the tools to understand what they read, which is a skill they will use in every subject for the rest of their education.</p>
         <InPostCTA />
       </div>

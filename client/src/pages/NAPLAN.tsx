@@ -14,7 +14,7 @@ const NAPLAN_DOMAINS = [
   {
     title: "Numeracy",
     href: "/naplan-year-5-numeracy",
-    desc: "Number, algebra, measurement, space, statistics, and probability. The largest domain by question count. Non-calculator throughout.",
+    desc: "Number, algebra, measurement, space, statistics, and probability. The largest domain by question count. No calculator at Year 5; Years 7 and 9 open with a short non-calculator section before an on-screen calculator unlocks.",
     color: "#EEEDFE",
     textColor: "#534AB7",
     pill: "#7F77DD",

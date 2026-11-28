@@ -174,9 +174,10 @@ export default function Methodology() {
                   mistakes are different.
                 </p>
                 <p className="cu-body-card">
-                  The question bank currently contains over 800 questions across all four NAPLAN domains,
-                  mapped to ACARA codes. We add new questions every month. The bank is large enough that
-                  a child who practises four times a week for a full term will not see the same question twice.
+                  Every question is written for Year 5 or Year 7 across Numeracy, Reading and Language
+                  Conventions, mapped to ACARA codes, and checked before it reaches a child. We add new
+                  questions every month, and the practice engine spaces repeats out so a question only
+                  comes back once your child has had time to forget the answer.
                 </p>
               </div>
             </div>
@@ -241,8 +242,8 @@ export default function Methodology() {
                 textColor: "#534AB7",
               },
               {
-                title: "We don't guarantee band scores",
-                body: "No preparation tool can guarantee a specific NAPLAN band. What we can say: children who use ClassUp consistently for 6-8 weeks before NAPLAN close measurable gaps in the skills tested. The diagnostic measures this before and after.",
+                title: "We don't guarantee results",
+                body: "No preparation tool can honestly guarantee a NAPLAN result, and we won't pretend to. What we do promise: a clear picture of your child's skills, practice aimed at the gaps, and reports that tell you what is improving and what still needs work.",
                 color: "#EAF3DE",
                 textColor: "#4A7515",
               },
