@@ -205,7 +205,7 @@ export default function NAPLANYear9() {
               <p className="cu-body-card mb-4">
                 Here is a real Year 9 NAPLAN numeracy question. This is the level of reasoning expected in the test.
               </p>
-              <SampleQuestionCard question={SAMPLE_4} />
+              <SampleQuestionCard sample={SAMPLE_4} />
 
               {/* FAQ */}
               <h2 className="cu-h2-card mb-3" style={{ marginTop: 48 }}>

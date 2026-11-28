@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch, useLocation, Redirect } from "wouter";
+import { Route, Switch, useLocation, Redirect, Router as WouterRouter } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
@@ -138,14 +138,22 @@ function Router() {
     </>  );
 }
 
-function App() {
+interface AppProps {
+  /** Set only by the build-time prerender (entry-server.tsx). */
+  ssrPath?: string;
+  helmetContext?: object;
+}
+
+function App({ ssrPath, helmetContext }: AppProps = {}) {
   return (
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <WouterRouter ssrPath={ssrPath}>
+            <Router />
+          </WouterRouter>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
