@@ -1274,3 +1274,179 @@ export function BlogPostYear7MathsShock() {
     </BlogLayout>
   );
 }
+
+
+// ============================================================
+// POST: Summer holidays before NAPLAN (Nov 2026)
+// ============================================================
+
+const BLOG_SUMMER_FAQ = [
+  {
+    question: "Should my child do NAPLAN practice over the summer holidays?",
+    answer:
+      "A little, yes, but rest comes first. NAPLAN 2027 starts on Wednesday 10 March, only a few weeks into Term 1, so the holidays are a useful window. Short, light sessions a few times a week are plenty. Long daily drilling over summer tends to backfire.",
+  },
+  {
+    question: "When should we start preparing for NAPLAN 2027?",
+    answer:
+      "Late in the holidays is a good time to get a clear picture of where your child stands, so Term 1 is spent on the right skills. Starting with a diagnostic rather than a stack of practice papers means you know what to focus on before school is back.",
+  },
+  {
+    question: "What should a Year 5 or Year 7 child practise over summer?",
+    answer:
+      "Whatever their actual gaps are. For many Year 5 children that's fractions, multi-step word problems and spelling patterns. For many Year 7 children it's inference in longer texts, ratio and early algebra. A diagnostic tells you which applies to your child.",
+  },
+  {
+    question: "How much practice is too much in the holidays?",
+    answer:
+      "If your child is dreading it, it's too much. Holidays are for recharging. A few short sessions a week, mixed with plenty of reading for fun and everyday maths, keeps skills warm without burning goodwill before the school year starts.",
+  },
+  {
+    question: "Is ClassUp free over the summer holidays?",
+    answer:
+      "Yes, for invited families. ClassUp's summer holiday program is free until 28 February 2027 and covers Year 5 and Year 7 Numeracy, Reading and Language Conventions. Places are by invitation, and no credit card is needed.",
+  },
+];
+
+const BLOG_SUMMER_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Summer holidays before NAPLAN: a calm plan for Year 5 and Year 7",
+    description:
+      "How to use the summer holidays before NAPLAN 2027 well: rest first, a clear picture of your child's skills, and short practice that feels good.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://classup.com.au/blog/summer-holiday-naplan-practice",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_SUMMER_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostSummerHolidayNaplan() {
+  const post = BLOG_POSTS.find((p) => p.slug === "summer-holiday-naplan-practice")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="Summer Holiday NAPLAN Practice: A Calm Plan for Year 5 & 7 | ClassUp"
+        description="How to use the summer holidays before NAPLAN 2027 well: rest first, a clear picture of your child's skills, and short practice that feels good."
+        canonicalPath="/blog/summer-holiday-naplan-practice"
+        schemaMarkup={BLOG_SUMMER_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Here's the thing about NAPLAN 2027: it starts on Wednesday 10 March, only a few weeks into Term 1. By the time
+          school is back and everyone has found their new classroom, the test is close. That makes the summer holidays the
+          one long, unhurried stretch you get before it. Used well, it can take a lot of the stress out of March. Used badly,
+          it becomes a boot camp nobody enjoys. Here's a calm plan for families with a child heading into Year 5 or Year 7.
+        </p>
+
+        <h2>Step one: actually rest</h2>
+        <p>
+          Start with the holiday. Children who come into Term 1 rested learn faster than children who spent January doing
+          worksheets they resented. The first week or two after school finishes should have no NAPLAN in it at all. Beach,
+          cricket, cousins, books, boredom. All of it counts.
+        </p>
+
+        <h2>Step two: find out where your child really stands</h2>
+        <p>
+          The biggest waste of holiday time is practising things your child can already do. A pile of practice papers will tell
+          you they got 7 out of 10. It won't tell you whether the three misses were fractions, a misread question or a
+          spelling pattern, and those need very different help.
+        </p>
+        <p>
+          So before any practice, get a clear picture. That's what ClassUp's diagnostic is for: about 30 minutes across
+          Numeracy, Reading and Language Conventions, pitched so your child feels capable rather than examined, with an honest
+          report that names real strengths and real gaps in plain English. Late January is a lovely time to do it: holiday
+          brains are rested, and you still have the run into Term 1 to act on what you learn.
+        </p>
+
+        <h2>Step three: little and often, on the right skills</h2>
+        <p>Once you know the gaps, keep practice short and specific. A few sessions a week is plenty in the holidays.</p>
+        <ul>
+          <li>
+            <strong>Heading into Year 5:</strong> fractions and decimals, multi-step word problems, unit conversions, and the
+            spelling patterns that trip up 9 and 10 year olds. See our{" "}
+            <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN guide</Link> for the full picture.
+          </li>
+          <li>
+            <strong>Heading into Year 7:</strong> inference in longer texts, author's purpose in persuasive writing, ratio and
+            early algebra. NAPLAN lands in the first weeks of high school, so a confident start matters. See our{" "}
+            <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN guide</Link>.
+          </li>
+        </ul>
+        <p>
+          The rule of thumb: if your child is dreading it, it's too much. Stop while it still feels good, and come back
+          another day.
+        </p>
+
+        <h2>Step four: let the holidays do the teaching</h2>
+        <p>Some of the best NAPLAN practice doesn't look like NAPLAN practice at all.</p>
+        <ul>
+          <li>
+            <strong>Reading for fun.</strong> Anything they love: comics, sport biographies, fantasy series, the newspaper
+            cricket report. Ask "why do you think the writer said it that way?" now and then. That one question builds the
+            analysing skills Year 7 reading leans on hardest.
+          </li>
+          <li>
+            <strong>Everyday maths.</strong> Splitting a pizza (fractions), working out the change at the shop (money),
+            how long until we get there (time and distance), doubling a recipe (ratio).
+          </li>
+          <li>
+            <strong>Writing that matters to them.</strong> A postcard to a grandparent, a holiday diary, a persuasive case for
+            a later bedtime. Spelling and punctuation stick better when the writing has a real reader.
+          </li>
+        </ul>
+
+        <h2>Step five: get familiar with the format, gently</h2>
+        <p>
+          A lot of test-day nerves come from the unknown. Late in the holidays or early in Term 1, let your child have a look
+          at the official NAPLAN public demonstration site so the online format feels familiar. Our guide to{" "}
+          <Link href="/blog/free-naplan-practice" style={BLOG_LINK}>free NAPLAN practice</Link> covers what's worth using, and
+          if nerves are already showing up, our guide to{" "}
+          <Link href="/blog/naplan-anxiety-helping-your-child" style={BLOG_LINK}>NAPLAN anxiety</Link> has practical ways to
+          help.
+        </p>
+
+        <h2>Our free summer holiday program</h2>
+        <p>
+          We built ClassUp's summer program for exactly this window. Invited families get the full program free until 28
+          February 2027: the diagnostic, an honest report, and practice with Luna or Leo that adapts to your child's actual
+          gaps, across Year 5 and Year 7 Numeracy, Reading and Language Conventions. Every question explains the method and the
+          common mistake, so a wrong answer turns into the next right one. No credit card, and nothing to cancel.
+        </p>
+        <p>
+          We won't promise a particular result. Nobody honestly can. What we will give you is a clear picture of where your
+          child stands, and practice aimed at the skills that need it, well before March. For dates to plan around, see our{" "}
+          <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link> guide.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_SUMMER_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+
+        <h2>Rest, then a clear picture, then a little practice.</h2>
+        <p>
+          That's the whole plan. Request an invite to the free summer program and find out where your child really stands,
+          in about 30 minutes.
+        </p>
+        <InPostCTA />
+      </div>
+    </BlogLayout>
+  );
+}

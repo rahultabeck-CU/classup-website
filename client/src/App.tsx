@@ -35,6 +35,7 @@ import {
   BlogPostNaplan2027Dates,
   BlogPostFreeNaplanPractice,
   BlogPostNaplanAnxietyHelpingYourChild,
+  BlogPostSummerHolidayNaplan,
   BlogPostLunaVsLeo,
   BlogPostNAPLANAnxiety,
   BlogPostYear5MathsTerm2,
@@ -115,6 +116,7 @@ function Router() {
       <Route path="/blog/naplan-2027-dates" component={BlogPostNaplan2027Dates} />
       <Route path="/blog/free-naplan-practice" component={BlogPostFreeNaplanPractice} />
       <Route path="/blog/naplan-anxiety-helping-your-child" component={BlogPostNaplanAnxietyHelpingYourChild} />
+      <Route path="/blog/summer-holiday-naplan-practice" component={BlogPostSummerHolidayNaplan} />
       <Route path="/blog/luna-vs-leo" component={BlogPostLunaVsLeo} />
       <Route path="/blog/naplan-anxiety-what-parents-can-do" component={BlogPostNAPLANAnxiety} />
       <Route path="/blog/year-5-maths-struggles-term-2" component={BlogPostYear5MathsTerm2} />
