@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "summer-holiday-naplan-practice",
+    title: "Summer holidays before NAPLAN: a calm plan for Year 5 and Year 7",
+    subtitle: "How to use the break well without turning it into a boot camp",
+    date: "November 2026",
+    readTime: "6 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "NAPLAN 2027 starts on 10 March, a few weeks into Term 1. Here's how to use the summer holidays well: rest first, a clear picture of where your child stands, and a little practice that actually feels good.",
+  },
+  {
     slug: "why-we-built-classup",
     title: "Why we built ClassUp",
     subtitle: "The evening Kavya said 'it's not obvious to me'",
