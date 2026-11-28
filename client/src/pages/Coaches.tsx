@@ -167,9 +167,8 @@ export default function Coaches() {
               </p>
               <div style={{ background: "#EAF3DE", borderRadius: 14, padding: "16px 20px", borderLeft: "3px solid #639922" }}>
                 <p style={{ fontSize: 14, fontStyle: "italic", color: "#2A3A1A", lineHeight: 1.7, margin: 0 }}>
-                  "Some kids tried Luna first and switched to Leo after a week. Some went the other way. The
-                  ones who stayed with Leo longest were the ones who said 'I like that he doesn't repeat himself.'
-                  That's a real preference. We built for it."
+                  "Leo doesn't repeat himself. If one explanation doesn't land, he tries a different way in.
+                  Some children want that pace and directness, so we built a coach who gives it to them."
                 </p>
                 <div style={{ fontSize: 12, color: "#639922", fontWeight: 600, marginTop: 8 }}> - Rahul, founder note
                 </div>

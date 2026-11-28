@@ -113,7 +113,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="footer-bottom">
           <p style={{ fontSize: 12, color: "#888", margin: 0 }}>
-            © {new Date().getFullYear()} DIVTAB Holdings Pty Ltd · ABN [TBD] · Melbourne, Victoria, Australia
+            © {new Date().getFullYear()} DIVTAB Holdings Pty Ltd · Melbourne, Victoria, Australia
           </p>
           <div style={{ display: "flex", gap: 16, flexShrink: 0 }}>
             <Link href="/privacy" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Privacy</Link>

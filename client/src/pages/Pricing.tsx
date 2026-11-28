@@ -33,7 +33,7 @@ const PRICING_FAQ = [
   },
   {
     question: "Does the $59 include everything on the roadmap?",
-    answer: "Yes. Every feature we build (writing coaching, Speaking and Listening support, school-specific benchmarking, and anything else on the roadmap) is included in your $59/month subscription. We do not add tiers or charge extra for new features. Your subscription grows with ClassUp.",
+    answer: "Yes. Every feature we build (voice coaching, writing support, Years 3 and 9, and anything else on the roadmap) is included in your $59/month subscription. We do not add tiers or charge extra for new features. Your subscription grows with ClassUp.",
   },
 ];
 
@@ -158,13 +158,13 @@ export default function Pricing() {
             <div className="cu-eyebrow mb-3">YOUR $59 INCLUDES EVERYTHING WE BUILD NEXT</div>
             <h2 className="cu-h2-card mb-4">Your subscription grows with ClassUp.</h2>
             <p style={{ fontSize: 15, color: "#444", lineHeight: 1.75, marginBottom: 20 }}>
-              We are actively building. Writing coaching, Speaking and Listening support, school-specific benchmarking, and more are on the roadmap. Every one of those features is included in your $59/month. No extra tiers, no upgrade prompts.
+              We are actively building. Voice coaching, writing support, Years 3 and 9, and more are on the roadmap. Every one of those features is included in your $59/month. No extra tiers, no upgrade prompts.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }} className="roadmap-grid">
               {[
-                { label: "Now live", items: ["Numeracy coaching", "Reading coaching", "Language Conventions", "Free diagnostic", "Friday parent email"], color: "#EAF3DE", textColor: "#4A7515" },
-                { label: "Coming soon", items: ["Writing coaching", "Speaking and Listening", "School benchmark reports", "Sibling accounts"], color: "#FAEEDA", textColor: "#B36B0A" },
-                { label: "On the horizon", items: ["Teacher portal", "Term-by-term progress tracking", "NAPLAN simulation tests", "Offline practice packs"], color: "#EEEDFE", textColor: "#534AB7" },
+                { label: "Here now", items: ["Free skill diagnostic", "Adaptive practice", "Numeracy, Reading, Language Conventions", "Audio-dictation spelling", "Honest parent reports"], color: "#EAF3DE", textColor: "#4A7515" },
+                { label: "Building next", items: ["Voice coaching", "Writing support", "Be the Teacher", "Direct sign-up"], color: "#FAEEDA", textColor: "#B36B0A" },
+                { label: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years", "Ask your coach anything"], color: "#EEEDFE", textColor: "#534AB7" },
               ].map((col) => (
                 <div key={col.label} style={{ background: col.color, borderRadius: 16, padding: "20px 24px" }}>
                   <div style={{ fontSize: 12, fontWeight: 700, color: col.textColor, textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>{col.label}</div>

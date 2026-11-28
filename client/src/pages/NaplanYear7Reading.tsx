@@ -296,8 +296,7 @@ export default function NaplanYear7Reading() {
             ))}
           </ul>
           <p style={P}>
-            NAPLAN's wrong options are built from exactly these mistakes. A stack of comprehension worksheets says 7 out of 10
-           , but not whether the misses were inference, author's purpose, or simply fatigue. Those need different responses.
+            NAPLAN's wrong options are built from exactly these mistakes. A stack of comprehension worksheets says 7 out of 10, but not whether the misses were inference, author's purpose, or simply fatigue. Those need different responses.
           </p>
         </div>
       </section>
