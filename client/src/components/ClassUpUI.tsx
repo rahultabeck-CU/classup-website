@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { toast } from "sonner";
 import { DIAGNOSTIC_URL, type SampleQuestion, CTA_LABEL } from "@/lib/classup";
 
 // ============================================================
@@ -310,23 +309,143 @@ export function StickyCTA() {
 // ============================================================
 // ASK LUNA FLOATING BUTTON
 // ============================================================
+type ChatMsg = { role: "user" | "assistant"; content: string };
+
+const LUNA_STARTERS = [
+  "What is ClassUp?",
+  "How does the free diagnostic work?",
+  "Is it really free?",
+  "How can I try it with my child?",
+];
+
+const LUNA_GREETING: ChatMsg = {
+  role: "assistant",
+  content:
+    "Hi, I'm Luna, an AI guide. I can answer questions about ClassUp and NAPLAN for Years 5 and 7. What would you like to know?",
+};
+
+function linkify(text: string): React.ReactNode[] {
+  return text.split(/(https?:\/\/[^\s)]+)/g).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: "#534AB7", fontWeight: 700, textDecoration: "underline" }}>
+        {part.includes("app.classup.com.au") ? "Start the free diagnostic" : part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function AskLunaButton() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMsg[]>([LUNA_GREETING]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end" });
+  }, [messages, busy, open]);
+
+  async function send(text: string) {
+    const q = text.trim().slice(0, 600);
+    if (!q || busy) return;
+    const next: ChatMsg[] = [...messages, { role: "user", content: q }];
+    setMessages(next);
+    setInput("");
+    setError("");
+    setBusy(true);
+    try {
+      const r = await fetch("/api/ask-luna", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: next.filter((m) => m !== LUNA_GREETING) }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.reply) {
+        setError(data.error || "Luna is having a moment. Please try again, or email info@classup.com.au.");
+      } else {
+        setMessages([...next, { role: "assistant", content: data.reply }]);
+      }
+    } catch {
+      setError("Couldn't reach Luna. Please try again, or email info@classup.com.au.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        className="cu-ask-luna"
+        onClick={() => setOpen(true)}
+        aria-label="Ask Luna, an AI guide to ClassUp"
+      >
+        <span style={{ fontSize: 16 }}>💬</span>
+        Ask Luna
+      </button>
+    );
+  }
+
   return (
-    <button
-      className="cu-ask-luna"
-      onClick={() => toast("Ask Luna is coming soon.", {
-        description: "Start your free diagnostic to meet Luna and Leo in person.",
-        action: {
-          label: CTA_LABEL,
-          onClick: () => window.open(DIAGNOSTIC_URL, "_blank"),
-        },
-        duration: 6000,
-      })}
-      aria-label="Ask Luna, coaching assistant"
-    >
-      <span style={{ fontSize: 16 }}>💬</span>
-      Ask Luna
-    </button>
+    <div className="cu-luna-panel" role="dialog" aria-label="Ask Luna chat">
+      <div className="cu-luna-head">
+        <div>
+          <div style={{ fontWeight: 800, fontSize: 15 }}>Ask Luna</div>
+          <div style={{ fontSize: 11, opacity: 0.9 }}>AI guide for parents and adults</div>
+        </div>
+        <button className="cu-luna-close" onClick={() => setOpen(false)} aria-label="Close chat">
+          ✕
+        </button>
+      </div>
+      <div className="cu-luna-body">
+        {messages.map((m, i) => (
+          <div key={i} className={m.role === "user" ? "cu-luna-msg user" : "cu-luna-msg"}>
+            {linkify(m.content)}
+          </div>
+        ))}
+        {messages.length === 1 && (
+          <div className="cu-luna-starters">
+            {LUNA_STARTERS.map((q) => (
+              <button key={q} onClick={() => send(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
+        {busy && <div className="cu-luna-msg">Luna is typing...</div>}
+        {error && <div className="cu-luna-msg err">{error}</div>}
+        <div ref={endRef} />
+      </div>
+      <div className="cu-luna-foot">
+        <a href={DIAGNOSTIC_URL} className="cu-luna-cta">
+          {CTA_LABEL} →
+        </a>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            send(input);
+          }}
+          style={{ display: "flex", gap: 8 }}
+        >
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            maxLength={600}
+            placeholder="Ask about ClassUp or NAPLAN"
+            aria-label="Your question for Luna"
+            className="cu-luna-input"
+          />
+          <button type="submit" disabled={busy || !input.trim()} className="cu-luna-send" aria-label="Send question">
+            Send
+          </button>
+        </form>
+        <div className="cu-luna-note">
+          For adults. Luna is an AI and can make mistakes. Please don't share your child's name or details.
+        </div>
+      </div>
+    </div>
   );
 }
 
