@@ -21,4 +21,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://classup.com.au/sitemap.xml
+Sitemap: https://www.classup.com.au/sitemap.xml

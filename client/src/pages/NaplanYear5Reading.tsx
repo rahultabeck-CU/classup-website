@@ -67,14 +67,14 @@ const SCHEMA = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://classup.com.au/" },
-      { "@type": "ListItem", position: 2, name: "NAPLAN", item: "https://classup.com.au/naplan" },
-      { "@type": "ListItem", position: 3, name: "Year 5 NAPLAN", item: "https://classup.com.au/naplan-year-5" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.classup.com.au/" },
+      { "@type": "ListItem", position: 2, name: "NAPLAN", item: "https://www.classup.com.au/naplan" },
+      { "@type": "ListItem", position: 3, name: "Year 5 NAPLAN", item: "https://www.classup.com.au/naplan-year-5" },
       {
         "@type": "ListItem",
         position: 4,
         name: "Year 5 NAPLAN Reading",
-        item: "https://classup.com.au/naplan-year-5-reading",
+        item: "https://www.classup.com.au/naplan-year-5-reading",
       },
     ],
   },

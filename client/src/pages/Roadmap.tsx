@@ -144,15 +144,15 @@ const ROADMAP_SCHEMA = [
     "@type": "WebPage",
     "name": "Our Commitment: ClassUp Keeps Getting Better",
     "description": "ClassUp keeps improving with new features and real upgrades, and we never charge extra for them. One honest price, a product that grows with your child.",
-    "url": "https://classup.com.au/roadmap",
+    "url": "https://www.classup.com.au/roadmap",
     "publisher": ORGANIZATION_REF,
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://classup.com.au/" },
-      { "@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://classup.com.au/roadmap" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.classup.com.au/" },
+      { "@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://www.classup.com.au/roadmap" },
     ],
   },
 ];
