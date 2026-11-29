@@ -212,6 +212,19 @@ export default function TryTheCoach() {
                   <div style={{ fontSize: 13, color: "#555", lineHeight: 1.5 }}>
                     Start the call, then speak as your child might. Switching question ends the call, so start it again for each one.
                   </div>
+                  <div style={{ background: "#FFF7F0", border: "1.5px solid #F4511E", borderRadius: 14, padding: "14px 16px" }}>
+                    <div style={{ fontSize: 14, fontWeight: 800, color: "#1A1A1A" }}>Check the basics: what if your child doesn't know a word in the question?</div>
+                    <div style={{ fontSize: 13, color: "#555", lineHeight: 1.5, margin: "4px 0 10px" }}>
+                      Many children get stuck on the vocabulary, not the maths. Ask {name} these and listen: the basic idea comes first, without giving the answer.
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} aria-label="Questions about the basics for this question">
+                      {q.basics.map((b) => (
+                        <span key={b} style={{ background: "#fff", border: "1px solid #F4511E", color: "#1A1A1A", borderRadius: 999, padding: "8px 14px", fontSize: 14, fontWeight: 700 }}>
+                          🎙 {b}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                   {PROMPT_GROUPS.map((g) => (
                     <div key={g.title}>
                       <div style={{ fontSize: 13, fontWeight: 700 }}>{g.title}</div>
