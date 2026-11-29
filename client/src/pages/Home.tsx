@@ -1280,7 +1280,7 @@ const HOME_SCHEMA = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "ClassUp",
-    "url": "https://classup.com.au",
+    "url": "https://www.classup.com.au",
     "publisher": ORGANIZATION_REF
   },
   {
@@ -1288,8 +1288,8 @@ const HOME_SCHEMA = [
     "@type": "EducationalOrganization",
     "@id": ORGANIZATION_ID,
     "name": "ClassUp",
-    "url": "https://classup.com.au",
-    "logo": "https://classup.com.au/og-image.png",
+    "url": "https://www.classup.com.au",
+    "logo": "https://www.classup.com.au/og-image.png",
     "description": "ClassUp is an adaptive NAPLAN preparation tool for Australian students in Years 5 and 7. It provides a free 30-minute diagnostic and adaptive coaching via two AI coaches, Luna and Leo.",
     "parentOrganization": {
       "@type": "Organization",
@@ -1310,7 +1310,7 @@ const HOME_SCHEMA = [
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "ClassUp",
-    "url": "https://classup.com.au",
+    "url": "https://www.classup.com.au",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "offers": [
@@ -1330,7 +1330,7 @@ const HOME_SCHEMA = [
       }
     ],
     "description": "Adaptive NAPLAN coaching for Australian Year 5 and Year 7 students. Free diagnostic included.",
-    "screenshot": "https://classup.com.au/og-image.png"
+    "screenshot": "https://www.classup.com.au/og-image.png"
   },
   {
     "@context": "https://schema.org",

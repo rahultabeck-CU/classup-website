@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
 const SITE_NAME = "ClassUp";
-const BASE_URL = "https://classup.com.au";
+const BASE_URL = "https://www.classup.com.au";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 
 interface SEOProps {

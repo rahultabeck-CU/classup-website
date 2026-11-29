@@ -72,13 +72,13 @@ const SCHEMA = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://classup.com.au/" },
-      { "@type": "ListItem", position: 2, name: "NAPLAN", item: "https://classup.com.au/naplan" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.classup.com.au/" },
+      { "@type": "ListItem", position: 2, name: "NAPLAN", item: "https://www.classup.com.au/naplan" },
       {
         "@type": "ListItem",
         position: 3,
         name: "NAPLAN Proficiency Levels Explained",
-        item: "https://classup.com.au/naplan/proficiency-levels-explained",
+        item: "https://www.classup.com.au/naplan/proficiency-levels-explained",
       },
     ],
   },
