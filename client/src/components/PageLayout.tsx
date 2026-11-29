@@ -12,7 +12,7 @@ interface PageLayoutProps {
 export function PageLayout({
   children,
   showStickyCTA = true,
-  showAskLuna = false,
+  showAskLuna = true,
 }: PageLayoutProps) {
   return (
     <div style={{ minHeight: "100vh", background: "#F5F2EC" }}>
