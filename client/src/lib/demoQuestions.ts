@@ -10,6 +10,8 @@ export interface DemoQuestion {
   mistake: string;
   /** Shown after any answer: the method, in one or two lines. */
   method: string;
+  /** Prompts a child who doesn't know the vocabulary might say. The coach builds the basic idea, never the answer. */
+  basics: string[];
 }
 
 export const DEMO_QUESTIONS: DemoQuestion[] = [
@@ -27,6 +29,7 @@ export const DEMO_QUESTIONS: DemoQuestion[] = [
       "A common slip is to round to the nearest ten cents or the nearest dollar, or to cut off the last digit. Cash totals go to the closest amount ending in 0 or 5 cents.",
     method:
       "The five-cent amounts either side of $7.67 are $7.65 and $7.70. $7.67 is 2 cents above $7.65 and 3 cents below $7.70, so $7.65 is closer.",
+    basics: ['What does "rounded" mean?', "What is the nearest five cents?", 'What does "total" mean?'],
   },
   {
     skill: "Algebra · working backwards",
@@ -41,6 +44,7 @@ export const DEMO_QUESTIONS: DemoQuestion[] = [
     mistake:
       "Many children add 14 again instead of undoing it, or slip while subtracting. To find where she started, use the opposite operation.",
     method: "Use the inverse operation. She added 14 to reach 52, so subtract 14 from 52 to get 38.",
+    basics: ['What does "original number" mean?', 'What does "adds 14" do to a number?', "How do I undo an addition?"],
   },
   {
     skill: "Measurement · area",
@@ -55,6 +59,7 @@ export const DEMO_QUESTIONS: DemoQuestion[] = [
     mistake:
       "Area and perimeter get mixed up all the time. Adding the sides gives 14, and going round the edge gives 28. Area asks how much floor the rug covers.",
     method: "Area is length multiplied by width. 9 multiplied by 5 is 45 square metres.",
+    basics: ["What is a rectangle?", "What is area?", 'What does "square metres" mean?'],
   },
   {
     skill: "Measurement · converting units",
@@ -69,6 +74,7 @@ export const DEMO_QUESTIONS: DemoQuestion[] = [
     mistake:
       "The multiplying is usually fine. The slip is in the conversion: moving the decimal point the wrong number of places when changing millilitres to litres.",
     method: "4 bottles of 350 millilitres is 1,400 millilitres. Divide by 1,000 to change to litres: 1.4 L.",
+    basics: ["What is a millilitre?", "What is a litre?", "How many millilitres are in a litre?"],
   },
   {
     skill: "Number · comparing decimals",
@@ -84,5 +90,6 @@ export const DEMO_QUESTIONS: DemoQuestion[] = [
       "A common slip is to judge a decimal by how many digits follow the point, or to look at the tenths before the ones. Compare the ones first, then the tenths, then the hundredths.",
     method:
       "Write every number with three decimal places: 4.540, 4.500, 4.508 and 3.980. 3.980 has only 3 ones, so it is smallest. The rest tie on ones and tenths, and 4.540 has the biggest hundredths. So 4.54 km is longest.",
+    basics: ["What is a decimal?", "What does the number after the point mean?", 'What does "longest" mean here?'],
   },
 ];
