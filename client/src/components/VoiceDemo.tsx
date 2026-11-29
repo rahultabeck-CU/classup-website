@@ -15,6 +15,7 @@ export function VoiceDemo({
 }) {
   const name = coach === "leo" ? "Leo" : "Luna";
   const [adult, setAdult] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [state, setState] = useState<VoiceState>("idle");
   const [message, setMessage] = useState("");
   const [left, setLeft] = useState(0);
@@ -27,6 +28,7 @@ export function VoiceDemo({
     handle.current = null;
     setState("idle");
     setMessage("");
+    setConfirming(false);
   }, [coach, scenario, question]);
 
   if (!voiceSupported()) {
@@ -40,6 +42,8 @@ export function VoiceDemo({
   const busy = state === "connecting" || state === "live";
 
   async function start() {
+    if (!adult) return;
+    setConfirming(false);
     setMessage("");
     handle.current = await startVoiceDemo({
       coach,
@@ -58,19 +62,31 @@ export function VoiceDemo({
 
   return (
     <div className={compact ? "cu-voice cu-voice-compact" : "cu-voice"}>
-      {!busy && (
-        <label className="cu-voice-check">
-          <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-          <span>I'm an adult. I understand {name} is an AI, and this demo is not for children.</span>
-        </label>
-      )}
       {busy ? (
         <button className="cu-voice-btn stop" onClick={() => handle.current?.stop()} aria-label={`End the conversation with ${name}`}>
           {state === "connecting" ? "Connecting..." : `Stop · ${mm}:${ss} left`}
         </button>
+      ) : confirming ? (
+        <div className="cu-voice-confirm" role="group" aria-label="Adult confirmation">
+          <div className="cu-voice-confirm-title">One quick thing before {name} joins</div>
+          <label className="cu-voice-check">
+            <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
+            <span>I'm an adult. I understand {name} is an AI, and this demo is not for children.</span>
+          </label>
+          <div className="cu-voice-row">
+            <button className="cu-voice-btn" onClick={start} disabled={!adult} aria-label={`Start talking to ${name}`}>
+              🎙 Start talking to {name}
+            </button>
+            <button className="cu-voice-cancel" onClick={() => setConfirming(false)}>Not now</button>
+          </div>
+        </div>
       ) : (
-        <button className="cu-voice-btn" onClick={start} disabled={!adult} aria-label={`Talk to ${name} by voice`}>
-          🎙 {scenario === "practice" ? `Talk to ${name} about this question` : `Talk to ${name}`}
+        <button className="cu-voice-btn cta" onClick={() => setConfirming(true)} aria-label={`Talk to ${name} by voice`}>
+          <span className="cu-voice-btn-icon" aria-hidden="true">🎙</span>
+          <span className="cu-voice-btn-text">
+            {scenario === "practice" ? `Talk to ${name} about this question` : `Talk to your coach ${name} and get help`}
+            <small>{scenario === "practice" ? `Hear how ${name} coaches your child through it` : `Hear how ${name} coaches your child. Free, no sign-up.`}</small>
+          </span>
         </button>
       )}
       {state === "live" && <div className="cu-voice-note live">{name} is listening. Just speak, like you would to a person.</div>}
