@@ -40,7 +40,7 @@ function HeroSection() {
               </a>
             </div>
             <p style={{ fontSize: 13, color: "#888", marginBottom: 24 }}>
-              First 100 families this summer · Free until 28 January 2027 · No credit card
+              First 100 families this summer · Free until 20 January 2027 · No credit card
             </p>
             {/* Rahul bridge pill */}
             <div
@@ -1035,7 +1035,7 @@ function PricingSection() {
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
               <span style={{ fontSize: 42, fontWeight: 800, color: "#26215C", lineHeight: 1 }}>Free</span>
-              <span style={{ fontSize: 14, color: "#534AB7" }}>until 28 January 2027</span>
+              <span style={{ fontSize: 14, color: "#534AB7" }}>until 20 January 2027</span>
             </div>
             <div style={{ fontSize: 12, color: "#7F77DD", marginBottom: 20 }}>
               Regular price after the program: $59/month (incl. GST). Nothing is charged during the program.
@@ -1060,7 +1060,7 @@ function PricingSection() {
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
               <span style={{ fontSize: 42, fontWeight: 800, color: "#1A1A1A", lineHeight: 1 }}>Free</span>
-              <span style={{ fontSize: 14, color: "#888" }}>until 28 January 2027</span>
+              <span style={{ fontSize: 14, color: "#888" }}>until 20 January 2027</span>
             </div>
             <div style={{ fontSize: 12, color: "#888", marginBottom: 20 }}>
               Regular price after the program: $49/month per additional child (incl. GST).
@@ -1181,7 +1181,7 @@ const HOME_FAQ = [
   },
   {
     question: "Does it cost anything?",
-    answer: "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child.",
+    answer: "Not during the summer program. ClassUp is free until 20 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child.",
   },
   {
     question: "Is this a year-long commitment?",
@@ -1337,7 +1337,7 @@ const HOME_SCHEMA = [
         "name": "Does it cost anything?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child."
+          "text": "Not during the summer program. ClassUp is free until 20 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child."
         }
       },
       {
