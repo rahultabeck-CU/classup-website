@@ -10,6 +10,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 // Pages
 import Home from "./pages/Home";
 import Coaches from "./pages/Coaches";
+import TryTheCoach from "./pages/TryTheCoach";
 import CoachLuna from "./pages/CoachLuna";
 import CoachLeo from "./pages/CoachLeo";
 import NAPLAN from "./pages/NAPLAN";
@@ -63,6 +64,7 @@ function Router() {
       <Route path="/" component={Home} />
 
       {/* Coaches */}
+      <Route path="/try-the-coach" component={TryTheCoach} />
       <Route path="/coaches" component={Coaches} />
       <Route path="/coaches/luna" component={CoachLuna} />
       <Route path="/coaches/leo" component={CoachLeo} />

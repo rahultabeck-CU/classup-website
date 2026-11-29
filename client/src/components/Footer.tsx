@@ -75,6 +75,7 @@ export function Footer() {
             <div className="cu-eyebrow mb-3">PRODUCT</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <Link href="/coaches" style={linkStyle}>Meet the Coaches</Link>
+              <Link href="/try-the-coach" style={linkStyle}>Try the voice coach</Link>
               <Link href="/how-it-works" style={linkStyle}>How It Works</Link>
               <Link href="/methodology" style={linkStyle}>Methodology</Link>
               <Link href="/pricing" style={linkStyle}>Pricing</Link>

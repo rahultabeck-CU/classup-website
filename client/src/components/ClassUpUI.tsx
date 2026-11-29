@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { DIAGNOSTIC_URL, type SampleQuestion, CTA_LABEL } from "@/lib/classup";
+import { VoiceDemo } from "@/components/VoiceDemo";
 
 // ============================================================
 // SAMPLE QUESTION CARD
@@ -342,6 +343,7 @@ export function AskLunaButton() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [tab, setTab] = useState<"chat" | "voice">("chat");
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -399,6 +401,24 @@ export function AskLunaButton() {
           ✕
         </button>
       </div>
+      <div className="cu-luna-tabs" role="tablist" aria-label="Chat or voice">
+        <button role="tab" aria-selected={tab === "chat"} className={tab === "chat" ? "on" : ""} onClick={() => setTab("chat")}>
+          💬 Chat
+        </button>
+        <button role="tab" aria-selected={tab === "voice"} className={tab === "voice" ? "on" : ""} onClick={() => setTab("voice")}>
+          🎙 Talk to Luna
+        </button>
+      </div>
+      {tab === "voice" ? (
+        <div className="cu-luna-voice">
+          <p style={{ fontSize: 14, lineHeight: 1.5, margin: "0 0 12px" }}>
+            Ask Luna about ClassUp and NAPLAN out loud. For a longer try with a practice question, visit{" "}
+            <a href="/try-the-coach" style={{ color: "#534AB7", fontWeight: 700 }}>Try Luna and Leo</a>.
+          </p>
+          <VoiceDemo coach="luna" scenario="guide" compact />
+        </div>
+      ) : (
+      <>
       <div className="cu-luna-body">
         {messages.map((m, i) => (
           <div key={i} className={m.role === "user" ? "cu-luna-msg user" : "cu-luna-msg"}>
@@ -445,6 +465,8 @@ export function AskLunaButton() {
           For adults. Luna is an AI and can make mistakes. Please don't share your child's name or details.
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }
