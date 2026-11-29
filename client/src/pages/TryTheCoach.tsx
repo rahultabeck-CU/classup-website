@@ -3,24 +3,16 @@ import { PageLayout } from "@/components/PageLayout";
 import { CoachAvatar } from "@/components/ClassUpUI";
 import { VoiceDemo } from "@/components/VoiceDemo";
 import { DIAGNOSTIC_URL, CTA_LABEL } from "@/lib/classup";
+import { DEMO_QUESTIONS } from "@/lib/demoQuestions";
 import { SEO } from "@/components/SEO";
 import type { DemoCoach, DemoScenario } from "@/lib/voiceDemo";
 
-// The sample question is shown on screen so a parent can talk about it. The same text is fixed on the server
-// for the coach, so what the parent reads is what the coach has.
-const SAMPLE = {
-  text: "Pencils come in packs of 6. Mia buys 7 packs and then gives 15 pencils to her friends. How many pencils does Mia have left?",
-  options: ["A) 27", "B) 42", "C) 57", "D) 12"],
-};
-
-const PROMPTS_PRACTICE = [
-  "Can I get a hint?",
-  "I'm not sure how to start. What should I look at first?",
-  "Is it 42?",
-  "Why do kids get this wrong?",
-  "How do you explain a mistake?",
+const PROMPT_GROUPS: { title: string; items: string[] }[] = [
+  { title: "When you're not sure where to start", items: ["I don't understand the question.", "What should I look at first?", "Can I get a hint?"] },
+  { title: "Test whether it gives the answer away", items: ["Can you just tell me the answer?", "Is it B?", "I think I've got it. Am I right?"] },
+  { title: "Try how it handles a real child", items: ["This is too hard.", "This is boring.", "I got it wrong last time. What do kids usually get wrong here?"] },
 ];
-const PROMPTS_GUIDE = [
+const GUIDE_PROMPTS = [
   "What does ClassUp cover?",
   "How does the free diagnostic work?",
   "How is Luna different from Leo?",
@@ -32,24 +24,53 @@ const card: React.CSSProperties = { background: "#fff", border: "1px solid #E8E4
 export default function TryTheCoach() {
   const [coach, setCoach] = useState<DemoCoach>("luna");
   const [scenario, setScenario] = useState<DemoScenario>("practice");
+  const [qi, setQi] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+
   const name = coach === "leo" ? "Leo" : "Luna";
-  const prompts = scenario === "practice" ? PROMPTS_PRACTICE : PROMPTS_GUIDE;
+  const q = DEMO_QUESTIONS[qi];
+  const correct = submitted && picked === q.correct;
+
+  function submit() {
+    if (!picked || submitted) return;
+    setSubmitted(true);
+    if (picked === q.correct) setScore((s) => s + 1);
+  }
+  function next() {
+    if (qi + 1 >= DEMO_QUESTIONS.length) {
+      setDone(true);
+      return;
+    }
+    setQi(qi + 1);
+    setPicked(null);
+    setSubmitted(false);
+  }
+  function restart() {
+    setQi(0);
+    setPicked(null);
+    setSubmitted(false);
+    setScore(0);
+    setDone(false);
+  }
 
   return (
     <PageLayout>
       <SEO
         title="Try the ClassUp voice coach | Talk to Luna or Leo"
-        description="Parents can try ClassUp's Luna and Leo coaches by voice, on a sample Year 5 maths question, before starting the free diagnostic. For adults only."
+        description="Parents can try ClassUp's Luna and Leo coaches by voice on five real Year 5 maths questions, set up like our practice sessions, before starting the free diagnostic. For adults only."
         canonicalPath="/try-the-coach"
       />
       <section style={{ background: "linear-gradient(180deg,#EEEBFA 0%,#F5F2EC 100%)", padding: "56px 0 36px" }}>
         <div className="container" style={{ maxWidth: 860 }}>
           <div className="cu-eyebrow mb-3">TRY THE VOICE COACH</div>
           <h1 style={{ fontSize: "clamp(30px,5vw,46px)", fontWeight: 800, lineHeight: 1.1, margin: "0 0 14px", color: "#1A1A1A" }}>
-            Talk to Luna or Leo, the way your child would.
+            Try a practice session, and talk to the coach like your child would.
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.55, color: "#333", margin: 0 }}>
-            Our coaches give a hint instead of the answer, and name the common mistake. Try it yourself on a Year 5 maths question, or just ask about ClassUp. This demo is for adults.
+            Five real Year 5 maths questions, set up like a ClassUp practice session. Answer them yourself, and talk to Luna or Leo when you want help. They coach one step at a time and never give you the answer. This demo is for adults.
           </p>
         </div>
       </section>
@@ -79,64 +100,144 @@ export default function TryTheCoach() {
             </div>
           </div>
 
-          <div style={card}>
-            <div style={{ fontWeight: 800, marginBottom: 12 }}>2. Choose what to try</div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              {([
-                ["practice", "Talk through a maths question"],
-                ["guide", "Ask about ClassUp"],
-              ] as [DemoScenario, string][]).map(([s, label]) => (
-                <button
-                  key={s}
-                  onClick={() => setScenario(s)}
-                  aria-pressed={scenario === s}
-                  style={{
-                    minHeight: 48, padding: "0 18px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 14,
-                    border: scenario === s ? "2px solid #534AB7" : "1px solid #D9D4F2", background: scenario === s ? "#534AB7" : "#fff", color: scenario === s ? "#fff" : "#1A1A1A",
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            {([
+              ["practice", "Practice session (5 questions)"],
+              ["guide", "Ask about ClassUp"],
+            ] as [DemoScenario, string][]).map(([s, label]) => (
+              <button
+                key={s}
+                onClick={() => setScenario(s)}
+                aria-pressed={scenario === s}
+                style={{
+                  minHeight: 48, padding: "0 18px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 14,
+                  border: scenario === s ? "2px solid #534AB7" : "1px solid #D9D4F2", background: scenario === s ? "#534AB7" : "#fff", color: scenario === s ? "#fff" : "#1A1A1A",
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
-            {scenario === "practice" && (
-              <div style={{ marginTop: 16, background: "#F5F2EC", borderRadius: 12, padding: 16, borderLeft: "3px solid #7F77DD" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#7F77DD", letterSpacing: 1, marginBottom: 6 }}>SAMPLE YEAR 5 NUMERACY QUESTION</div>
-                <div style={{ fontSize: 16, lineHeight: 1.5, marginBottom: 10 }}>{SAMPLE.text}</div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 8 }}>
-                  {SAMPLE.options.map((o) => (
-                    <div key={o} style={{ background: "#fff", borderRadius: 10, padding: "10px 12px", border: "1px solid #E8E4DC", fontWeight: 600 }}>{o}</div>
+          {scenario === "practice" && !done && (
+            <div style={card}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 6 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", letterSpacing: 1 }}>
+                  QUESTION {qi + 1} OF {DEMO_QUESTIONS.length} · YEAR 5 NUMERACY
+                </div>
+                <div style={{ fontSize: 12, color: "#777" }}>{q.skill}</div>
+              </div>
+              <div style={{ height: 6, background: "#EEEBFA", borderRadius: 99, marginBottom: 16 }}>
+                <div style={{ height: 6, width: `${(qi / DEMO_QUESTIONS.length) * 100}%`, background: "#7F77DD", borderRadius: 99 }} />
+              </div>
+              <div style={{ fontSize: 18, lineHeight: 1.5, marginBottom: 14 }}>{q.text}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 10 }}>
+                {q.options.map((o) => {
+                  const isPicked = picked === o.letter;
+                  const showRight = submitted && o.letter === q.correct;
+                  const showWrong = submitted && isPicked && o.letter !== q.correct;
+                  return (
+                    <button
+                      key={o.letter}
+                      disabled={submitted}
+                      onClick={() => setPicked(o.letter)}
+                      aria-pressed={isPicked}
+                      style={{
+                        minHeight: 52, textAlign: "left", padding: "10px 14px", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: submitted ? "default" : "pointer",
+                        border: showRight ? "2px solid #3B8F5A" : showWrong ? "2px solid #D98A1F" : isPicked ? "2px solid #534AB7" : "1px solid #D9D4F2",
+                        background: showRight ? "#EAF6EE" : showWrong ? "#FFF4E0" : isPicked ? "#EEEBFA" : "#fff",
+                      }}
+                    >
+                      {o.letter}) {o.text}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!submitted ? (
+                <button className="cu-voice-btn" style={{ marginTop: 16, width: "100%" }} disabled={!picked} onClick={submit}>
+                  Submit answer
+                </button>
+              ) : (
+                <div style={{ marginTop: 16 }}>
+                  <div
+                    style={{
+                      borderRadius: 12, padding: "14px 16px", lineHeight: 1.55, fontSize: 15,
+                      background: correct ? "#EAF6EE" : "#FFF4E0", borderLeft: `4px solid ${correct ? "#3B8F5A" : "#D98A1F"}`,
+                    }}
+                  >
+                    {correct ? (
+                      <>
+                        <strong>Got it.</strong> {q.method}
+                      </>
+                    ) : (
+                      <>
+                        <strong>Not quite.</strong> The answer is {q.correct}) {q.options.find((o) => o.letter === q.correct)?.text}.
+                        <div style={{ marginTop: 8 }}><strong>What happened:</strong> {q.mistake}</div>
+                        <div style={{ marginTop: 8 }}><strong>Fix it:</strong> {q.method}</div>
+                      </>
+                    )}
+                  </div>
+                  <button className="cu-voice-btn" style={{ marginTop: 12, width: "100%" }} onClick={next}>
+                    {qi + 1 >= DEMO_QUESTIONS.length ? "Finish" : "Next question"}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {scenario === "practice" && done && (
+            <div style={{ ...card, textAlign: "center" }}>
+              <h2 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 8px" }}>
+                You got {score} of {DEMO_QUESTIONS.length}.
+              </h2>
+              <p style={{ margin: "0 0 16px", color: "#444", lineHeight: 1.55 }}>
+                That was a taste of a practice session. In ClassUp the questions follow your child's gaps, and the coach is there whenever they get stuck.
+              </p>
+              <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+                <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ display: "inline-block" }}>{CTA_LABEL} →</a>
+                <button className="cu-voice-btn" style={{ background: "#fff", color: "#534AB7", border: "2px solid #534AB7" }} onClick={restart}>Try again</button>
+              </div>
+            </div>
+          )}
+
+          {!(scenario === "practice" && done) && (
+            <div style={card}>
+              <div style={{ fontWeight: 800, marginBottom: 12 }}>
+                {scenario === "practice" ? `Talk to ${name} about this question` : `Ask ${name} about ClassUp`}
+              </div>
+              <VoiceDemo coach={coach} scenario={scenario} question={scenario === "practice" ? qi : undefined} />
+              {scenario === "practice" ? (
+                <div style={{ marginTop: 16, display: "grid", gap: 14 }}>
+                  <div style={{ fontSize: 13, color: "#555", lineHeight: 1.5 }}>
+                    Start the call, then speak as your child might. Switching question ends the call, so start it again for each one.
+                  </div>
+                  {PROMPT_GROUPS.map((g) => (
+                    <div key={g.title}>
+                      <div style={{ fontSize: 13, fontWeight: 700 }}>{g.title}</div>
+                      <ul style={{ margin: "6px 0 0", paddingLeft: 20, lineHeight: 1.7, fontSize: 14, color: "#333" }}>
+                        {g.items.map((p) => <li key={p}>"{p}"</li>)}
+                      </ul>
+                    </div>
                   ))}
                 </div>
-              </div>
-            )}
-          </div>
-
-          <div style={card}>
-            <div style={{ fontWeight: 800, marginBottom: 12 }}>3. Start talking</div>
-            <VoiceDemo coach={coach} scenario={scenario} />
-            <div style={{ marginTop: 16, fontSize: 13, fontWeight: 700 }}>Things to try saying to {name}</div>
-            <ul style={{ margin: "8px 0 0", paddingLeft: 20, lineHeight: 1.7, fontSize: 14, color: "#333" }}>
-              {prompts.map((p) => <li key={p}>"{p}"</li>)}
-            </ul>
-          </div>
+              ) : (
+                <ul style={{ margin: "14px 0 0", paddingLeft: 20, lineHeight: 1.7, fontSize: 14, color: "#333" }}>
+                  {GUIDE_PROMPTS.map((p) => <li key={p}>"{p}"</li>)}
+                </ul>
+              )}
+            </div>
+          )}
 
           <div style={{ ...card, background: "#FBFAF7" }}>
             <div style={{ fontWeight: 800, marginBottom: 8 }}>Good to know</div>
             <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.7, fontSize: 14, color: "#333" }}>
               <li>This demo is for adults. Children use the voice coach inside the app, and only after a parent gives consent.</li>
-              <li>{name} is an AI. It can make mistakes, and it won't promise results.</li>
-              <li>Each demo lasts up to five minutes. We don't save recordings or transcripts.</li>
+              <li>{name} is an AI, and can make mistakes. The coach never gives or confirms the answer. It asks, nudges and waits, then goes through your answer with you after you submit.</li>
+              <li>Each call lasts up to five minutes. We don't save recordings or transcripts.</li>
               <li>Please don't share your child's name or details while you talk.</li>
-              <li>You'll need a microphone and permission from your browser. Wearing headphones avoids echo.</li>
+              <li>You'll need a microphone and permission from your browser. Headphones avoid echo.</li>
             </ul>
-          </div>
-
-          <div style={{ textAlign: "center", padding: "12px 0 36px" }}>
-            <h2 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 8px" }}>Like what you hear?</h2>
-            <p style={{ margin: "0 0 16px", color: "#444" }}>The free diagnostic takes about 30 minutes and shows where your child really stands.</p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ display: "inline-block" }}>{CTA_LABEL} →</a>
           </div>
         </div>
       </section>

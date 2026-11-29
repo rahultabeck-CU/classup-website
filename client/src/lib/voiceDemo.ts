@@ -14,6 +14,8 @@ export interface VoiceDemoHandle {
 export interface VoiceDemoOptions {
   coach: DemoCoach;
   scenario: DemoScenario;
+  /** Practice mode: which of the five questions the coach is looking at (0 to 4). */
+  question?: number;
   onState: (s: VoiceState, message?: string) => void;
   onTick?: (secondsLeft: number) => void;
 }
@@ -74,7 +76,7 @@ export async function startVoiceDemo(opts: VoiceDemoOptions): Promise<VoiceDemoH
     const res = await fetch(MINT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ adult: true, coach: opts.coach, scenario: opts.scenario }),
+      body: JSON.stringify({ adult: true, coach: opts.coach, scenario: opts.scenario, question: opts.question }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ephemeralKey || !data.callsUrl) {
