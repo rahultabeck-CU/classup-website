@@ -1,6 +1,6 @@
 # ClassUp
 
-> ClassUp is an Australian NAPLAN preparation platform for children in Years 5 and 7 (the current program). This summer the program is free until 20 January 2027: the first 100 families get a place, then sign-ups join a queue that the founder approves. No credit card. It gives families a free diagnostic, an honest parent report, and adaptive practice across Numeracy, Reading, and Language Conventions. Tagline: "NAPLAN prep that tells you the truth."
+> ClassUp is an Australian NAPLAN preparation platform for children in Years 5 and 7 (the current program). This summer the program is free until 28 January 2027: the first 100 families get a place, then sign-ups join a queue that the founder approves. No credit card. It gives families a free diagnostic, an honest parent report, and adaptive practice across Numeracy, Reading, and Language Conventions. Tagline: "NAPLAN prep that tells you the truth."
 
 ## Key pages
 - [Year 5 NAPLAN hub](https://www.classup.com.au/naplan-year-5): what Year 5 NAPLAN tests and how to prepare honestly
