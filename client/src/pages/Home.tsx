@@ -38,6 +38,9 @@ function HeroSection() {
               <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 15, padding: "15px 28px" }}>
                 {CTA_LABEL} →
               </a>
+              <Link href="/try-the-coach" className="cu-btn-secondary" style={{ fontSize: 15, padding: "14px 27px", borderColor: "#7F77DD", color: "#534AB7" }}>
+                Try the coach first →
+              </Link>
             </div>
             <p style={{ fontSize: 13, color: "#888", marginBottom: 24 }}>
               First 100 families this summer · Free until 28 January 2027 · No credit card
@@ -273,7 +276,92 @@ function DemoLoopSection() {
 }
 
 // ============================================================
-// SECTION 4 — MECHANISM BAND (dark navy)
+// SECTION 4 — TRY THE COACH (hero-level CTA, sits straight after the demo loop)
+// ============================================================
+function TryCoachSection() {
+  const prompts = [
+    "I'm not sure where to start.",
+    "Is it 42?",
+    "Why do kids get this wrong?",
+    "Can I get a hint?",
+  ];
+  return (
+    <section className="cu-section" id="try-the-coach">
+      <div className="container" style={{ maxWidth: 1100 }}>
+        <div
+          style={{
+            background: "linear-gradient(135deg,#EEEBFA 0%,#F5F2EC 100%)",
+            border: "1px solid #D9D4F2",
+            borderRadius: 28,
+            padding: "44px 40px",
+            display: "grid",
+            gridTemplateColumns: "1.1fr 0.9fr",
+            gap: 40,
+            alignItems: "center",
+          }}
+          className="try-coach-grid"
+        >
+          <div>
+            <div className="cu-eyebrow mb-3">TRY IT YOURSELF, NO SIGN-UP</div>
+            <h2 className="cu-h2 mb-4">
+              Talk to the coach{" "}
+              <em className="cu-italic-accent">like your child would.</em>
+            </h2>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: "#333", marginBottom: 14 }}>
+              Five real Year 5 maths questions, set up like a ClassUp practice session. Answer them yourself, then ask Luna or Leo for help by voice. They coach one step at a time and never hand over the answer.
+            </p>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "#444", marginBottom: 24 }}>
+              Try to trick it. Ask for the answer. Guess a wrong one. See how it responds before your child ever speaks to it.
+            </p>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+              <Link href="/try-the-coach" className="cu-btn-primary" style={{ fontSize: 15, padding: "15px 28px" }}>
+                Try the coach →
+              </Link>
+              <a href={DIAGNOSTIC_URL} className="cu-btn-secondary" style={{ fontSize: 15, padding: "14px 27px" }}>
+                {CTA_LABEL} →
+              </a>
+            </div>
+            <p style={{ fontSize: 12, color: "#777", margin: 0 }}>
+              About 5 minutes. For adults only. Voice needs a microphone. Nothing is saved.
+            </p>
+          </div>
+
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: "#534AB7", marginBottom: 12 }}>
+              THINGS PARENTS LIKE TO TRY
+            </div>
+            <div style={{ display: "grid", gap: 10 }}>
+              {prompts.map((t) => (
+                <div
+                  key={t}
+                  style={{
+                    background: "#FFF",
+                    border: "1px solid #D9D4F2",
+                    borderRadius: 16,
+                    padding: "12px 16px",
+                    fontSize: 15,
+                    color: "#1A1A1A",
+                    fontWeight: 600,
+                  }}
+                >
+                  &ldquo;{t}&rdquo;
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @media (max-width: 767px) {
+          .try-coach-grid { grid-template-columns: 1fr !important; padding: 28px 22px !important; gap: 24px !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// ============================================================
+// MECHANISM BAND (dark navy), sits after How it works
 // ============================================================
 function MechanismBand() {
   return (
@@ -1227,9 +1315,14 @@ function FinalCTASection() {
         <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>
           No credit card. 30 minutes. Honest report.
         </p>
-        <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px" }}>
-          {CTA_LABEL} →
-        </a>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+          <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px" }}>
+            {CTA_LABEL} →
+          </a>
+          <Link href="/try-the-coach" className="cu-btn-secondary" style={{ fontSize: 16, padding: "15px 35px", borderColor: "#7F77DD", color: "#534AB7" }}>
+            Try the coach first →
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -1362,11 +1455,12 @@ export default function Home() {
       />
       <HeroSection />
       <DemoLoopSection />
-      <MechanismBand />
+      <TryCoachSection />
       <CoachesSection />
       <FeedbackCardSection />
       <FounderSection />
       <HowItWorksSection />
+      <MechanismBand />
       <NAPLANBasicsSection />
       <ComparisonSection />
       <PricingSection />
