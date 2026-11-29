@@ -5,10 +5,12 @@ import { startVoiceDemo, voiceSupported, type DemoCoach, type DemoScenario, type
 export function VoiceDemo({
   coach,
   scenario,
+  question,
   compact = false,
 }: {
   coach: DemoCoach;
   scenario: DemoScenario;
+  question?: number;
   compact?: boolean;
 }) {
   const name = coach === "leo" ? "Leo" : "Luna";
@@ -25,7 +27,7 @@ export function VoiceDemo({
     handle.current = null;
     setState("idle");
     setMessage("");
-  }, [coach, scenario]);
+  }, [coach, scenario, question]);
 
   if (!voiceSupported()) {
     return (
@@ -42,6 +44,7 @@ export function VoiceDemo({
     handle.current = await startVoiceDemo({
       coach,
       scenario,
+      question,
       onState: (s, m) => {
         setState(s);
         if (m) setMessage(m);
@@ -67,7 +70,7 @@ export function VoiceDemo({
         </button>
       ) : (
         <button className="cu-voice-btn" onClick={start} disabled={!adult} aria-label={`Talk to ${name} by voice`}>
-          🎙 Talk to {name}
+          🎙 {scenario === "practice" ? `Talk to ${name} about this question` : `Talk to ${name}`}
         </button>
       )}
       {state === "live" && <div className="cu-voice-note live">{name} is listening. Just speak, like you would to a person.</div>}
