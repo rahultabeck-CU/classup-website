@@ -43,6 +43,7 @@ import {
   BlogPostReadingCatchup,
   BlogPostYear7MathsShock,
 } from "./pages/BlogPosts";
+import BlogPostIsNaplanPracticeWorthIt from "./pages/BlogPostIsNaplanPracticeWorthIt";
 import Pricing from "./pages/Pricing";
 import Roadmap from "./pages/Roadmap";
 import { Contact, Privacy, Terms, Resources } from "./pages/StaticPages";
@@ -119,6 +120,7 @@ function Router() {
       <Route path="/blog/free-naplan-practice" component={BlogPostFreeNaplanPractice} />
       <Route path="/blog/naplan-anxiety-helping-your-child" component={BlogPostNaplanAnxietyHelpingYourChild} />
       <Route path="/blog/summer-holiday-naplan-practice" component={BlogPostSummerHolidayNaplan} />
+      <Route path="/blog/is-naplan-practice-worth-it" component={BlogPostIsNaplanPracticeWorthIt} />
       <Route path="/blog/luna-vs-leo" component={BlogPostLunaVsLeo} />
       <Route path="/blog/naplan-anxiety-what-parents-can-do" component={BlogPostNAPLANAnxiety} />
       <Route path="/blog/year-5-maths-struggles-term-2" component={BlogPostYear5MathsTerm2} />
