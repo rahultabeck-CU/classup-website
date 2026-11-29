@@ -324,6 +324,18 @@ const LUNA_GREETING: ChatMsg = {
     "Hi, I'm Luna, an AI guide. I can answer questions about ClassUp and NAPLAN for Years 5 and 7. What would you like to know?",
 };
 
+function linkify(text: string): React.ReactNode[] {
+  return text.split(/(https?:\/\/[^\s)]+)/g).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: "#534AB7", fontWeight: 700, textDecoration: "underline" }}>
+        {part.includes("app.classup.com.au") ? "Start the free diagnostic" : part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function AskLunaButton() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([LUNA_GREETING]);
@@ -390,7 +402,7 @@ export function AskLunaButton() {
       <div className="cu-luna-body">
         {messages.map((m, i) => (
           <div key={i} className={m.role === "user" ? "cu-luna-msg user" : "cu-luna-msg"}>
-            {m.content}
+            {linkify(m.content)}
           </div>
         ))}
         {messages.length === 1 && (
