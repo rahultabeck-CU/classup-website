@@ -44,7 +44,7 @@ const STAGES: Stage[] = [
       { title: "Luna and Leo", body: "Two coaches your child chooses between, one calm and methodical, one direct and energetic." },
       { title: "Encouragement that lands", body: "Your child's coach checks in and celebrates real effort through each session, not empty confetti." },
       { title: "Years 5 and 7", body: "Full coverage across all three domains for the two key NAPLAN years." },
-      { title: "No credit card", body: "The summer program is free until 28 February 2027, with no card needed." },
+      { title: "No credit card", body: "The summer program is free until 28 January 2027, with no card needed." },
     ],
   },
   {
