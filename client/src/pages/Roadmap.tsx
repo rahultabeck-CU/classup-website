@@ -311,7 +311,7 @@ export default function Roadmap() {
                 }}
               >
                 <p style={{ fontSize: 16, color: "#534AB7", lineHeight: 1.7, margin: 0, fontWeight: 500 }}>
-                  And if you are invited this summer, it costs nothing to start: the{" "}
+                  And if you join the summer program, it costs nothing to start: the{" "}
                   <strong style={{ fontWeight: 800 }}>free holiday program</strong> runs until {HOLIDAY_PROGRAM_END},
                   with no card needed. Our way of saying thank you to the families who back us before everyone else
                   does.
@@ -375,7 +375,7 @@ export default function Roadmap() {
             </Link>
           </div>
           <p style={{ fontSize: 14, color: "#888", margin: 0 }}>
-            By invitation this summer · Your child's first name is all we ask for · About 30 minutes
+            First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
           </p>
         </div>
       </section>

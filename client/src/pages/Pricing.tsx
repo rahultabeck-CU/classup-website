@@ -65,7 +65,7 @@ export default function Pricing() {
             <em className="cu-italic-accent">That's all you need.</em>
           </h1>
           <p className="cu-body-large mb-8" style={{ maxWidth: 680 }}>
-            The diagnostic is always free. Coaching is $59/month. No lock-in. Cancel anytime. Every feature we build is included. This summer, invited families get the full program free until {HOLIDAY_PROGRAM_END}.
+            The diagnostic is always free. Coaching is $59/month. No lock-in. Cancel anytime. Every feature we build is included. This summer, the first 100 families get the full program free until {HOLIDAY_PROGRAM_END}.
           </p>
 
           {/* Two Pricing Cards */}
@@ -104,14 +104,14 @@ export default function Pricing() {
 
               <div style={{ background: "#EEEDFE", borderRadius: 12, padding: "12px 16px", marginBottom: 20 }}>
                 <span style={{ fontSize: 13, color: "#534AB7", fontWeight: 600 }}>
-                  Free holiday program: invited families get everything free until {HOLIDAY_PROGRAM_END}. No card needed.
+                  Free holiday program: the first 100 families get everything free until {HOLIDAY_PROGRAM_END}. No card needed.
                 </span>
               </div>
 
               <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ width: "100%", justifyContent: "center", display: "flex", fontSize: 16, padding: "16px 0", marginTop: "auto" }}>
                 {CTA_LABEL} &#8594;
               </a>
-              <p style={{ fontSize: 13, color: "#888", textAlign: "center", marginTop: 12 }}>By invitation this summer. No credit card.</p>
+              <p style={{ fontSize: 13, color: "#888", textAlign: "center", marginTop: 12 }}>First 100 families this summer, then a queue. No credit card.</p>
             </div>
 
             {/* Card 2 — Additional child */}
@@ -145,7 +145,7 @@ export default function Pricing() {
               <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ width: "100%", justifyContent: "center", display: "flex", fontSize: 16, padding: "16px 0", marginTop: "auto" }}>
                 {CTA_LABEL} &#8594;
               </a>
-              <p style={{ fontSize: 13, color: "#888", textAlign: "center", marginTop: 12 }}>By invitation this summer. No credit card.</p>
+              <p style={{ fontSize: 13, color: "#888", textAlign: "center", marginTop: 12 }}>First 100 families this summer, then a queue. No credit card.</p>
             </div>
           </div>
 
