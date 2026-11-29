@@ -4,7 +4,7 @@
 export const APP_URL = import.meta.env.VITE_APP_URL ?? "https://app.classup.com.au";
 export const DIAGNOSTIC_URL = `${APP_URL}/auth/sign-up?intent=diagnostic`;
 // Free holiday program, open to all families: first 100 get a place, then a queue. The app grants access until this date.
-export const HOLIDAY_PROGRAM_END = "28 February 2027";
+export const HOLIDAY_PROGRAM_END = "28 January 2027";
 // Label on every primary button.
 export const CTA_LABEL = "Start free diagnostic";
 

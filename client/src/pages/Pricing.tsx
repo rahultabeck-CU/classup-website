@@ -150,7 +150,7 @@ export default function Pricing() {
           </div>
 
           <p style={{ fontSize: 14, color: "#888", textAlign: "center", maxWidth: 560, margin: "0 auto 48px" }}>
-            Free for the first 100 Year 5 and Year 7 families until 28 February 2027. No credit card.
+            Free for the first 100 Year 5 and Year 7 families until 28 January 2027. No credit card.
           </p>
 
           {/* Roadmap teaser */}
