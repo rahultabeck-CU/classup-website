@@ -1304,7 +1304,7 @@ const BLOG_SUMMER_FAQ = [
   {
     question: "Is ClassUp free over the summer holidays?",
     answer:
-      "Yes, for invited families. ClassUp's summer holiday program is free until 28 February 2027 and covers Year 5 and Year 7 Numeracy, Reading and Language Conventions. Places are by invitation, and no credit card is needed.",
+      "Yes. ClassUp's summer holiday program is free until 28 February 2027 and covers Year 5 and Year 7 Numeracy, Reading and Language Conventions. The first 100 families get a place and anyone after that joins a queue. No credit card is needed.",
   },
 ];
 
@@ -1420,7 +1420,7 @@ export function BlogPostSummerHolidayNaplan() {
 
         <h2>Our free summer holiday program</h2>
         <p>
-          We built ClassUp's summer program for exactly this window. Invited families get the full program free until 28
+          We built ClassUp's summer program for exactly this window. The first 100 families get the full program free until 28
           February 2027: the diagnostic, an honest report, and practice with Luna or Leo that adapts to your child's actual
           gaps, across Year 5 and Year 7 Numeracy, Reading and Language Conventions. Every question explains the method and the
           common mistake, so a wrong answer turns into the next right one. No credit card, and nothing to cancel.
@@ -1442,7 +1442,7 @@ export function BlogPostSummerHolidayNaplan() {
 
         <h2>Rest, then a clear picture, then a little practice.</h2>
         <p>
-          That's the whole plan. Request an invite to the free summer program and find out where your child really stands,
+          That's the whole plan. Join the free summer program and find out where your child really stands,
           in about 30 minutes.
         </p>
         <InPostCTA />

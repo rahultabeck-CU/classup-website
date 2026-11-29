@@ -32,7 +32,7 @@ export function FoundersBanner() {
             SUMMER PROGRAM
           </span>
           <span style={{ fontSize: 13, color: "#CCC" }}>
-            The free holiday program runs until {HOLIDAY_PROGRAM_END}. Places are by invitation.
+            The free holiday program runs until {HOLIDAY_PROGRAM_END}. The first 100 families get a place; after that you join the queue.
           </span>
         </div>
         <a
@@ -46,7 +46,7 @@ export function FoundersBanner() {
             whiteSpace: "nowrap",
           }}
         >
-          Request an invite →
+          Start free diagnostic →
         </a>
       </div>
     </div>
