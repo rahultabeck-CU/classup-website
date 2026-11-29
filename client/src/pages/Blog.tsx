@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "is-naplan-practice-worth-it",
+    title: "Is NAPLAN practice worth it? An honest answer for parents",
+    subtitle: "A little, if it is the right kind",
+    date: "November 2026",
+    readTime: "5 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "A few short sessions to learn the online format and find the topics that are wobbly are worth it. Hours of repetitive drilling are not. Here is what helps, what does not, and how much to do before NAPLAN 2027.",
+  },
+  {
     slug: "summer-holiday-naplan-practice",
     title: "Summer holidays before NAPLAN: a calm plan for Year 5 and Year 7",
     subtitle: "How to use the break well without turning it into a boot camp",
