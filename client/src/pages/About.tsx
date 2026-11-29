@@ -73,7 +73,7 @@ export default function About() {
                 <p className="cu-body-card mb-4">
                   The first version was a spreadsheet. Then a Google Form. Then a proper app. Kavya has used
                   every version. She's the reason the feedback explanations are in plain English. She's the
-                  reason the sessions are 30 minutes. She's the reason the Friday email doesn't use the word
+                  reason the sessions are 30 minutes. She's the reason the parent report doesn't use the word
                   "journey."
                 </p>
                 <p style={{ fontSize: 14, color: "#444", fontStyle: "italic", borderLeft: "3px solid #7F77DD", paddingLeft: 16, marginBottom: 16 }}>
@@ -127,10 +127,10 @@ export default function About() {
             <h2 className="cu-h2-card mb-6">Four principles. No exceptions.</h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }} className="values-grid">
               {[
-                { title: "Honesty over comfort", body: "We tell parents what their child's actual gaps are, not a vague 'needs improvement'. We tell children what they got wrong and why, not just 'incorrect'. Honest feedback is the only feedback that helps. If the coaching isn't working, the Friday report says so." },
+                { title: "Honesty over comfort", body: "We tell parents what their child's actual gaps are, not a vague 'needs improvement'. We tell children what they got wrong and why, not just 'incorrect'. Honest feedback is the only feedback that helps. If the coaching isn't working, the parent report says so." },
                 { title: "Specificity over coverage", body: "A child who practises 200 random questions learns less than a child who practises 20 targeted questions on their specific gaps. We choose specificity every time. The diagnostic identifies the gap. The coaching closes it. Nothing else." },
                 { title: "Australian content, always", body: "NAPLAN is an Australian test. Every question in our bank is written specifically for Australian Year 5 and Year 7 students, mapped to ACARA codes. No imported US or UK content. No generic filler. No questions that reference non-Australian contexts." },
-                { title: "Parents deserve real information", body: "The Friday parent email is not a marketing email. It tells you what improved, what's still hard, and what we're working on next week. That's it. No upsells, no fluff, no vague 'great progress this week.' Specific skills. Specific status." },
+                { title: "Parents deserve real information", body: "The parent report is not marketing. It tells you what improved, what's still hard, and what we're working on next week. That's it. No upsells, no fluff, no vague 'great progress this week.' Specific skills. Specific status." },
               ].map((val) => (
                 <div key={val.title} style={{ background: "#F5F2EC", borderRadius: 16, padding: "24px" }}>
                   <div style={{ fontSize: 16, fontWeight: 800, color: "#1A1A1A", marginBottom: 8 }}>{val.title}</div>

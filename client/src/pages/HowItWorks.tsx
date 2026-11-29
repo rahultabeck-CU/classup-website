@@ -28,7 +28,7 @@ const HOW_FAQ = [
     answer: "Whatever fits your family. Little and often works better than one long sitting, and the practice adapts the more your child does, because every answer tells the coach more about what to work on next.",
   },
   {
-    question: "What does the Friday parent email include?",
+    question: "What does the parent report include?",
     answer: "Three things: what improved this week (specific skills), what's still hard (specific skills), and what the coach is working on next week. No marketing language. No vague 'great progress'. Specific, honest, useful.",
   },
   {
@@ -41,7 +41,7 @@ const HOW_FAQ = [
   },
   {
     question: "How do I know if it's working?",
-    answer: "The Friday report tells you. If a skill that was red two weeks ago is now green, it's working. If a skill has been red for three weeks without movement, something isn't connecting and you should email us. We want to know. We're in beta and we take every stuck case seriously.",
+    answer: "The parent report tells you. If a skill that was red two weeks ago is now green, it's working. If a skill has been red for three weeks without movement, something isn't connecting and you should email us. We want to know. We're in beta and we take every stuck case seriously.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function HowItWorks() {
             <em className="cu-italic-accent">No guesswork.</em>
           </h1>
           <p className="cu-body-large mb-8" style={{ maxWidth: 680 }}>
-            Free diagnostic on day one. Personalised practice from day two. Honest report every Friday.
+            Free diagnostic on day one. Personalised practice from day two. Honest parent report in your dashboard.
             Here is exactly what happens, in the order it happens.
           </p>
 
@@ -146,15 +146,15 @@ export default function HowItWorks() {
                 </div>
               </div>
               <div>
-                <h2 className="cu-h2-card mb-3">Friday parent report</h2>
+                <h2 className="cu-h2-card mb-3">Parent report</h2>
                 <p className="cu-body-card mb-4">
-                  Every Friday, you get an email. Three things: what improved this week, what's still hard,
+                  In your parent dashboard, you see three things: what improved this week, what's still hard,
                   and what the coach is working on next week. That's it.
                 </p>
                 <p className="cu-body-card mb-4">
                   No marketing language. No vague "great progress this week." Specific skills, specific
-                  status. If your child is still struggling with algebraic order of operations, the email
-                  says so. If they have closed the gap on place value, the email says that too.
+                  status. If your child is still struggling with algebraic order of operations, the report
+                  says so. If they have closed the gap on place value, the report says that too.
                 </p>
                 <p className="cu-body-card mb-4">
                   You also have access to a parent dashboard that shows the same information in more detail
@@ -162,7 +162,7 @@ export default function HowItWorks() {
                   every question your child answered, every mistake, and every explanation the coach gave.
                 </p>
                 <div style={{ background: "#EEEDFE", borderRadius: 12, padding: "16px 20px", marginBottom: 20 }}>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>EXAMPLE FRIDAY REPORT</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>EXAMPLE PARENT REPORT</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {[
                       { label: "Improved this week", value: "Place value (4-digit numbers): 8 correct in a row", color: "#4A7515" },
@@ -177,7 +177,7 @@ export default function HowItWorks() {
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  {["Every Friday", "Plain English", "Specific skills", "Parent dashboard", "No spam"].map((tag) => (
+                  {["Plain English", "Specific skills", "Parent dashboard", "No spam"].map((tag) => (
                     <span key={tag} style={{ background: "#EEEDFE", color: "#534AB7", fontSize: 12, fontWeight: 600, padding: "4px 10px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
@@ -234,7 +234,7 @@ export default function HowItWorks() {
               {
                 day: "Friday",
                 task: "Parent report",
-                detail: "Session optional on Friday. Parent report arrives by email. Three things: improved, still hard, next week.",
+                detail: "Session optional on Friday. Check the parent report in your dashboard. Three things: improved, still hard, next week.",
                 color: "#EEEDFE",
                 textColor: "#534AB7",
               },

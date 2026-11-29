@@ -125,40 +125,6 @@ export default function CoachLuna() {
             </div>
           </div>
 
-          {/* PARENT TESTIMONIALS */}
-          <div className="cu-eyebrow mb-4" style={{ textAlign: "center" }}>WHAT PARENTS SAY ABOUT LUNA</div>
-          <h2 className="cu-h2 mb-6" style={{ textAlign: "center" }}>From our beta families.</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20, marginBottom: 48 }} className="testimonials-grid">
-            {[
-              {
-                quote: "My daughter was getting the same spelling questions wrong every week with her previous tutor. Luna explained exactly what she was doing wrong and within two sessions she had it. I couldn't believe it.",
-                name: "Priya M.",
-                detail: "Year 5 parent, Melbourne",
-                color: "#EEEDFE",
-                textColor: "#26215C",
-              },
-              {
-                quote: "My son has anxiety and test prep usually makes it worse. Luna's tone is so calm and consistent. He actually looks forward to his sessions now. That's not something I expected.",
-                name: "James T.",
-                detail: "Year 7 parent, Sydney",
-                color: "#EAF3DE",
-                textColor: "#2A3A1A",
-              },
-              {
-                quote: "The Friday report is what sold me. It's not 'great week!' It's 'still struggling with order of operations, here's what we're doing about it.' That's what I need to know.",
-                name: "Sarah K.",
-                detail: "Year 5 parent, Brisbane",
-                color: "#FAEEDA",
-                textColor: "#7A4A00",
-              },
-            ].map((item) => (
-              <div key={item.name} style={{ background: item.color, borderRadius: 16, padding: "20px 24px" }}>
-                <p style={{ fontSize: 14, color: item.textColor, lineHeight: 1.7, marginBottom: 16, fontStyle: "italic" }}>"{item.quote}"</p>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#1A1A1A" }}>{item.name}</div>
-                <div style={{ fontSize: 12, color: "#888" }}>{item.detail}</div>
-              </div>
-            ))}
-          </div>
 
           {/* Sample questions */}
           <div style={{ marginBottom: 48 }}>
