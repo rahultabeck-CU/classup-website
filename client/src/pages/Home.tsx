@@ -75,7 +75,7 @@ function HeroSection() {
             >
               <div className="cu-eyebrow mb-3">SAMPLE DIAGNOSTIC REPORT</div>
               <div style={{ fontSize: 18, fontWeight: 800, color: "#1A1A1A", marginBottom: 4 }}>
-                Kavya's Year 5 Report
+                Mia's Year 5 Report
               </div>
               <div style={{ fontSize: 13, color: "#888", marginBottom: 20 }}>
                 Completed 12 April 2026 · 3 domains
@@ -174,7 +174,7 @@ function DemoLoopSection() {
     {
       step: "01",
       title: "Wrong answer",
-      desc: "Kavya picks option C. Luna shows the question result immediately.",
+      desc: "Mia picks option C. Luna shows the question result immediately.",
       color: "#FAEEDA",
       icon: "✗",
       iconColor: "#EF9F27",
@@ -182,7 +182,7 @@ function DemoLoopSection() {
     {
       step: "02",
       title: "The common mistake",
-      desc: "Luna names what went wrong, not just 'incorrect'. Kavya sees exactly where her thinking broke.",
+      desc: "Luna names what went wrong, not just 'incorrect'. Mia sees exactly where her thinking broke.",
       color: "#EEEDFE",
       icon: "⚠",
       iconColor: "#7F77DD",
@@ -198,7 +198,7 @@ function DemoLoopSection() {
     {
       step: "04",
       title: "Mastered. Move on.",
-      desc: "Once Kavya gets it right consistently, Luna moves to the next gap. No wasted time.",
+      desc: "Once Mia gets it right consistently, Luna moves to the next gap. No wasted time.",
       color: "#F5F2EC",
       icon: "✓",
       iconColor: "#4A7515",
@@ -610,8 +610,8 @@ function HowItWorksSection() {
     },
     {
       num: "03",
-      title: "Friday parent report",
-      body: "Every Friday, you get an email. Three things: what improved, what's still hard, what we're working on next week. Friday parent emails. Real progress, plain English. No spam.",
+      title: "Parent report",
+      body: "A plain-English report in your parent dashboard: what improved, what's still hard, and what we're working on next. Real progress, no spin.",
       tagline: "Honest. Always.",
       color: "#EEEDFE",
       textColor: "#534AB7",
@@ -628,7 +628,7 @@ function HowItWorksSection() {
             <em className="cu-italic-accent">No guesswork.</em>
           </h2>
           <p style={{ fontSize: 15, color: "#444", marginTop: 12 }}>
-            Free diagnostic on day one. Personalised practice from day two. Honest report every Friday.
+            Free diagnostic on day one. Personalised practice from day two. Honest parent report in your dashboard.
           </p>
         </div>
 
@@ -855,14 +855,14 @@ function NAPLANBasicsSection() {
                 <em className="cu-italic-accent">measures.</em>
               </h2>
               <p className="cu-body-card mb-4">
-                NAPLAN tests four domains: Numeracy, Reading, Language Conventions (Spelling + Grammar + Punctuation), and Writing. Year 5 and Year 7 are the years ClassUp covers deepest.
+                NAPLAN tests four domains: Numeracy, Reading, Language Conventions (Spelling + Grammar + Punctuation), and Writing. ClassUp covers three of the four today, for Year 5 and Year 7. Writing is on the roadmap.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {[
                   { label: "Numeracy", desc: "Number, algebra, measurement, space, statistics, probability" },
                   { label: "Reading", desc: "Locating, integrating, and analysing information in texts" },
                   { label: "Language Conventions", desc: "Spelling, grammar, and punctuation, including audio dictation" },
-                  { label: "Writing", desc: "One piece, persuasive or narrative (rotates yearly)" },
+                  { label: "Writing", desc: "One piece, persuasive or narrative (rotates yearly). Not covered by ClassUp yet." },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -953,76 +953,40 @@ const naplanLinkStyle: React.CSSProperties = {
 // SECTION 10 — COMPARISON TABLE
 // ============================================================
 function ComparisonSection() {
-  const rows = [
-    { feature: "NAPLAN-specific content", generic: "Sometimes", franchise: "Sometimes", overseas: "Rarely", classup: true },
-    { feature: "Australian curriculum (ACARA)", generic: "Partial", franchise: "Yes", overseas: "No", classup: true },
-    { feature: "Adapts to your child's gaps", generic: "No", franchise: "No", overseas: "No", classup: true },
-    { feature: "Names the specific mistake", generic: "No", franchise: "Depends on tutor", overseas: "No", classup: true },
-    { feature: "Honest Friday parent report", generic: "No", franchise: "No", overseas: "No", classup: true },
+  const items = [
+    { title: "Built for NAPLAN", body: "Questions that match NAPLAN formats and the Australian Curriculum (ACARA), not generic maths and English drills." },
+    { title: "Finds the gap, not just the score", body: "A score of 6 out of 10 doesn't say which skills are behind. Look for practice that shows you where, and why." },
+    { title: "Explains the mistake", body: "A good explanation names the common error and shows the method, so a wrong answer becomes something to learn from." },
+    { title: "Plain-English reporting for parents", body: "You should be able to see what improved and what's still hard without decoding a dashboard." },
+    { title: "Honest about what it covers", body: "ClassUp covers Numeracy, Reading and Language Conventions for Years 5 and 7 today. Writing is on the roadmap." },
   ];
 
   return (
     <section className="cu-section">
       <div className="container" style={{ maxWidth: 1100 }}>
         <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <div className="cu-eyebrow mb-3">HOW WE COMPARE</div>
+          <div className="cu-eyebrow mb-3">CHOOSING NAPLAN PRACTICE</div>
           <h2 className="cu-h2">
-            Honest comparison,{" "}
-            <em className="cu-italic-accent">not a sales pitch.</em>
+            What to look for in{" "}
+            <em className="cu-italic-accent">NAPLAN practice.</em>
           </h2>
         </div>
-        <div className="cu-card-large" style={{ padding: "32px" }}>
-          <div className="cu-comparison-scroll">
-            <table className="cu-comparison-table" style={{ borderCollapse: "collapse" }}>
-              <thead>
-                <tr>
-                  <th style={{ textAlign: "left", padding: "10px 14px", fontSize: 12, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1, minWidth: 200 }}>
-                    Feature
-                  </th>
-                  <th style={{ padding: "10px 14px", textAlign: "center", minWidth: 140 }}>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>
-                      🇦🇺 BUILT IN MELBOURNE
-                    </div>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: "#1A1A1A" }}>ClassUp</div>
-                    <span style={{ background: "#7F77DD", color: "#FFF", fontSize: 9, fontWeight: 700, padding: "2px 6px", borderRadius: 999, textTransform: "uppercase" }}>
-                      NEW
-                    </span>
-                  </th>
-                  {["Generic edtech subscription", "Franchise tutoring centres", "Imported overseas platforms"].map((col) => (
-                    <th key={col} style={{ padding: "10px 14px", fontSize: 12, fontWeight: 600, color: "#888", textAlign: "center", minWidth: 140 }}>
-                      {col}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row, i) => (
-                  <tr key={row.feature} style={{ borderTop: "1px solid #E8E4D8", background: i % 2 === 0 ? "#FAFAF8" : "#FFF" }}>
-                    <td style={{ padding: "12px 14px", fontSize: 14, fontWeight: 600, color: "#1A1A1A" }}>
-                      {row.feature}
-                    </td>
-                    <td style={{ padding: "12px 14px", textAlign: "center" }}>
-                      <span style={{ color: "#639922", fontSize: 16, fontWeight: 700 }}>✓</span>
-                    </td>
-                    {[row.generic, row.franchise, row.overseas].map((val, j) => (
-                      <td key={j} style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, color: "#666" }}>
-                        {val}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-                <tr style={{ borderTop: "1px solid #E8E4D8", background: "#EEEDFE" }}>
-                  <td colSpan={1} style={{ padding: "14px 14px", textAlign: "center" }}>
-                    <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 12, padding: "8px 14px" }}>
-                      {CTA_LABEL} →
-                    </a>
-                  </td>
-                  <td colSpan={3} style={{ padding: "14px 14px", fontSize: 14, color: "#534AB7", fontStyle: "italic" }}>
-                    We'll prove our value on the free diagnostic. Cancel in one tap if it isn't right.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+        <div className="cu-card-large" style={{ padding: "32px", maxWidth: 820, margin: "0 auto" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            {items.map((item) => (
+              <div key={item.title} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                <span style={{ color: "#639922", fontSize: 16, fontWeight: 700, lineHeight: 1.4 }}>✓</span>
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 2 }}>{item.title}</div>
+                  <div style={{ fontSize: 14, color: "#555", lineHeight: 1.6 }}>{item.body}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: 24, textAlign: "center" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary">
+              {CTA_LABEL} →
+            </a>
           </div>
         </div>
       </div>
@@ -1070,14 +1034,14 @@ function PricingSection() {
               First child
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
-              <span style={{ fontSize: 42, fontWeight: 800, color: "#26215C", lineHeight: 1 }}>$59</span>
-              <span style={{ fontSize: 14, color: "#534AB7" }}>/month</span>
+              <span style={{ fontSize: 42, fontWeight: 800, color: "#26215C", lineHeight: 1 }}>Free</span>
+              <span style={{ fontSize: 14, color: "#534AB7" }}>until 28 February 2027</span>
             </div>
             <div style={{ fontSize: 12, color: "#7F77DD", marginBottom: 20 }}>
-              Includes GST. Month-to-month. Cancel anytime.
+              Regular price after the program: $59/month (incl. GST). Nothing is charged during the program.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
-              {["Free 30-minute diagnostic", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "Friday parent report", "Cancel in one tap"].map((feat) => (
+              {["Free 30-minute diagnostic", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "Parent report in your dashboard", "No credit card"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#26215C" }}>
                   <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
                   {feat}
@@ -1095,14 +1059,14 @@ function PricingSection() {
               Additional child
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
-              <span style={{ fontSize: 42, fontWeight: 800, color: "#1A1A1A", lineHeight: 1 }}>$49</span>
-              <span style={{ fontSize: 14, color: "#888" }}>/month</span>
+              <span style={{ fontSize: 42, fontWeight: 800, color: "#1A1A1A", lineHeight: 1 }}>Free</span>
+              <span style={{ fontSize: 14, color: "#888" }}>until 28 February 2027</span>
             </div>
             <div style={{ fontSize: 12, color: "#888", marginBottom: 20 }}>
-              per additional child on same account
+              Regular price after the program: $49/month per additional child (incl. GST).
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
-              {["Everything in first child plan", "Separate coach selection", "Separate Friday report", "Shared parent dashboard"].map((feat) => (
+              {["Everything in first child plan", "Separate coach selection", "Separate parent report", "Shared parent dashboard"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#444" }}>
                   <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
                   {feat}
@@ -1116,7 +1080,7 @@ function PricingSection() {
         </div>
 
         <p style={{ textAlign: "center", fontSize: 15, color: "#1A1A1A", fontWeight: 600, marginTop: 20 }}>
-          Cancel in one tap from your account. No phone calls. No retention scripts. No guilt.
+          Free for the first 100 Year 5 and Year 7 families. After that, sign-ups join a queue. No credit card.
         </p>
       </div>
       <style>{`
@@ -1216,12 +1180,12 @@ const HOME_FAQ = [
     answer: "ClassUp currently covers Year 5 and Year 7 in depth, the two NAPLAN years where adaptive coaching has the most impact. Year 3 and Year 9 are on our roadmap. If you have a Year 3 or Year 9 child, you can join the waitlist and we'll let you know when we're ready.",
   },
   {
-    question: "Can I cancel anytime?",
-    answer: "Yes. Cancel in one tap from your account settings. No phone calls, no retention scripts, no guilt. If you cancel mid-month, you keep access until the end of the billing period. We don't offer refunds for partial months, but we don't make it hard to leave.",
+    question: "Does it cost anything?",
+    answer: "Not during the summer program. ClassUp is free until 28 February 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child.",
   },
   {
     question: "Is this a year-long commitment?",
-    answer: "No. ClassUp is month-to-month. That said, the coaching is designed to be most useful from your first session through every term ahead, the adaptive model gets better the more your child practises. But you're never locked in.",
+    answer: "No. There is no commitment during the summer program, and regular pricing will be month-to-month. That said, the coaching is designed to be most useful from your first session through every term ahead, the adaptive model gets better the more your child practises. But you're never locked in.",
   },
   {
     question: "How is this different from past NAPLAN papers?",
@@ -1370,10 +1334,10 @@ const HOME_SCHEMA = [
       },
       {
         "@type": "Question",
-        "name": "Can I cancel anytime?",
+        "name": "Does it cost anything?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Cancel in one tap from your account settings. No phone calls, no retention scripts, no guilt. If you cancel mid-month, you keep access until the end of the billing period."
+          "text": "Not during the summer program. ClassUp is free until 28 February 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child."
         }
       },
       {

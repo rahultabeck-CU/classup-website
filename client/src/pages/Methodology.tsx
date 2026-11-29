@@ -190,20 +190,20 @@ export default function Methodology() {
                 <div style={{ fontSize: 48, fontWeight: 800, color: "#E8E4D8", fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: 1 }}>04</div>
                 <h2 className="cu-h2-card mb-3">Report honestly.</h2>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {["Every Friday", "Plain English", "No fluff", "Specific skills"].map((tag) => (
+                  {["Plain English", "No fluff", "Specific skills"].map((tag) => (
                     <span key={tag} style={{ background: "#EAF3DE", color: "#4A7515", fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
               </div>
               <div>
                 <p className="cu-body-card mb-4">
-                  Every Friday, parents receive an email. Three things: what improved this week, what's still
+                  Parents can see three things in their dashboard: what improved this week, what's still
                   hard, what we're working on next week. That's it.
                 </p>
                 <p className="cu-body-card mb-4">
                   No marketing language. No vague "great progress this week." Specific skills, specific status.
-                  If your child is still struggling with algebraic order of operations, the email says so. If
-                  they have closed the gap on place value, the email says that too.
+                  If your child is still struggling with algebraic order of operations, the report says so. If
+                  they have closed the gap on place value, the report says that too.
                 </p>
                 <p className="cu-body-card mb-4">
                   Parents also have access to a dashboard that shows the same information in more detail:

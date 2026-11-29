@@ -90,7 +90,7 @@ export default function Pricing() {
                   "Luna or Leo adaptive coaching",
                   "Specific mistake explanations",
                   "Parent dashboard with full session history",
-                  "Weekly Friday email report",
+                  "Parent report in your dashboard",
                   "Every future feature as we build it",
                 ].map((feature) => (
                   <div key={feature} style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -150,7 +150,7 @@ export default function Pricing() {
           </div>
 
           <p style={{ fontSize: 14, color: "#888", textAlign: "center", maxWidth: 560, margin: "0 auto 48px" }}>
-            Cancel in one tap from your account. No phone calls. No retention scripts. No guilt.
+            Free for the first 100 Year 5 and Year 7 families until 28 February 2027. No credit card.
           </p>
 
           {/* Roadmap teaser */}

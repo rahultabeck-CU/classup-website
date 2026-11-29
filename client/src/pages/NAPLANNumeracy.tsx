@@ -209,7 +209,7 @@ export default function NAPLANNumeracy() {
                 practised until it's solid.
               </p>
               <p className="cu-body-card mb-6">
-                The Friday parent report tells you which Numeracy skills improved that week, which are
+                The parent report tells you which Numeracy skills improved that week, which are
                 still being worked on, and what the plan is for next week. No vague "making progress."
                 Specific skills. Specific status.
               </p>
