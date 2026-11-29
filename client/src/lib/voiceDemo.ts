@@ -22,6 +22,13 @@ export interface VoiceDemoOptions {
 
 const MINT_URL = `${APP_URL}/api/voice/demo-session`;
 
+/** Wakes the voice service ahead of a call so the first start isn't slowed by a cold start. */
+export function warmVoiceService(): void {
+  try {
+    void fetch(MINT_URL, { method: "GET", mode: "cors", cache: "no-store" }).catch(() => {});
+  } catch {}
+}
+
 export function voiceSupported(): boolean {
   return (
     typeof window !== "undefined" &&
@@ -65,21 +72,27 @@ export async function startVoiceDemo(opts: VoiceDemoOptions): Promise<VoiceDemoH
   opts.onState("connecting");
 
   try {
-    // Microphone first, so a refusal fails fast before we spend a mint.
+    // Microphone permission and the credential mint run together: the mint is the slow
+    // part, so it starts at once. If the microphone is refused, the unused credential
+    // simply expires.
+    const micP = navigator.mediaDevices.getUserMedia({ audio: true });
+    const mintP = fetch(MINT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ adult: true, coach: opts.coach, scenario: opts.scenario, question: opts.question }),
+    }).catch(() => null);
+    micP.catch(() => {});
+
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await micP;
     } catch {
       finish("error", "We couldn't use your microphone. Please allow microphone access in your browser and try again.");
       return { stop: () => {} };
     }
 
-    const res = await fetch(MINT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ adult: true, coach: opts.coach, scenario: opts.scenario, question: opts.question }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ephemeralKey || !data.callsUrl) {
+    const res = await mintP;
+    const data = res ? await res.json().catch(() => ({})) : {};
+    if (!res || !res.ok || !data.ephemeralKey || !data.callsUrl) {
       finish("error", data.error || "Voice isn't available right now. Please try again shortly.");
       return { stop: () => {} };
     }

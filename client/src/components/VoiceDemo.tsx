@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { startVoiceDemo, voiceSupported, type DemoCoach, type DemoScenario, type VoiceDemoHandle, type VoiceState } from "@/lib/voiceDemo";
+import { startVoiceDemo, voiceSupported, warmVoiceService, type DemoCoach, type DemoScenario, type VoiceDemoHandle, type VoiceState } from "@/lib/voiceDemo";
 
 // Adult voice demo control: attestation, start, live status and stop.
 export function VoiceDemo({
@@ -22,6 +22,8 @@ export function VoiceDemo({
   const handle = useRef<VoiceDemoHandle | null>(null);
 
   useEffect(() => () => handle.current?.stop(), []);
+  // Wake the voice service as soon as the control appears.
+  useEffect(() => { warmVoiceService(); }, []);
   // Switching coach or scenario ends any running call.
   useEffect(() => {
     handle.current?.stop();
@@ -64,7 +66,7 @@ export function VoiceDemo({
     <div className={compact ? "cu-voice cu-voice-compact" : "cu-voice"}>
       {busy ? (
         <button className="cu-voice-btn stop" onClick={() => handle.current?.stop()} aria-label={`End the conversation with ${name}`}>
-          {state === "connecting" ? "Connecting..." : `Stop · ${mm}:${ss} left`}
+          {state === "connecting" ? `${name} is joining...` : `Stop · ${mm}:${ss} left`}
         </button>
       ) : confirming ? (
         <div className="cu-voice-confirm" role="group" aria-label="Adult confirmation">
@@ -81,7 +83,7 @@ export function VoiceDemo({
           </div>
         </div>
       ) : (
-        <button className="cu-voice-btn cta" onClick={() => setConfirming(true)} aria-label={`Talk to ${name} by voice`}>
+        <button className="cu-voice-btn cta" onClick={() => { warmVoiceService(); setConfirming(true); }} aria-label={`Talk to ${name} by voice`}>
           <span className="cu-voice-btn-icon" aria-hidden="true">🎙</span>
           <span className="cu-voice-btn-text">
             {scenario === "practice" ? `Talk to ${name} about this question` : `Talk to your coach ${name} and get help`}
