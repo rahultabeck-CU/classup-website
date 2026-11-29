@@ -59,6 +59,7 @@ export function FoundersBanner() {
 const NAV_LINKS = [
   { label: "NAPLAN", href: "/naplan" },
   { label: "Coaches", href: "/coaches" },
+  { label: "Try the coach", href: "/try-the-coach" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Roadmap", href: "/roadmap" },

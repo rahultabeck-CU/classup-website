@@ -767,3 +767,20 @@
     }
   }
 }
+
+/* Voice demo */
+.cu-voice { display: flex; flex-direction: column; gap: 10px; }
+.cu-voice-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: #1a1a1a; cursor: pointer; }
+.cu-voice-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: #534ab7; }
+.cu-voice-btn { min-height: 48px; border-radius: 999px; border: 0; background: #534ab7; color: #fff; font-weight: 800; font-size: 15px; padding: 0 22px; cursor: pointer; }
+.cu-voice-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.cu-voice-btn.stop { background: #1a1a1a; }
+.cu-voice-note { font-size: 12.5px; color: #555; line-height: 1.45; }
+.cu-voice-note.live { color: #534ab7; font-weight: 700; }
+.cu-voice-note.err { color: #a32d2d; }
+.cu-voice-note.small { font-size: 11px; color: #777; }
+.cu-voice-compact .cu-voice-btn { min-height: 44px; font-size: 14px; }
+.cu-luna-tabs { display: flex; gap: 6px; padding: 8px 12px 0; }
+.cu-luna-tabs button { flex: 1; min-height: 36px; border-radius: 999px; border: 1px solid #d9d4f2; background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+.cu-luna-tabs button.on { background: #534ab7; color: #fff; border-color: #534ab7; }
+.cu-luna-voice { padding: 16px; overflow-y: auto; flex: 1; }
