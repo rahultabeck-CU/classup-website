@@ -71,6 +71,16 @@ export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   if (!allowedOrigin(req)) return res.status(403).json({ error: "Forbidden" });
 
+  // Vercel BotID (Basic): refuse automated clients. If the check itself errors, carry on:
+  // the origin lock, rate limit, input caps and the workspace spend limit still apply.
+  try {
+    const { checkBotId } = await import("botid/server");
+    const verification = await checkBotId();
+    if (verification.isBot) return res.status(403).json({ error: "Forbidden" });
+  } catch {
+    console.error("ask-luna botid check unavailable");
+  }
+
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return res.status(503).json({ error: "Luna is unavailable right now. Please email info@classup.com.au." });
 
