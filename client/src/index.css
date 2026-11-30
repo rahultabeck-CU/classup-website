@@ -796,3 +796,7 @@
 .cu-luna-tabs button { flex: 1; min-height: 36px; border-radius: 999px; border: 1px solid #d9d4f2; background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
 .cu-luna-tabs button.on { background: #534ab7; color: #fff; border-color: #534ab7; }
 .cu-luna-voice { padding: 16px; overflow-y: auto; flex: 1; }
+
+/* Try-the-coach CTA: the same warm orange as the voice button, so it stands out from the purple. */
+.cu-btn-coach { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: linear-gradient(135deg, #ff8a3d 0%, #f4511e 100%); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px rgba(244, 81, 30, 0.38); transition: transform .15s ease; }
+.cu-btn-coach:hover { transform: translateY(-2px); color: #fff; }

@@ -38,7 +38,7 @@ function HeroSection() {
               <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 15, padding: "15px 28px" }}>
                 {CTA_LABEL} →
               </a>
-              <Link href="/try-the-coach" className="cu-btn-secondary" style={{ fontSize: 15, padding: "14px 27px", borderColor: "#7F77DD", color: "#534AB7" }}>
+              <Link href="/try-the-coach" className="cu-btn-coach" style={{ fontSize: 15, padding: "14px 27px" }}>
                 Try the coach first →
               </Link>
             </div>
@@ -314,7 +314,7 @@ function TryCoachSection() {
               Try to trick it. Ask for the answer. Guess a wrong one. See how it responds before your child ever speaks to it.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-              <Link href="/try-the-coach" className="cu-btn-primary" style={{ fontSize: 15, padding: "15px 28px" }}>
+              <Link href="/try-the-coach" className="cu-btn-coach" style={{ fontSize: 15, padding: "15px 28px" }}>
                 Try the coach →
               </Link>
               <a href={DIAGNOSTIC_URL} className="cu-btn-secondary" style={{ fontSize: 15, padding: "14px 27px" }}>
@@ -1319,7 +1319,7 @@ function FinalCTASection() {
           <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px" }}>
             {CTA_LABEL} →
           </a>
-          <Link href="/try-the-coach" className="cu-btn-secondary" style={{ fontSize: 16, padding: "15px 35px", borderColor: "#7F77DD", color: "#534AB7" }}>
+          <Link href="/try-the-coach" className="cu-btn-coach" style={{ fontSize: 16, padding: "15px 35px" }}>
             Try the coach first →
           </Link>
         </div>
