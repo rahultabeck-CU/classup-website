@@ -144,3 +144,140 @@ export async function startVoiceDemo(opts: VoiceDemoOptions): Promise<VoiceDemoH
 
   return { stop: () => finish("ended") };
 }
+
+// ---------------------------------------------------------------------------------------
+// Pre-connection. Once the adult has ticked the confirmation, the credential is minted and
+// the connection to the realtime service is opened WITHOUT the microphone. Pressing Start
+// then only has to ask for the microphone and attach it, so the coach can speak straight
+// away. The microphone is never requested before Start. An unused connection is closed
+// after PREP_TTL_MS, when the box is unticked, or when the control goes away.
+// ---------------------------------------------------------------------------------------
+const PREP_TTL_MS = 45_000;
+
+export interface PreparedVoice {
+  /** Start the call. Falls back to a fresh connection if the prepared one is not usable. */
+  begin: (cb: Pick<VoiceDemoOptions, "onState" | "onTick">) => Promise<VoiceDemoHandle>;
+  cancel: () => void;
+}
+
+export function prepareVoiceDemo(base: Pick<VoiceDemoOptions, "coach" | "scenario" | "question">): PreparedVoice {
+  let pc: RTCPeerConnection | null = null;
+  let audio: HTMLAudioElement | null = null;
+  let events: RTCDataChannel | null = null;
+  let sender: RTCRtpSender | null = null;
+  let maxSeconds = 300;
+  let dead = false;
+  let used = false;
+  let expiry: ReturnType<typeof setTimeout> | null = null;
+
+  const teardown = () => {
+    dead = true;
+    if (expiry) clearTimeout(expiry);
+    expiry = null;
+    try { pc?.close(); } catch {}
+    if (audio) { audio.srcObject = null; audio.remove(); }
+    pc = null; audio = null; events = null; sender = null;
+  };
+
+  const opened = new Promise<boolean>((resolve) => {
+    (async () => {
+      try {
+        const res = await fetch(MINT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adult: true, coach: base.coach, scenario: base.scenario, question: base.question }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (dead || !res.ok || !data.ephemeralKey || !data.callsUrl) { teardown(); return resolve(false); }
+        maxSeconds = Number(data.maxSeconds) || 300;
+
+        pc = new RTCPeerConnection();
+        audio = document.createElement("audio");
+        audio.autoplay = true;
+        audio.setAttribute("playsinline", "true");
+        document.body.appendChild(audio);
+        pc.ontrack = (e) => { if (audio) audio.srcObject = e.streams[0] ?? null; };
+        // No microphone yet: reserve the audio line and attach the microphone on Start.
+        sender = pc.addTransceiver("audio", { direction: "sendrecv" }).sender;
+        events = pc.createDataChannel("oai-events");
+        events.addEventListener("open", () => resolve(true));
+        pc.addEventListener("connectionstatechange", () => {
+          if (pc && (pc.connectionState === "failed" || pc.connectionState === "closed")) resolve(false);
+        });
+
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        const sdp = await fetch(data.callsUrl, {
+          method: "POST",
+          body: offer.sdp,
+          headers: { Authorization: `Bearer ${data.ephemeralKey}`, "Content-Type": "application/sdp" },
+        });
+        if (!sdp.ok || dead) { teardown(); return resolve(false); }
+        await pc.setRemoteDescription({ type: "answer", sdp: await sdp.text() });
+        expiry = setTimeout(() => { if (!used) { teardown(); resolve(false); } }, PREP_TTL_MS);
+      } catch {
+        teardown();
+        resolve(false);
+      }
+    })();
+  });
+
+  return {
+    cancel: () => { if (!used) teardown(); },
+    begin: async (cb) => {
+      used = true;
+      cb.onState("connecting");
+      let stream: MediaStream | null = null;
+      const micP = navigator.mediaDevices.getUserMedia({ audio: true });
+      micP.catch(() => {});
+      const ready = await opened;
+      if (!ready || dead || !pc || !sender || !events) {
+        // Prepared connection unusable: do the normal full start instead.
+        try { (await micP).getTracks().forEach((t) => t.stop()); } catch {}
+        teardown();
+        return startVoiceDemo({ ...base, ...cb });
+      }
+      try {
+        stream = await micP;
+      } catch {
+        teardown();
+        cb.onState("error", "We couldn't use your microphone. Please allow microphone access in your browser and try again.");
+        return { stop: () => {} };
+      }
+
+      let finished = false;
+      let timer: ReturnType<typeof setInterval> | null = null;
+      const finish = (state: VoiceState, message?: string) => {
+        if (finished) return;
+        finished = true;
+        if (timer) clearInterval(timer);
+        try { stream?.getTracks().forEach((t) => t.stop()); } catch {}
+        teardown();
+        cb.onState(state, message);
+      };
+      pc.addEventListener("connectionstatechange", () => {
+        if (pc && (pc.connectionState === "failed" || pc.connectionState === "disconnected")) {
+          finish("error", "The connection dropped. Please try again.");
+        }
+      });
+
+      try {
+        await sender.replaceTrack(stream.getAudioTracks()[0]);
+        try { await audio?.play(); } catch {}
+        events.send(JSON.stringify({ type: "response.create" }));
+      } catch {
+        finish("error", "Voice couldn't start. Please try again.");
+        return { stop: () => {} };
+      }
+      cb.onState("live");
+      let left = maxSeconds;
+      cb.onTick?.(left);
+      timer = setInterval(() => {
+        left -= 1;
+        cb.onTick?.(left);
+        if (left <= 0) finish("ended", "That's the end of the demo. Start the free diagnostic to keep going.");
+      }, 1000);
+      return { stop: () => finish("ended") };
+    },
+  };
+}
