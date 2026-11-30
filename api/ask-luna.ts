@@ -59,9 +59,11 @@ function rateLimited(ip: string): boolean {
 }
 
 function allowedOrigin(req: any): boolean {
+  // Browsers always send Origin on a cross-origin or POST fetch, so a missing Origin is a
+  // script or curl call and is refused. Previews are limited to this project's own deploys.
   const origin = String(req.headers?.origin || "");
-  if (!origin) return true;
-  return /^https:\/\/(www\.)?classup\.com\.au$/.test(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
+  if (!origin) return false;
+  return /^https:\/\/(www\.)?classup\.com\.au$/.test(origin) || /^https:\/\/classup-website(-[a-z0-9]+)*-rahultabeck-cus-projects\.vercel\.app$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
 }
 
 export default async function handler(req: any, res: any) {
@@ -75,6 +77,8 @@ export default async function handler(req: any, res: any) {
   if (rateLimited(clientIp(req))) {
     return res.status(429).json({ error: "You've asked a lot of questions. Please try again in a few minutes, or email info@classup.com.au." });
   }
+
+  if (Number(req.headers?.["content-length"] || 0) > 20_000) return res.status(413).json({ error: "Too large" });
 
   let body = req.body;
   if (typeof body === "string") {
