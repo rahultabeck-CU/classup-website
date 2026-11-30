@@ -405,6 +405,11 @@ export default function NaplanYear5Hub() {
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
+            <div style={{ marginTop: 16 }}>
+              <Link href="/try-the-coach" className="cu-btn-coach" style={{ fontSize: 16, padding: "15px 32px" }}>
+                Try the coach first &#8594;
+              </Link>
+            </div>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 14 }}>
               First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
             </p>
