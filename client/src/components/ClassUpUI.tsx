@@ -366,12 +366,12 @@ export function AskLunaButton() {
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.reply) {
-        setError(data.error || "Luna is having a moment. Please try again, or email info@classup.com.au.");
+        setError(data.error || "Luna is having a moment. Please try again, or email rahul@classup.com.au.");
       } else {
         setMessages([...next, { role: "assistant", content: data.reply }]);
       }
     } catch {
-      setError("Couldn't reach Luna. Please try again, or email info@classup.com.au.");
+      setError("Couldn't reach Luna. Please try again, or email rahul@classup.com.au.");
     } finally {
       setBusy(false);
     }
