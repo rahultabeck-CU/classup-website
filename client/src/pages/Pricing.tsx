@@ -29,7 +29,7 @@ const PRICING_FAQ = [
   },
   {
     question: "Is my child's data safe?",
-    answer: "Yes. All data is stored in Australian data centres. We do not sell or share your child's data with third parties. Full details in our Privacy Policy.",
+    answer: "Yes. Your child's records are stored in Australia. Voice and AI coaching are processed securely by Microsoft and Anthropic, and we never sell or share your child's data. Full details in our Privacy Policy.",
   },
   {
     question: "Does the $59 include everything on the roadmap?",

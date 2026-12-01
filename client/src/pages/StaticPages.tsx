@@ -160,7 +160,7 @@ export function Privacy() {
               },
               {
                 title: "Where your data is stored",
-                body: "All data is stored in Australian data centres. We use AWS Sydney (ap-southeast-2) for all data storage and processing. We do not transfer your data outside Australia.",
+                body: "Your account and your child's records (answers, progress and reports) are stored in Australia, in Sydney (ap-southeast-2). Two kinds of processing happen overseas, in the United States: the AI that writes coaching replies, explanations and parent notes (Anthropic), and live voice calls with Luna or Leo (Microsoft Azure). Nothing identifying is sent with them, and neither keeps the content to train its models. ClassUp does not record or keep voice audio. Voice is only used once a parent turns it on and agrees to this.",
               },
               {
                 title: "How your child's data is processed by AI",
