@@ -37,7 +37,7 @@ const STAGES: Stage[] = [
     pill: "Live",
     items: [
       { title: "Talk to Luna or Leo, out loud", body: "Your child can talk a question through with their coach during practice. The coach guides one step at a time and never hands over the answer. Parents switch voice on for each child." },
-      { title: "Ask your coach about your child", body: "New: parents can ask Luna or Leo how their child is going. The overall picture, what's improving and what the coach is working on next, in plain English." },
+      { title: "Ask your coach about your child", body: "New: parents can ask Luna or Leo how their child is going, by typing or talking (up to 10 minutes of voice a week). The overall picture, what's improving and what the coach is working on next, in plain English." },
       { title: "Ask your coach anything", body: "A coach chat your child can use mid-question for a hint or a nudge, in their own words." },
       { title: "Free skill diagnostic", body: "An honest, skill-by-skill picture of where your child stands across Numeracy, Reading and Language Conventions." },
       { title: "Adaptive practice", body: "Questions that adjust to your child's actual gaps, getting easier or harder based on how they answer." },
