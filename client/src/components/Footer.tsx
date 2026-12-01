@@ -79,7 +79,6 @@ export function Footer() {
               <Link href="/how-it-works" style={linkStyle}>How It Works</Link>
               <Link href="/methodology" style={linkStyle}>Methodology</Link>
               <Link href="/pricing" style={linkStyle}>Pricing</Link>
-              <Link href="/roadmap" style={linkStyle}>Roadmap</Link>
               <a href={DIAGNOSTIC_URL} style={linkStyle}>Free Diagnostic</a>
             </div>
           </div>
@@ -103,6 +102,7 @@ export function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <Link href="/about" style={linkStyle}>About</Link>
               <Link href="/blog" style={linkStyle}>Blog</Link>
+              <Link href="/roadmap" style={linkStyle}>Roadmap</Link>
               <Link href="/resources" style={linkStyle}>Resources</Link>
               <Link href="/contact" style={linkStyle}>Contact</Link>
               <Link href="/privacy" style={linkStyle}>Privacy Policy</Link>

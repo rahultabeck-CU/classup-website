@@ -148,9 +148,9 @@ export default function About() {
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 48 }}>
             {[
-              { version: "Here now", items: ["Numeracy, Reading, Language Conventions", "Year 5 and Year 7", "Luna and Leo", "Free diagnostic", "Honest parent reports"], status: "live", color: "#EAF3DE", textColor: "#4A7515" },
-              { version: "Building next", items: ["Voice coaching", "Writing support", "Be the Teacher", "Direct sign-up"], status: "target: 3–4 months", color: "#EEEDFE", textColor: "#534AB7" },
-              { version: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years", "Ask your coach anything"], status: "target: 4–6 months", color: "#FAEEDA", textColor: "#B36B0A" },
+              { version: "Here now", items: ["Numeracy, Reading, Language Conventions", "Year 5 and Year 7", "Luna and Leo", "Voice coaching", "Ask your coach about your child", "Free diagnostic", "Honest parent reports"], status: "live", color: "#EAF3DE", textColor: "#4A7515" },
+              { version: "Building next", items: ["Writing support", "Be the Teacher", "Direct sign-up"], status: "target: 3–4 months", color: "#EEEDFE", textColor: "#534AB7" },
+              { version: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years"], status: "target: 4–6 months", color: "#FAEEDA", textColor: "#B36B0A" },
             ].map((item) => (
               <div key={item.version} style={{ background: item.color, borderRadius: 16, padding: "20px 24px" }}>
                 <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>

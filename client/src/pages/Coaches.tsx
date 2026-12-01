@@ -294,13 +294,13 @@ export default function Coaches() {
             {[
               {
                 title: "No video calls",
-                body: "Luna and Leo are text-based coaches. There are no video sessions, no live calls, no scheduled appointments. This is a deliberate choice for v1.0. We wanted to build something that works in 30 minutes after school, not something that requires booking.",
+                body: "Luna and Leo coach by text and by voice inside practice. There are no video sessions and no scheduled appointments. We wanted something that works in 30 minutes after school, not something that requires booking.",
                 color: "#FAEEDA",
                 textColor: "#B36B0A",
               },
               {
-                title: "No voice chat (yet)",
-                body: "Voice coaching is on the roadmap for v1.1. We are being careful here, the audio dictation component of NAPLAN is important, and we want to get voice right rather than ship it fast. We will announce when it is ready.",
+                title: "No voice without a parent",
+                body: "Voice is off until a parent switches it on for each child. Typing always works, and the coach never hands over the answer, out loud or in writing.",
                 color: "#EEEDFE",
                 textColor: "#534AB7",
               },
