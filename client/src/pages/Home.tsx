@@ -1209,7 +1209,7 @@ function TrustStripSection() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
-                { icon: "🇦🇺", title: "Australian-hosted data", desc: "All data stored in Australian data centres. Not US, not EU." },
+                { icon: "🇦🇺", title: "Records kept in Australia", desc: "Your child's records are stored in Australia. Voice and AI coaching are processed securely by Microsoft and Anthropic." },
                 { icon: "🔒", title: "No data selling", desc: "Your child's practice history is theirs. We don't sell it, share it, or use it for advertising." },
                 { icon: "📋", title: "Privacy by design", desc: "We collect only what's needed to make coaching work. Read our full privacy policy." },
               ].map((item) => (
