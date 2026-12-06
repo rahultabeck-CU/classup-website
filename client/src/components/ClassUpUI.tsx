@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { DIAGNOSTIC_URL, type SampleQuestion, CTA_LABEL } from "@/lib/classup";
+import { APP_URL, DIAGNOSTIC_URL, type SampleQuestion, CTA_LABEL } from "@/lib/classup";
 import { VoiceDemo } from "@/components/VoiceDemo";
+import { startWavRecorder, type WavRecorder } from "@/lib/wavRecorder";
 
 // ============================================================
 // SAMPLE QUESTION CARD
@@ -310,19 +311,155 @@ export function StickyCTA() {
 // ============================================================
 // ASK LUNA FLOATING BUTTON
 // ============================================================
-type ChatMsg = { role: "user" | "assistant"; content: string };
+type ChatMsg = { role: "user" | "assistant"; content: string; askTeam?: boolean };
+type TeamState = "sending" | "sent" | "failed";
+const FEEDBACK_URL = `${APP_URL}/api/public/feedback`;
+const FEEDBACK_VOICE_URL = `${APP_URL}/api/public/feedback/transcribe`;
+
+const FEEDBACK_KINDS: Array<{ kind: "feedback" | "problem" | "question"; label: string }> = [
+  { kind: "feedback", label: "Idea or feedback" },
+  { kind: "problem", label: "Something isn't working" },
+  { kind: "question", label: "A question for the team" },
+];
+
+// CC-LUNA-KB-01: feedback from the website goes straight to the founder. Type it or say it;
+// a voice note is turned into text in Sydney for the visitor to check, and is not kept.
+function LunaFeedback({ onDone }: { onDone: () => void }) {
+  const [kind, setKind] = useState<"feedback" | "problem" | "question">("feedback");
+  const [text, setText] = useState("");
+  const [email, setEmail] = useState("");
+  const [channel, setChannel] = useState<"text" | "voice">("text");
+  const [recording, setRecording] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [working, setWorking] = useState<"" | "transcribing" | "sending">("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const recRef = useRef<WavRecorder | null>(null);
+
+  useEffect(() => {
+    if (!recording) return;
+    const id = window.setInterval(() => setSeconds((v) => v + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [recording]);
+  useEffect(() => () => recRef.current?.cancel(), []);
+
+  async function stop() {
+    const rec = recRef.current;
+    recRef.current = null;
+    setRecording(false);
+    if (!rec) return;
+    const wav = await rec.stop();
+    setWorking("transcribing");
+    try {
+      const r = await fetch(FEEDBACK_VOICE_URL, { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.text) {
+        setError(data.error === "no_speech" ? "I couldn't hear any words. Please try again, a little closer to the microphone." : "The voice note didn't work. Please try again or type it.");
+      } else {
+        setText((t) => (t ? `${t} ${data.text}` : data.text).slice(0, 2000));
+        setChannel("voice");
+      }
+    } catch {
+      setError("The voice note didn't work. Please try again or type it.");
+    } finally {
+      setWorking("");
+    }
+  }
+
+  async function record() {
+    setError("");
+    try {
+      setSeconds(0);
+      recRef.current = await startWavRecorder(60, () => void stop());
+      setRecording(true);
+    } catch {
+      setError("The microphone isn't available. Check your browser's permission, or type instead.");
+    }
+  }
+
+  async function sendIt() {
+    if (text.trim().length < 2 || working) return;
+    setWorking("sending");
+    setError("");
+    try {
+      const r = await fetch(FEEDBACK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, channel, message: text.trim(), contactEmail: email.trim() || null, page: window.location.pathname }),
+      });
+      if (!r.ok) throw new Error(r.status === 429 ? "limit" : "failed");
+      setSent(true);
+    } catch (e) {
+      setError((e as Error).message === "limit" ? "You've sent a lot today. Please email rahul@classup.com.au instead." : "That didn't send. Please try again.");
+    } finally {
+      setWorking("");
+    }
+  }
+
+  if (sent) {
+    return (
+      <div className="cu-luna-voice" data-testid="luna-feedback-sent">
+        <p style={{ fontWeight: 800, fontSize: 16, margin: "0 0 8px" }}>Thank you. It has gone to the team.</p>
+        <p style={{ fontSize: 14, lineHeight: 1.5, margin: "0 0 14px" }}>
+          Rahul, ClassUp's founder, reads every message.{email.trim() ? " If you asked something, he'll reply by email." : ""}
+        </p>
+        <button className="cu-luna-send" onClick={onDone}>Back to chat</button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="cu-luna-voice cu-luna-fb" data-testid="luna-feedback">
+      <p style={{ fontSize: 14, lineHeight: 1.5, margin: "0 0 10px" }}>Goes straight to Rahul, ClassUp's founder. Type it or say it.</p>
+      <div className="cu-luna-fb-kinds" role="radiogroup" aria-label="What is it about?">
+        {FEEDBACK_KINDS.map((k) => (
+          <button key={k.kind} type="button" role="radio" aria-checked={kind === k.kind} className={kind === k.kind ? "on" : ""} onClick={() => setKind(k.kind)}>
+            {k.label}
+          </button>
+        ))}
+      </div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value.slice(0, 2000))}
+        rows={5}
+        placeholder="What would you like us to know? Please don't include your child's name."
+        aria-label="Your message"
+        className="cu-luna-input cu-luna-fb-text"
+      />
+      <button type="button" className="cu-luna-fb-rec" onClick={() => (recording ? void stop() : void record())} disabled={working !== ""} data-testid="luna-feedback-record">
+        {recording ? `■ Stop recording (${seconds}s of 60s)` : working === "transcribing" ? "Turning your voice into text…" : "🎙 Say it instead"}
+      </button>
+      <p className="cu-luna-note" style={{ margin: "4px 0 10px" }}>Voice notes are turned into text in Sydney so you can check them. The recording isn't kept.</p>
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value.slice(0, 254))}
+        placeholder="Your email, if you'd like a reply (optional)"
+        aria-label="Your email, if you'd like a reply"
+        className="cu-luna-input"
+      />
+      {error && <div className="cu-luna-msg err" style={{ marginTop: 8 }}>{error}</div>}
+      <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+        <button type="button" className="cu-luna-fb-cancel" onClick={onDone}>Cancel</button>
+        <button type="button" className="cu-luna-send" style={{ flex: 1 }} disabled={text.trim().length < 2 || working !== "" || recording} onClick={() => void sendIt()} data-testid="luna-feedback-send">
+          {working === "sending" ? "Sending…" : "Send"}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 const LUNA_STARTERS = [
   "What is ClassUp?",
   "How does the free diagnostic work?",
   "Is it really free?",
-  "How can I try it with my child?",
+  "Why is there no timer in the diagnostic?",
 ];
 
 const LUNA_GREETING: ChatMsg = {
   role: "assistant",
   content:
-    "Hi, I'm Luna, an AI guide. I can answer questions about ClassUp and NAPLAN for Years 5 and 7. What would you like to know?",
+    "Hi, I'm Luna, an AI guide. Ask me anything about ClassUp and NAPLAN for Years 5 and 7, including why things work the way they do. If I can't answer, I'll pass your question to the team.",
 };
 
 function linkify(text: string): React.ReactNode[] {
@@ -343,7 +480,25 @@ export function AskLunaButton() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"chat" | "voice">("chat");
+  const [tab, setTab] = useState<"chat" | "voice" | "feedback">("chat");
+  const [team, setTeam] = useState<Record<number, TeamState>>({});
+
+  async function askTeam(index: number) {
+    if (team[index] === "sending" || team[index] === "sent") return;
+    const question = [...messages.slice(0, index)].reverse().find((m) => m.role === "user")?.content;
+    if (!question) return;
+    setTeam((t) => ({ ...t, [index]: "sending" }));
+    try {
+      const r = await fetch(FEEDBACK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "question", channel: "text", message: question, lunaReply: messages[index]?.content ?? null, page: window.location.pathname }),
+      });
+      setTeam((t) => ({ ...t, [index]: r.ok ? "sent" : "failed" }));
+    } catch {
+      setTeam((t) => ({ ...t, [index]: "failed" }));
+    }
+  }
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -362,13 +517,13 @@ export function AskLunaButton() {
       const r = await fetch("/api/ask-luna", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.filter((m) => m !== LUNA_GREETING) }),
+        body: JSON.stringify({ messages: next.filter((m) => m !== LUNA_GREETING).map(({ role, content }) => ({ role, content })) }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.reply) {
         setError(data.error || "Luna is having a moment. Please try again, or email rahul@classup.com.au.");
       } else {
-        setMessages([...next, { role: "assistant", content: data.reply }]);
+        setMessages([...next, { role: "assistant", content: data.reply, askTeam: Boolean(data.askTeam) }]);
       }
     } catch {
       setError("Couldn't reach Luna. Please try again, or email rahul@classup.com.au.");
@@ -408,8 +563,13 @@ export function AskLunaButton() {
         <button role="tab" aria-selected={tab === "voice"} className={tab === "voice" ? "on" : ""} onClick={() => setTab("voice")}>
           🎙 Talk to Luna
         </button>
+        <button role="tab" aria-selected={tab === "feedback"} className={tab === "feedback" ? "on" : ""} onClick={() => setTab("feedback")} data-testid="luna-feedback-tab">
+          ✉️ Feedback
+        </button>
       </div>
-      {tab === "voice" ? (
+      {tab === "feedback" ? (
+        <LunaFeedback onDone={() => setTab("chat")} />
+      ) : tab === "voice" ? (
         <div className="cu-luna-voice">
           <p style={{ fontSize: 14, lineHeight: 1.5, margin: "0 0 12px" }}>
             Ask Luna about ClassUp and NAPLAN out loud. For a longer try with a practice question, visit{" "}
@@ -421,8 +581,16 @@ export function AskLunaButton() {
       <>
       <div className="cu-luna-body">
         {messages.map((m, i) => (
-          <div key={i} className={m.role === "user" ? "cu-luna-msg user" : "cu-luna-msg"}>
-            {linkify(m.content)}
+          <div key={i} style={{ display: "contents" }}>
+            <div className={m.role === "user" ? "cu-luna-msg user" : "cu-luna-msg"}>{linkify(m.content)}</div>
+            {m.askTeam &&
+              (team[i] === "sent" ? (
+                <div className="cu-luna-team-sent" data-testid="luna-ask-team-sent">Sent to the team. Add your email in Feedback if you'd like a reply.</div>
+              ) : (
+                <button className="cu-luna-team" onClick={() => void askTeam(i)} disabled={team[i] === "sending"} data-testid="luna-ask-team">
+                  {team[i] === "failed" ? "Try sending again" : "Send this question to the team"}
+                </button>
+              ))}
           </div>
         ))}
         {messages.length === 1 && (
