@@ -1450,3 +1450,293 @@ export function BlogPostSummerHolidayNaplan() {
     </BlogLayout>
   );
 }
+
+
+// ============================================================
+// POST: What should a Year 5 student do over summer for NAPLAN?
+// ============================================================
+
+const BLOG_Y5_SUMMER_FAQ = [
+  { question: "How much NAPLAN practice should a Year 5 child do over summer?", answer: "About 15 to 20 minutes a day, on some days of the week, is enough. Little and often works better than a weekend cram, and rest days are part of the plan." },
+  { question: "When is NAPLAN 2027?", answer: "NAPLAN 2027 runs from Wednesday 10 March to Monday 22 March 2027. Your school sets which days within that window your child sits each test." },
+  { question: "Should my Year 5 child do practice tests over the holidays?", answer: "Not as a routine. A couple of sessions on the official NAP demonstration site help with the format. After that, short practice on the specific skills that are shaky is more useful than full tests." },
+];
+
+const BLOG_Y5_SUMMER_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "What should a Year 5 student do over summer for NAPLAN?",
+    description: "A calm summer plan for Year 5 NAPLAN: 15 to 20 minutes a day, a few days a week, across numeracy, reading and spelling. What to do, what to skip, and when to stop.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/year-5-summer-naplan-plan",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_Y5_SUMMER_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostYear5SummerPlan() {
+  const post = BLOG_POSTS.find((p) => p.slug === "year-5-summer-naplan-plan")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="What Should a Year 5 Student Do Over Summer for NAPLAN? | ClassUp"
+        description="A calm summer plan for Year 5 NAPLAN: 15 to 20 minutes a day, a few days a week, across numeracy, reading and spelling. What to do, what to skip, and when to stop."
+        canonicalPath="/blog/year-5-summer-naplan-plan"
+        schemaMarkup={BLOG_Y5_SUMMER_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          <strong>Short answer:</strong> about 15 to 20 minutes a day, on a few days a week, mixing numeracy, reading and
+          spelling. Little and often beats a weekend cram, and your child should still have a proper holiday.
+        </p>
+        <p>
+          NAPLAN 2027 runs from Wednesday 10 March to Monday 22 March 2027, so Year 5 children have the whole summer to build
+          steady habits. The aim isn't to learn a year of content. It's to arrive in Term 1 familiar with the style of question
+          and clear about which skills are shaky.
+        </p>
+
+        <h2>A simple summer pattern</h2>
+        <ul>
+          <li><strong>Numeracy, three days a week.</strong> A handful of questions, then talk through one answer aloud. Explaining is where reasoning gets built.</li>
+          <li><strong>Reading, two days.</strong> Read something real, such as a chapter or an article, then explain it back in two sentences.</li>
+          <li><strong>Spelling and grammar, two days.</strong> A short dictation and one punctuation fix.</li>
+          <li><strong>Two rest days.</strong> Rest is part of the plan, not a gap in it.</li>
+        </ul>
+
+        <h2>What to watch for</h2>
+        <p>
+          A child who guesses quickly, avoids word problems, or says "I just know" is giving you information about where to focus.
+          These are signals, not failures. Notice them calmly and write down which topics they show up in.
+        </p>
+
+        <h2>What to skip</h2>
+        <ul>
+          <li>Long sessions. Attention runs out well before an hour does.</li>
+          <li>Full practice tests as a routine. One or two for format familiarity is plenty.</li>
+          <li>Anything that makes your child dread the kitchen table. If it's turning tense, stop for the day.</li>
+        </ul>
+
+        <h2>Where a tool can help</h2>
+        <p>
+          A short diagnostic shows which skills are shaky, so the 15 to 20 minutes go to the right place. ClassUp's diagnostic
+          is free during our holiday program, with no card needed. It doesn't promise a result. It gives you a clearer picture
+          of where your child stands across numeracy, reading and language conventions.
+        </p>
+        <p>
+          For the dates, see our <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link> guide. For the
+          Year 5 breakdown, see our <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN hub</Link>. If you'd like to
+          keep practice cost-free, our guide to{" "}
+          <Link href="/blog/free-naplan-practice" style={BLOG_LINK}>free NAPLAN practice</Link> lists the official resources.
+        </p>
+        <InPostCTA />
+        <h2>Common questions</h2>
+        {BLOG_Y5_SUMMER_FAQ.map((q) => (
+          <React.Fragment key={q.question}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginTop: 20 }}>{q.question}</h3>
+            <p>{q.answer}</p>
+          </React.Fragment>
+        ))}
+      </div>
+    </BlogLayout>
+  );
+}
+
+
+// ============================================================
+// POST: What should a Year 7 student do over summer for NAPLAN?
+// ============================================================
+
+const BLOG_Y7_SUMMER_FAQ = [
+  { question: "How much NAPLAN practice should a Year 7 student do over summer?", answer: "About 20 minutes a day, on three or four days a week, is plenty. Year 7 students are also settling into high school, so keeping the load light matters." },
+  { question: "Is Year 7 NAPLAN different from Year 5?", answer: "The same three areas are tested, numeracy, reading and language conventions, but the questions are harder and Year 7 students are expected to reason across more steps." },
+  { question: "What if my Year 7 student says NAPLAN doesn't matter?", answer: "That's a common and sensible instinct. It's a snapshot, not a verdict. Keep practice short, link it to the skills they'll use in class anyway, and let them see a clear picture rather than a score to chase." },
+];
+
+const BLOG_Y7_SUMMER_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "What should a Year 7 student do over summer for NAPLAN?",
+    description: "A light summer plan for Year 7 NAPLAN: short, regular practice across numeracy, reading and language conventions, with room for the move to high school.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/year-7-summer-naplan-plan",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_Y7_SUMMER_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostYear7SummerPlan() {
+  const post = BLOG_POSTS.find((p) => p.slug === "year-7-summer-naplan-plan")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="What Should a Year 7 Student Do Over Summer for NAPLAN? | ClassUp"
+        description="A light summer plan for Year 7 NAPLAN: short, regular practice across numeracy, reading and language conventions, with room for the move to high school."
+        canonicalPath="/blog/year-7-summer-naplan-plan"
+        schemaMarkup={BLOG_Y7_SUMMER_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          <strong>Short answer:</strong> about 20 minutes a day, on three or four days a week, across numeracy, reading and
+          language conventions. Year 7 students are also moving to high school, so the plan should stay light.
+        </p>
+        <p>
+          NAPLAN 2027 runs from Wednesday 10 March to Monday 22 March 2027, just as the new school year gets going. A calm
+          summer routine means your child walks in knowing the style of question, without having given up the holidays.
+        </p>
+
+        <h2>A simple summer pattern</h2>
+        <ul>
+          <li><strong>Numeracy, three days a week.</strong> A few questions, then explain one answer out loud. Algebra, ratios and negative numbers are common places to wobble.</li>
+          <li><strong>Reading, two days.</strong> A chapter, an article or a news story, then a two-sentence summary and one opinion about it.</li>
+          <li><strong>Language conventions, two days.</strong> A short spelling check and one grammar or punctuation fix.</li>
+          <li><strong>At least two days off.</strong> Sleep, friends and downtime help learning stick.</li>
+        </ul>
+
+        <h2>What's different at Year 7</h2>
+        <p>
+          Questions ask for more steps and more careful reading. Many students lose marks not because they can't do the
+          maths, but because they stop one step early or miss a word in the question. Talking through the method, and asking
+          "what is this question really asking?", is time well spent.
+        </p>
+
+        <h2>Keep it honest, keep it small</h2>
+        <p>
+          NAPLAN is a snapshot, not a verdict on your child. A calm student who knows what to expect performs closer to their
+          real ability. If practice is causing tension, stop for the day. Our guide to{" "}
+          <Link href="/blog/naplan-anxiety-helping-your-child" style={BLOG_LINK}>helping a child with NAPLAN anxiety</Link>{" "}
+          has practical ideas.
+        </p>
+
+        <h2>Where a tool can help</h2>
+        <p>
+          A short diagnostic shows which skills need attention, so practice goes where it counts. ClassUp's diagnostic is free
+          during our holiday program, with no card needed, and it makes no promises about results. For the Year 7 detail, see
+          our <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN hub</Link>, and for dates see{" "}
+          <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link>.
+        </p>
+        <InPostCTA />
+        <h2>Common questions</h2>
+        {BLOG_Y7_SUMMER_FAQ.map((q) => (
+          <React.Fragment key={q.question}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginTop: 20 }}>{q.question}</h3>
+            <p>{q.answer}</p>
+          </React.Fragment>
+        ))}
+      </div>
+    </BlogLayout>
+  );
+}
+
+
+// ============================================================
+// POST: How long should NAPLAN practice take?
+// ============================================================
+
+const BLOG_PRACTICE_LENGTH_FAQ = [
+  { question: "How long should a NAPLAN practice session be?", answer: "About 20 to 30 minutes in one sitting is plenty for Year 5 and Year 7. Longer sessions tend to burn out attention rather than build skill." },
+  { question: "How many times a week should my child practise?", answer: "Three or four times a week is enough for most children. Keep the same time of day, and leave at least a couple of days free." },
+  { question: "What should I do if my child is tired or upset?", answer: "Stop. A calm ten minutes is worth more than a tense hour, and stopping early keeps practice something your child is willing to come back to." },
+];
+
+const BLOG_PRACTICE_LENGTH_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "How long should NAPLAN practice take?",
+    description: "How long should NAPLAN practice take each day? For Year 5 and Year 7, about 20 to 30 minutes, three or four times a week. Why short sessions work and when to stop.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/how-long-should-naplan-practice-take",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_PRACTICE_LENGTH_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostPracticeLength() {
+  const post = BLOG_POSTS.find((p) => p.slug === "how-long-should-naplan-practice-take")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="How Long Should NAPLAN Practice Take? | ClassUp"
+        description="How long should NAPLAN practice take each day? For Year 5 and Year 7, about 20 to 30 minutes, three or four times a week. Why short sessions work and when to stop."
+        canonicalPath="/blog/how-long-should-naplan-practice-take"
+        schemaMarkup={BLOG_PRACTICE_LENGTH_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          <strong>Short answer:</strong> about 20 to 30 minutes in one sitting, three or four times a week, is plenty for Year 5
+          and Year 7. More isn't necessarily better.
+        </p>
+        <p>
+          Long sessions burn out attention. Short, regular ones build recall, and they're easier for a child to say yes to. If
+          your child is tired or upset, stop. A calm ten minutes beats a tense hour.
+        </p>
+
+        <h2>How to make a session work</h2>
+        <ul>
+          <li><strong>Start with something they can do.</strong> The session begins with confidence rather than a struggle.</li>
+          <li><strong>Review wrong answers with curiosity.</strong> Ask "what did you notice?" rather than "why did you get that wrong?".</li>
+          <li><strong>Keep the same time of day.</strong> Routine makes practice feel ordinary rather than dramatic.</li>
+          <li><strong>Stop before they're bored.</strong> Finishing while they still have energy makes the next session easier to start.</li>
+        </ul>
+
+        <h2>What about the lead-up to March?</h2>
+        <p>
+          NAPLAN 2027 runs from Wednesday 10 March to Monday 22 March 2027. Starting early lets you keep sessions short. A
+          sensible pattern is steady practice through summer and Term 1, then a lighter week before the test. See our{" "}
+          <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link> guide for the detail.
+        </p>
+
+        <h2>Practise the right things</h2>
+        <p>
+          Twenty minutes on the skills that are actually shaky is worth more than an hour on everything. A diagnostic can
+          show where to look. ClassUp's is free during our holiday program, takes no card, and doesn't promise a score. It
+          just gives you a clearer picture. For free official resources, see{" "}
+          <Link href="/blog/free-naplan-practice" style={BLOG_LINK}>free NAPLAN practice</Link>.
+        </p>
+        <InPostCTA />
+        <h2>Common questions</h2>
+        {BLOG_PRACTICE_LENGTH_FAQ.map((q) => (
+          <React.Fragment key={q.question}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginTop: 20 }}>{q.question}</h3>
+            <p>{q.answer}</p>
+          </React.Fragment>
+        ))}
+      </div>
+    </BlogLayout>
+  );
+}
