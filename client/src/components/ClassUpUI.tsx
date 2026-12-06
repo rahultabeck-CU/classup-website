@@ -335,6 +335,14 @@ function LunaFeedback({ onDone }: { onDone: () => void }) {
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const recRef = useRef<WavRecorder | null>(null);
+  const [voiceOk, setVoiceOk] = useState(false);
+
+  useEffect(() => {
+    fetch(FEEDBACK_VOICE_URL)
+      .then((r) => (r.ok ? r.json() : { available: false }))
+      .then((d) => setVoiceOk(Boolean(d?.available)))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     if (!recording) return;
@@ -410,7 +418,7 @@ function LunaFeedback({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="cu-luna-voice cu-luna-fb" data-testid="luna-feedback">
-      <p style={{ fontSize: 14, lineHeight: 1.5, margin: "0 0 10px" }}>Goes straight to Rahul, ClassUp's founder. Type it or say it.</p>
+      <p style={{ fontSize: 14, lineHeight: 1.5, margin: "0 0 10px" }}>Goes straight to Rahul, ClassUp's founder.{voiceOk ? " Type it or say it." : ""}</p>
       <div className="cu-luna-fb-kinds" role="radiogroup" aria-label="What is it about?">
         {FEEDBACK_KINDS.map((k) => (
           <button key={k.kind} type="button" role="radio" aria-checked={kind === k.kind} className={kind === k.kind ? "on" : ""} onClick={() => setKind(k.kind)}>
@@ -426,10 +434,12 @@ function LunaFeedback({ onDone }: { onDone: () => void }) {
         aria-label="Your message"
         className="cu-luna-input cu-luna-fb-text"
       />
+      {voiceOk && (<>
       <button type="button" className="cu-luna-fb-rec" onClick={() => (recording ? void stop() : void record())} disabled={working !== ""} data-testid="luna-feedback-record">
         {recording ? `■ Stop recording (${seconds}s of 60s)` : working === "transcribing" ? "Turning your voice into text…" : "🎙 Say it instead"}
       </button>
       <p className="cu-luna-note" style={{ margin: "4px 0 10px" }}>Voice notes are turned into text in Sydney so you can check them. The recording isn't kept.</p>
+      </>)}
       <input
         type="email"
         value={email}
