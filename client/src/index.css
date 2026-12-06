@@ -800,3 +800,16 @@
 /* Try-the-coach CTA: the same warm orange as the voice button, so it stands out from the purple. */
 .cu-btn-coach { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: linear-gradient(135deg, #ff8a3d 0%, #f4511e 100%); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px rgba(244, 81, 30, 0.38); transition: transform .15s ease; }
 .cu-btn-coach:hover { transform: translateY(-2px); color: #fff; }
+
+/* CC-LUNA-KB-01: Feedback tab and "send this question to the team" */
+.cu-luna-fb { display: flex; flex-direction: column; }
+.cu-luna-fb-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cu-luna-fb-kinds button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #d9d4f2; background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; color: #1a1a1a; }
+.cu-luna-fb-kinds button.on { background: #534ab7; color: #fff; border-color: #534ab7; }
+.cu-luna-fb-text { resize: vertical; min-height: 96px; font-family: inherit; margin-bottom: 8px; }
+.cu-luna-fb-rec { min-height: 44px; border-radius: 12px; border: 1px solid #534ab7; background: #fff; color: #534ab7; font-weight: 800; font-size: 14px; cursor: pointer; }
+.cu-luna-fb-rec:disabled { opacity: 0.6; cursor: default; }
+.cu-luna-fb-cancel { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #d9d4f2; background: #fff; font-weight: 700; cursor: pointer; }
+.cu-luna-team { align-self: flex-start; min-height: 40px; margin: -2px 0 10px; padding: 0 14px; border-radius: 999px; border: 1px solid #534ab7; background: #fff; color: #534ab7; font-weight: 800; font-size: 13px; cursor: pointer; }
+.cu-luna-team:disabled { opacity: 0.6; }
+.cu-luna-team-sent { margin: -2px 0 10px; font-size: 13px; font-weight: 700; color: #534ab7; }
