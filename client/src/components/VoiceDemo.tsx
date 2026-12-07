@@ -97,8 +97,8 @@ export function VoiceDemo({
         <button className="cu-voice-btn cta" onClick={() => { warmVoiceService(); if (adult && !prepared.current) prepared.current = prepareVoiceDemo({ coach, scenario, question }); setConfirming(true); }} aria-label={`Talk to ${name} by voice`}>
           <span className="cu-voice-btn-icon" aria-hidden="true">🎙</span>
           <span className="cu-voice-btn-text">
-            {scenario === "practice" ? `Talk to ${name} about this question` : `Talk to your coach ${name} and get help`}
-            <small>{scenario === "practice" ? `Hear how ${name} coaches your child through it` : `Hear how ${name} coaches your child. Free, no sign-up.`}</small>
+            {scenario === "practice" ? `Talk to ${name} about this question` : `Talk to ${name} about ClassUp`}
+            <small>{scenario === "practice" ? `Hear how ${name} coaches your child through it` : `Ask out loud how ClassUp and NAPLAN work. Free, no sign-up.`}</small>
           </span>
         </button>
       )}
