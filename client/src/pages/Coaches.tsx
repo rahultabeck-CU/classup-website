@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
-import { CoachAvatar, FounderAvatar, EmailCapture, FAQAccordion, SampleQuestionCard } from "@/components/ClassUpUI";
+import { CoachAvatar, FounderAvatar, EmailCapture, FAQAccordion, SampleQuestionCard, TalkToLunaButton } from "@/components/ClassUpUI";
 import { DIAGNOSTIC_URL, SAMPLE_2, SAMPLE_7, CTA_LABEL } from "@/lib/classup";
 import { SEO } from "@/components/SEO";
 
@@ -279,6 +279,35 @@ export default function Coaches() {
             <SampleQuestionCard sample={SAMPLE_2} />
             <SampleQuestionCard sample={SAMPLE_7} />
           </div>
+        </div>
+      </section>
+
+      {/* PARENTS CAN TALK TO THE COACH TOO */}
+      <section className="cu-section" style={{ paddingTop: 0 }}>
+        <div className="container" style={{ maxWidth: 900 }}>
+          <div className="cu-eyebrow mb-4">NEW FOR PARENTS</div>
+          <h2 className="cu-h2 mb-5">
+            Parents can talk to{" "}
+            <em className="cu-italic-accent">the coach too.</em>
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }} className="limits-grid">
+            {[
+              {
+                title: "On this website: Luna",
+                body: "Ask how ClassUp works, what NAPLAN tests or what a week of practice looks like. Talk out loud or type. Luna answers from what ClassUp actually does, and can't see any child's results.",
+              },
+              {
+                title: "In your parent dashboard: your child's coach",
+                body: "Ask Luna or Leo how your child is going: what's improving, what's still hard and what the coach is working on next. Talk or type, with up to 10 minutes of voice a week.",
+              },
+            ].map((item) => (
+              <div key={item.title} style={{ background: "#EEEDFE", borderRadius: 16, padding: "20px 24px" }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: "#1A1A1A", marginBottom: 8 }}>{item.title}</div>
+                <p style={{ fontSize: 13, color: "#534AB7", lineHeight: 1.7, margin: 0 }}>{item.body}</p>
+              </div>
+            ))}
+          </div>
+          <TalkToLunaButton />
         </div>
       </section>
 

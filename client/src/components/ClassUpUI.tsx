@@ -484,6 +484,30 @@ function linkify(text: string): React.ReactNode[] {
   );
 }
 
+export const ASK_LUNA_OPEN_EVENT = "classup:ask-luna-open";
+
+/** Opens the Ask Luna widget from anywhere on the page, on the voice or chat tab. */
+export function openAskLuna(tab: "chat" | "voice" = "voice") {
+  window.dispatchEvent(new CustomEvent(ASK_LUNA_OPEN_EVENT, { detail: { tab } }));
+}
+
+export function TalkToLunaButton({ label = "Talk to Luna now" }: { label?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => openAskLuna("voice")}
+      style={{
+        display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 22px",
+        borderRadius: 999, border: "none", background: "#534AB7", color: "#fff",
+        fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+      }}
+    >
+      <span aria-hidden="true">🎙</span>
+      {label}
+    </button>
+  );
+}
+
 export function AskLunaButton() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([LUNA_GREETING]);
@@ -510,6 +534,16 @@ export function AskLunaButton() {
     }
   }
   const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onOpen(e: Event) {
+      const want = (e as CustomEvent<{ tab?: "chat" | "voice" }>).detail?.tab;
+      setTab(want === "voice" ? "voice" : "chat");
+      setOpen(true);
+    }
+    window.addEventListener(ASK_LUNA_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(ASK_LUNA_OPEN_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });

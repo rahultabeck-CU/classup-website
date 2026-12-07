@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
-import { CoachAvatar, FounderAvatar, FAQAccordion, EmailCapture } from "@/components/ClassUpUI";
+import { CoachAvatar, FounderAvatar, FAQAccordion, EmailCapture, TalkToLunaButton } from "@/components/ClassUpUI";
 import { SAMPLE_2, CTA_LABEL } from "@/lib/classup";
 import { DIAGNOSTIC_URL } from "@/lib/classup";
 import { SEO } from "@/components/SEO";
@@ -564,12 +564,14 @@ function CoachesSection() {
             display: "flex",
             alignItems: "center",
             gap: 12,
+            flexWrap: "wrap",
           }}
         >
           <span style={{ fontSize: 20 }}>💬</span>
-          <p style={{ fontSize: 14, color: "#534AB7", fontWeight: 600, margin: 0, lineHeight: 1.5 }}>
-            Luna and Leo are also one tap away. A persistent chat button on every screen, children can ask anything NAPLAN, anytime. Voice or text. Stays on topic.
+          <p style={{ fontSize: 14, color: "#534AB7", fontWeight: 600, margin: 0, lineHeight: 1.5, flex: "1 1 320px" }}>
+            Luna and Leo are one tap away, by voice or text. Children ask for a hint mid-question. Parents can talk to the coach too: Luna here, and your child's coach in your dashboard.
           </p>
+          <TalkToLunaButton />
         </div>
 
         <p style={{ textAlign: "center", fontSize: 13, color: "#888", marginTop: 16 }}>
