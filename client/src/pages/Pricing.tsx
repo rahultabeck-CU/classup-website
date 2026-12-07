@@ -162,7 +162,7 @@ export default function Pricing() {
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }} className="roadmap-grid">
               {[
-                { label: "Here now", items: ["Free skill diagnostic", "Adaptive practice", "Voice coaching", "Ask your coach about your child", "Audio-dictation spelling", "Honest parent reports"], color: "#EAF3DE", textColor: "#4A7515" },
+                { label: "Here now", items: ["Free skill diagnostic", "Adaptive practice", "Voice coaching", "Parents can talk to the coach too", "Audio-dictation spelling", "Honest parent reports"], color: "#EAF3DE", textColor: "#4A7515" },
                 { label: "Building next", items: ["Writing support", "Be the Teacher", "Direct sign-up"], color: "#FAEEDA", textColor: "#B36B0A" },
                 { label: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years"], color: "#EEEDFE", textColor: "#534AB7" },
               ].map((col) => (
