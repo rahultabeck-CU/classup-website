@@ -62,7 +62,6 @@ const STAGES: Stage[] = [
     items: [
       { title: "Writing support", body: "Help with the one NAPLAN domain that's hardest to practise alone." },
       { title: "Be the Teacher", body: "After your child masters a skill, they get to spot another student's mistake (\u201cAlex answered 7 out of 12. What went wrong?\u201d). Explaining an error is how mastery locks in." },
-      { title: "Direct sign-up", body: "Start practising straight away, with a short skill-check that tailors the first session (diagnostic optional, not required)." },
       { title: "Remembers how your child likes to work", body: "Practice mode and preferences that carry across every session." },
     ],
   },
