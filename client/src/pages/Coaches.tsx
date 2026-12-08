@@ -374,7 +374,7 @@ export default function Coaches() {
             <em style={{ color: "#7F77DD", fontStyle: "italic" }}>actually picks.</em>
           </h2>
           <p style={{ fontSize: 15, color: "#AAA", lineHeight: 1.7, marginBottom: 28 }}>
-            The free diagnostic takes about 30 minutes. At the end, your child meets Luna and Leo and
+            The free diagnostic takes about 15 minutes a subject. At the end, your child meets Luna and Leo and
             chooses. Most children know immediately. Some take a session with each. Either way, you will
             know by the end of week one.
           </p>

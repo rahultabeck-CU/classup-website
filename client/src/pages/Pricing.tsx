@@ -13,7 +13,7 @@ import { SEO } from "@/components/SEO";
 const PRICING_FAQ = [
   {
     question: "Is the diagnostic really free?",
-    answer: "Yes. The diagnostic covers three NAPLAN domains and takes approximately 30 minutes. No credit card required. You get a full report showing your child's specific gaps. There is no catch.",
+    answer: "Yes. The diagnostic covers three NAPLAN domains and takes about 15 minutes a subject. No credit card required. You get a full report showing your child's specific gaps. There is no catch.",
   },
   {
     question: "Can I cancel anytime?",
@@ -54,7 +54,7 @@ export default function Pricing() {
     <PageLayout>
       <SEO
         title="ClassUp pricing: $59/month, one plan, everything included"
-        description="ClassUp is $59/month for Year 5 and Year 7 families. Free 30-minute diagnostic included. No lock-in. Cancel anytime. Every future feature included."
+        description="ClassUp is $59/month for Year 5 and Year 7 families. Free diagnostic, 15 min a subject included. No lock-in. Cancel anytime. Every future feature included."
         canonicalPath="/pricing"
       />
       <section className="cu-section" style={{ paddingTop: 32 }}>
@@ -162,8 +162,8 @@ export default function Pricing() {
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }} className="roadmap-grid">
               {[
-                { label: "Here now", items: ["Free skill diagnostic", "Adaptive practice", "Voice coaching", "Parents can talk to the coach too", "Audio-dictation spelling", "Honest parent reports"], color: "#EAF3DE", textColor: "#4A7515" },
-                { label: "Building next", items: ["Writing support", "Be the Teacher", "Direct sign-up"], color: "#FAEEDA", textColor: "#B36B0A" },
+                { label: "Here now", items: ["Free skill diagnostic", "Adaptive practice", "Voice coaching", "Parents can talk to the coach too", "Start your way", "Audio-dictation spelling", "Honest parent reports"], color: "#EAF3DE", textColor: "#4A7515" },
+                { label: "Building next", items: ["Writing support", "Be the Teacher"], color: "#FAEEDA", textColor: "#B36B0A" },
                 { label: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years"], color: "#EEEDFE", textColor: "#534AB7" },
               ].map((col) => (
                 <div key={col.label} style={{ background: col.color, borderRadius: 16, padding: "20px 24px" }}>

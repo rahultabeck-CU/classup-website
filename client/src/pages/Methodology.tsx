@@ -59,7 +59,7 @@ export default function Methodology() {
                 <div style={{ fontSize: 48, fontWeight: 800, color: "#E8E4D8", fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: 1 }}>01</div>
                 <h2 className="cu-h2-card mb-3">Diagnose first.</h2>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {["Free", "30 minutes", "3 domains", "Skill-level output"].map((tag) => (
+                  {["Free", "15 min a subject", "3 domains", "Skill-level output"].map((tag) => (
                     <span key={tag} style={{ background: "#EAF3DE", color: "#4A7515", fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
@@ -70,8 +70,8 @@ export default function Methodology() {
                   designed to identify the specific skills your child is missing across three NAPLAN domains.
                 </p>
                 <p className="cu-body-card mb-4">
-                  The diagnostic covers Numeracy, Reading, and Language Conventions. It takes approximately
-                  30 minutes and can be paused and resumed across up to three sittings. The adaptive format
+                  The diagnostic covers Numeracy, Reading, and Language Conventions. It takes about 15
+                  minutes a subject and can be paused and resumed across up to three sittings. The adaptive format
                   means the questions get harder or easier based on your child's responses, the same
                   format as the real NAPLAN test.
                 </p>
@@ -289,7 +289,7 @@ export default function Methodology() {
           <div style={{ textAlign: "center", padding: "48px 0" }}>
             <div className="cu-eyebrow mb-4">SEE IT IN ACTION</div>
             <h2 className="cu-h2 mb-4">See the methodology in action.</h2>
-            <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>The diagnostic is free. No credit card. 30 minutes.</p>
+            <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>The diagnostic is free. No credit card. 15 minutes a subject.</p>
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px" }}>
               {CTA_LABEL} →
             </a>

@@ -148,8 +148,8 @@ export default function About() {
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 48 }}>
             {[
-              { version: "Here now", items: ["Numeracy, Reading, Language Conventions", "Year 5 and Year 7", "Luna and Leo", "Voice coaching", "Parents can talk to the coach too", "Free diagnostic", "Honest parent reports"], status: "live", color: "#EAF3DE", textColor: "#4A7515" },
-              { version: "Building next", items: ["Writing support", "Be the Teacher", "Direct sign-up"], status: "target: 3–4 months", color: "#EEEDFE", textColor: "#534AB7" },
+              { version: "Here now", items: ["Numeracy, Reading, Language Conventions", "Year 5 and Year 7", "Luna and Leo", "Voice coaching", "Parents can talk to the coach too", "Start your way", "Free diagnostic", "Honest parent reports"], status: "live", color: "#EAF3DE", textColor: "#4A7515" },
+              { version: "Building next", items: ["Writing support", "Be the Teacher"], status: "target: 3–4 months", color: "#EEEDFE", textColor: "#534AB7" },
               { version: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years"], status: "target: 4–6 months", color: "#FAEEDA", textColor: "#B36B0A" },
             ].map((item) => (
               <div key={item.version} style={{ background: item.color, borderRadius: 16, padding: "20px 24px" }}>

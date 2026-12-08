@@ -116,7 +116,7 @@ export function BlogPostWhyWeBuilt() {
         <p>The market had plenty of "more practice". It had almost nothing that was genuinely diagnostic.</p>
 
         <h2>What we built instead</h2>
-        <p>ClassUp starts with a free 30-minute diagnostic that maps your child's performance across three NAPLAN domains: <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link>, <Link href="/naplan-year-5-reading" style={{ color: "#7F77DD", fontWeight: 600 }}>Reading</Link>, and Language Conventions. The diagnostic does not just score them. It identifies the specific sub-skills that are weak, so the coaching that follows is targeted from the first session.</p>
+        <p>ClassUp starts with a free diagnostic (about 15 minutes a subject) that maps your child's performance across three NAPLAN domains: <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link>, <Link href="/naplan-year-5-reading" style={{ color: "#7F77DD", fontWeight: 600 }}>Reading</Link>, and Language Conventions. The diagnostic does not just score them. It identifies the specific sub-skills that are weak, so the coaching that follows is targeted from the first session.</p>
         <p>After the diagnostic, your child is matched with a coach, either Luna or Leo, who works on exactly those gaps. Not a fixed curriculum. Not a worksheet. A coach who gives a different question on the same skill until it is solid, and who explains the specific reasoning error, not just "incorrect".</p>
         <p>Sessions are short and fit around family life. What matters is that the practice is aimed at the right skills, so every session counts.</p>
 
@@ -363,7 +363,7 @@ export function BlogPostReadResults() {
         ))}
 
         <h2>See exactly where your child stands, free.</h2>
-        <p>An honest, skill-by-skill diagnostic across numeracy, reading and language conventions. About 30 minutes, and the report tells you the truth.</p>
+        <p>An honest, skill-by-skill diagnostic across numeracy, reading and language conventions. About 15 minutes a subject, and the report tells you the truth.</p>
         <InPostCTA />
       </div>
     </BlogLayout>
@@ -753,7 +753,7 @@ export function BlogPostFreeNaplanPractice() {
         <h2>Find your child's real gaps, free.</h2>
         <p>
           An honest diagnostic across numeracy, reading and language conventions, and a report that tells you the truth, not just
-          a score. About 30 minutes.
+          a score. About 15 minutes a subject.
         </p>
         <InPostCTA />
       </div>
@@ -958,7 +958,7 @@ export function BlogPostNaplanAnxietyHelpingYourChild() {
         <h2>A calmer path to NAPLAN: start free.</h2>
         <p>
           An honest diagnostic across numeracy, reading and language conventions, pitched to feel achievable. It tells you what to
-          focus on, so preparation stays calm and targeted. About 30 minutes.
+          focus on, so preparation stays calm and targeted. About 15 minutes a subject.
         </p>
         <InPostCTA />
       </div>
@@ -1365,7 +1365,7 @@ export function BlogPostSummerHolidayNaplan() {
           spelling pattern, and those need very different help.
         </p>
         <p>
-          So before any practice, get a clear picture. That's what ClassUp's diagnostic is for: about 30 minutes across
+          So before any practice, get a clear picture. That's what ClassUp's diagnostic is for: about 15 minutes for each of
           Numeracy, Reading and Language Conventions, pitched so your child feels capable rather than examined, with an honest
           report that names real strengths and real gaps in plain English. Late January is a lovely time to do it: holiday
           brains are rested, and you still have the run into Term 1 to act on what you learn.
@@ -1443,7 +1443,7 @@ export function BlogPostSummerHolidayNaplan() {
         <h2>Rest, then a clear picture, then a little practice.</h2>
         <p>
           That's the whole plan. Join the free summer program and find out where your child really stands,
-          in about 30 minutes.
+          in about 15 minutes a subject.
         </p>
         <InPostCTA />
       </div>

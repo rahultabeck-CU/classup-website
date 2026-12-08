@@ -80,7 +80,7 @@ const NAPLAN_Y9_SCHEMA = [
     "@type": "Course",
     name: "ClassUp Year 9 NAPLAN Coaching",
     description:
-      "Adaptive NAPLAN coaching for Year 9 students. Covers Numeracy, Reading, Language Conventions, and Writing. Starts with a free 30-minute diagnostic. Year 9 is the final NAPLAN test.",
+      "Adaptive NAPLAN coaching for Year 9 students. Covers Numeracy, Reading, Language Conventions, and Writing. Starts with a free diagnostic (about 15 minutes a subject). Year 9 is the final NAPLAN test.",
     provider: ORGANIZATION_REF,
     educationalLevel: "Year 9",
     hasCourseInstance: {
@@ -216,7 +216,7 @@ export default function NAPLANYear9() {
               {/* FINAL CTA */}
               <InPostCTA
                 headline="Ready to see where your Year 9 child actually stands?"
-                subheadline="Start with a free 30-minute diagnostic. No credit card required."
+                subheadline="Start with a free diagnostic (about 15 minutes a subject). No credit card required."
                 ctaText={CTA_LABEL}
                 ctaHref={DIAGNOSTIC_URL}
               />

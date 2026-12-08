@@ -181,7 +181,7 @@ export default function NaplanProficiencyLevels() {
           </p>
           <PrimaryCTA />
           <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
-            First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
+            First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
       </section>
@@ -427,14 +427,14 @@ export default function NaplanProficiencyLevels() {
               See exactly where your child stands, free.
             </h2>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
-              An honest, skill-by-skill diagnostic across numeracy, reading and language conventions. About 30 minutes, and the
+              An honest, skill-by-skill diagnostic across numeracy, reading and language conventions. About 15 minutes a subject, and the
               report tells you the truth.
             </p>
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 14 }}>
-              First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
+              First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
             </p>
           </div>
         </div>

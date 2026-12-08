@@ -13,7 +13,7 @@ import { SEO } from "@/components/SEO";
 const HOW_FAQ = [
   {
     question: "How long is the free diagnostic?",
-    answer: "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes approximately 10-15 minutes. You can pause and resume across up to three sittings. Most families complete it across two evenings.",
+    answer: "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes about 15 minutes. You can pause and resume across up to three sittings. Most families complete it across two evenings.",
   },
   {
     question: "What happens after the diagnostic?",
@@ -50,7 +50,7 @@ export default function HowItWorks() {
     <PageLayout>
       <SEO
         title="How ClassUp works, free diagnostic, adaptive coaching, weekly report"
-        description="ClassUp starts with a free 30-minute diagnostic that maps your child's exact gaps. Then Luna or Leo works on those gaps, every session."
+        description="ClassUp starts with a free diagnostic (about 15 minutes a subject) that maps your child's exact gaps. Then Luna or Leo works on those gaps, every session."
         canonicalPath="/how-it-works"
       />
       <section className="cu-section" style={{ paddingTop: 32 }}>
@@ -77,7 +77,7 @@ export default function HowItWorks() {
                 <h2 className="cu-h2-card mb-3">Free diagnostic</h2>
                 <p className="cu-body-card mb-4">
                   The diagnostic is free. It covers three NAPLAN domains: Numeracy, Reading, and Language
-                  Conventions. It takes approximately 30 minutes and can be paused and resumed across up to
+                  Conventions. It takes about 15 minutes a subject and can be paused and resumed across up to
                   three sittings. Most families do it over two evenings.
                 </p>
                 <p className="cu-body-card mb-4">
@@ -92,8 +92,12 @@ export default function HowItWorks() {
                   numeracy": "missing place value in 4-digit numbers and fraction comparison." That
                   specificity is what makes the coaching useful.
                 </p>
+                <p className="cu-body-card mb-4" style={{ fontWeight: 600, color: "#534AB7" }}>
+                  Rather start practising? You can. Choose "Straight to practice" when you add your child,
+                  and the diagnostic stays open any time.
+                </p>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  {["Free", "No credit card", "Pause and resume", "3 domains", "30 minutes", "Adaptive format"].map((tag) => (
+                  {["Free", "No credit card", "Pause and resume", "3 domains", "15 min a subject", "Adaptive format"].map((tag) => (
                     <span key={tag} style={{ background: "#EAF3DE", color: "#4A7515", fontSize: 12, fontWeight: 600, padding: "4px 10px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
@@ -312,7 +316,7 @@ export default function HowItWorks() {
           <div style={{ textAlign: "center", padding: "48px 0" }}>
             <div className="cu-eyebrow mb-4">START FOR FREE</div>
             <h2 className="cu-h2 mb-4">Start on day one. Free.</h2>
-            <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>The diagnostic is free. No credit card. 30 minutes. Pause and resume.</p>
+            <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>The diagnostic is free. No credit card. 15 minutes a subject. Pause and resume.</p>
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px" }}>
               {CTA_LABEL} →
             </a>
