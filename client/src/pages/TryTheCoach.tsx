@@ -248,7 +248,7 @@ export default function TryTheCoach() {
               <li>This demo is for adults. Children use the voice coach inside the app, and only after a parent gives consent.</li>
               <li>{name} is an AI, and can make mistakes. The coach never gives or confirms the answer. It asks, nudges and waits, then goes through your answer with you after you submit.</li>
               <li>Each call lasts up to five minutes. We don't save recordings or transcripts.</li>
-              <li>Please don't share your child's name or details while you talk.</li>
+              <li>Please leave out your child's name and other details while you talk.</li>
               <li>You'll need a microphone and permission from your browser. Headphones avoid echo.</li>
             </ul>
           </div>

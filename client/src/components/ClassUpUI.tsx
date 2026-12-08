@@ -272,7 +272,7 @@ export function EmailCapture({ sourcePage }: { sourcePage: string }) {
         </form>
       )}
       <p style={{ fontSize: 12, color: "#888", marginTop: 10 }}>
-        We'll email it within a minute. Hosted in Australia.
+        We'll email it within a minute.
       </p>
     </div>
   );
@@ -674,7 +674,7 @@ export function AskLunaButton() {
           </button>
         </form>
         <div className="cu-luna-note">
-          For adults. Luna is an AI and can make mistakes. Please don't share your child's name or details.
+          For adults. Luna is an AI and can make mistakes. Please leave out your child's name and other details.
         </div>
       </div>
       </>

@@ -105,7 +105,7 @@ export function VoiceDemo({
       {state === "live" && <div className="cu-voice-note live">{name} is listening. Just speak, like you would to a person.</div>}
       {message && <div className={state === "error" ? "cu-voice-note err" : "cu-voice-note"}>{message}</div>}
       <div className="cu-voice-note small">
-        Your voice goes to our voice provider to generate {name}'s reply. We don't save recordings or transcripts. Please don't share your child's name or details.
+        Your voice goes to Microsoft in the United States to generate {name}'s reply. We don't save recordings or transcripts. Please leave out your child's name and other details.
       </div>
     </div>
   );

@@ -109,7 +109,7 @@ export default function About() {
             {[
               { label: "Founded", value: "2026", sub: "Melbourne, Victoria, Australia" },
               { label: "Entity", value: "DIVTAB Holdings Pty Ltd", sub: "Australian company, ABN registered" },
-              { label: "Data hosting", value: "Australia", sub: "Records stored in Australia; voice and AI processed by Microsoft and Anthropic" },
+              { label: "Records stored", value: "Australia", sub: "AI coaching and voice processed by Anthropic and Microsoft in the United States" },
               { label: "Year levels", value: "Year 5 + Year 7", sub: "Year 3 and Year 9 on roadmap" },
               { label: "Domains", value: "3 of 4", sub: "Numeracy, Reading, Language Conventions. Writing in v1.1." },
             ].map((fact) => (
