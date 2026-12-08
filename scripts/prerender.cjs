@@ -42,7 +42,7 @@ const ROUTES = [
   '/roadmap',
   '/contact',
   '/privacy',
-  '/terms',
+  '/holiday-terms',
   '/resources',
   '/404',
 ];

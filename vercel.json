@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/terms",
+      "destination": "/holiday-terms",
+      "permanent": false
+    },
+    {
       "source": "/naplan/bands-explained",
       "destination": "/naplan/proficiency-levels-explained",
       "permanent": true

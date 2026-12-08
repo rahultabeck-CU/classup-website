@@ -45,7 +45,8 @@ import {
 } from "./pages/BlogPosts";
 import Pricing from "./pages/Pricing";
 import Roadmap from "./pages/Roadmap";
-import { Contact, Privacy, Terms, Resources } from "./pages/StaticPages";
+import { Contact, Resources } from "./pages/StaticPages";
+import { Privacy, HolidayTerms } from "./pages/LegalPages";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -133,7 +134,10 @@ function Router() {
       {/* Static / legal */}
       <Route path="/contact" component={Contact} />
       <Route path="/privacy" component={Privacy} />
-      <Route path="/terms" component={Terms} />
+      <Route path="/holiday-terms" component={HolidayTerms} />
+      <Route path="/terms">
+        <Redirect to="/holiday-terms" replace />
+      </Route>
       <Route path="/resources" component={Resources} />
 
       {/* 404 */}

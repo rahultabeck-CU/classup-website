@@ -1206,13 +1206,25 @@ function TrustStripSection() {
                 <em className="cu-italic-accent">both protected.</em>
               </h2>
               <p className="cu-body-card">
-                ClassUp is built and hosted in Australia. We don't sell data. We don't share data. We don't use your child's practice history for anything other than making their next session better.
+                ClassUp is built in Australia, and your child's records are stored in Australia. We never sell data or use it for advertising, and we use your child's practice history only to run ClassUp and make their next session better.
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
-                { icon: "🇦🇺", title: "Records kept in Australia", desc: "Your child's records are stored in Australia. Voice and AI coaching are processed securely by Microsoft and Anthropic." },
-                { icon: "🔒", title: "No data selling", desc: "Your child's practice history is theirs. We don't sell it, share it, or use it for advertising." },
+                {
+                  icon: "🇦🇺",
+                  title: "Records kept in Australia",
+                  desc: (
+                    <>
+                      Your child's records are stored in Australia. AI coaching and the voice coach are processed by Anthropic and Microsoft in the United States. Your child's name is removed before anything goes to the AI. Our{" "}
+                      <Link href="/privacy" style={{ color: "#534AB7", textDecoration: "underline" }}>
+                        Privacy Policy
+                      </Link>{" "}
+                      lists every provider.
+                    </>
+                  ),
+                },
+                { icon: "🔒", title: "No data selling", desc: "Your child's practice history is theirs. We never sell it or use it for advertising. We share it only with the services that run ClassUp, listed in our Privacy Policy." },
                 { icon: "📋", title: "Privacy by design", desc: "We collect only what's needed to make coaching work. Read our full privacy policy." },
               ].map((item) => (
                 <div
