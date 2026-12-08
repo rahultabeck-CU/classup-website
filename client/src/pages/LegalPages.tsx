@@ -69,7 +69,7 @@ export function Privacy() {
       <ul style={ul}>
         <li>Your name and email address.</li>
         <li>Your Google profile name and email, if you sign in with Google.</li>
-        <li>What you type or say to the parent coach, and any feedback or questions you send us. If you talk to the parent coach by voice, your live voice is processed by Microsoft in the United States (see section 3); we do not store the audio or a transcript.</li>
+        <li>What you type or say to the parent coach, and any feedback or questions you send us. If you talk to the parent coach by voice, your live voice is processed by Microsoft in the United States. ClassUp does not store the audio or a transcript, but Microsoft may keep content its safety systems flag for a limited period and its staff may review it (see section 3).</li>
         <li>Your choices in the app, such as email preferences and whether you have given consent for the child voice coach.</li>
         <li>Technical information when you use the site, such as the browser you use. We do not use advertising cookies.</li>
       </ul>
@@ -99,12 +99,12 @@ export function Privacy() {
 
       <h2 style={h2}>3. Where your information goes</h2>
       <p style={p}>
-        We store your account and your child's records in Australia (Sydney). Some services we use process information overseas, in the United States and Japan. Before we send personal information to an overseas service, we take reasonable steps to ensure it does not breach the Australian Privacy Principles, including by using its business terms and data processing agreement and by limiting what we send (for example, replacing your child's first name before AI calls and removing personal details from error reports). We remain accountable under the Privacy Act for how these services handle it. If you choose to sign in with Google, Google handles your sign-in under its own terms.
+        We store your account and your child's records in Australia (Sydney). Some services we use process information overseas, in the United States and Japan. Before we send personal information to an overseas service, we take reasonable steps to ensure it does not breach the Australian Privacy Principles, including by using its business terms and data processing agreement and by limiting what we send (for example, replacing your child's first name before AI calls and removing personal details from error reports). We remain accountable under the Privacy Act for how these services handle it on our behalf. If you choose to sign in with Google, Google shares your name and email with us under its own terms; we do not send your ClassUp records to Google.
       </p>
       <Table
         head={["Service", "What it receives", "Where", "How long they keep it"]}
         rows={[
-          ["Supabase (database and sign-in)", "Everything listed in section 1, except voice: neither child nor parent voice audio is stored, and no transcript is made", "Australia (Sydney)", "Until we delete it (section 4). Backups about 7 days."],
+          ["Supabase (database and sign-in)", "Your account details, your children's profiles, answers, results, coach messages, choices and consent records. No voice audio is stored and no transcript is made.", "Australia (Sydney)", "Until we delete it (section 4). Backups about 7 days."],
           ["Vercel (web hosting)", "Page requests and technical logs holding ID numbers but no names", "Australia (Sydney); requests may pass through Vercel's global network on the way", "Short-term logs under Vercel's hosting terms"],
           [
             "Anthropic (AI for the text coach, parent coach, reports and weekly emails)",
@@ -116,12 +116,12 @@ export function Privacy() {
             "Microsoft Azure OpenAI (voice coach)",
             "Your child's live voice, their year level and the question on screen (child voice coach, only if you turn it on); your voice if you use the parent voice coach. We do not send your child's name to the voice coach, but anything said aloud, including names, is sent in the audio.",
             "United States",
-            "ClassUp does not store the audio, and no transcript is made. We do not have Microsoft's approval to switch off its safety monitoring, so if Microsoft's safety (abuse monitoring) systems flag content, Microsoft may keep it for a limited period and authorised Microsoft staff, who may be outside the United States, may listen to or review it.",
+            "ClassUp does not store the audio, and no transcript is made. We do not have Microsoft's approval to switch off its safety monitoring, so if Microsoft's safety (abuse monitoring) systems flag content, Microsoft may keep it for a limited period and authorised Microsoft staff, who may be outside the United States, may listen to or review it. Microsoft does not publish where these staff are for each deployment.",
           ],
           ["Microsoft Azure Speech (read-aloud explanations)", "The text of the explanation only, no information about your child", "Australia", "Not kept"],
           ["Resend (email delivery)", "Your email address, and your child's first name and progress in the emails we send you", "Japan", "For a short period under Resend's service. We do not track opens or clicks."],
           ["Sentry (error reports)", "Technical details of errors, with names, emails, chat text and answers removed before sending. Sentry uses your connection's IP address to work out an approximate city and country, and records browser and device details.", "United States", "Under Sentry's terms"],
-          ["Google (only if you sign in with Google)", "Your name and email, as Google shares them at sign-in", "United States", "Under Google's terms"],
+          ["Google (only if you sign in with Google)", "Your sign-in request (such as your IP address and browser details) and the fact that you are signing in to ClassUp. Google then shares your name and email with us.", "United States", "Under Google's terms"],
           ["Stripe (payments, from late January 2027)", "Nothing is sent to Stripe during the free holiday program. If you later choose a paid plan, Stripe receives your payment details. We never see your full card number.", "United States", "Under Stripe's terms"],
         ]}
       />
@@ -153,7 +153,7 @@ export function Privacy() {
         <li>We ask for the least information we can: a first name or nickname and a year level.</li>
         <li>The first names you gave us for your children are replaced before text is sent to our AI provider, Anthropic. Names or details your child types in their own words, and anything said aloud to the voice coach, are sent as typed or spoken (see section 3).</li>
         <li>Children see no advertising and cannot be contacted by other users.</li>
-        <li>We give the AI coach safety instructions: to stop when a child asks to stop, to stay on schoolwork, not to act as a friend or counsellor, and to point a child to a trusted adult or Kids Helpline (1800 55 1800) if they say they are unsafe. AI can make mistakes and is not a substitute for an adult, so please supervise your child's use, as our Free Holiday Program Terms ask.</li>
+        <li>We give the AI coach safety instructions: to stop when a child asks to stop, to stay on schoolwork, not to act as a friend or counsellor, and to point a child to a trusted adult or Kids Helpline (1800 55 1800) if they say they are unsafe. AI can make mistakes or fail to follow its instructions, so these are not a guarantee and not a substitute for an adult. Please supervise your child's use, as our Free Holiday Program Terms ask.</li>
       </ul>
 
       <h2 style={h2}>6. Your rights</h2>
@@ -169,7 +169,7 @@ export function Privacy() {
 
       <h2 style={h2}>7. Security</h2>
       <p style={p}>
-        Information is encrypted in transit and at rest. Access inside ClassUp is limited to the people who run it and is logged. Payment details are handled by Stripe. If a data breach is likely to cause serious harm, we will tell you and the Office of the Australian Information Commissioner, as the law requires.
+        Information is encrypted in transit and at rest. Access inside ClassUp is limited to the people who run it, and actions in our admin tools are logged. We collect no payment details during the free holiday program; if you choose a paid plan from late January 2027, Stripe will handle your payment details. If a data breach is likely to cause serious harm, we will tell you and the Office of the Australian Information Commissioner, as the law requires.
       </p>
 
       <h2 style={h2}>8. Cookies and analytics</h2>
@@ -198,8 +198,8 @@ export function HolidayTerms() {
     ["What ClassUp is, and isn't.", "ClassUp is an educational practice and coaching tool. It is not affiliated with or endorsed by ACARA or NAPLAN. We do not promise any particular NAPLAN result. Coach notes and parts of reports are written with AI help; we work to keep them accurate, but they are a guide, not a formal assessment."],
     ["The voice coach.", "The child voice coach is optional and off until you turn it on for each child. Turning it on requires your consent, a code emailed to you, and your child's agreement. You can turn it off at any time."],
     ["Fair use.", "You and your child must not misuse ClassUp, try to break or overload it, copy our questions or content, or use it to harm others. To keep ClassUp fair and running for every family, we may set reasonable limits on use (for example, voice minutes). We may suspend or close an account that seriously or repeatedly breaks these terms, and we will tell you first where we can."],
-    ["Changes and ending the program.", "The program is new and we are improving it as we go. We may update features, or end the program before 28 January 2027 if we have a reasonable operational, technical or commercial reason, by giving you at least 7 days' notice by email (or less if needed urgently for security, safety or legal reasons). If we end the program early or you don't agree with a change, you can ask us for a copy of your child's reports and delete your account at any time."],
-    ["Your consumer rights.", "Nothing in these terms excludes, restricts or changes any guarantee, right or remedy you have under the Australian Consumer Law, including your right to recover reasonably foreseeable loss if we fail to meet a consumer guarantee. Apart from those rights, and to the extent the law allows, we are not liable for indirect or consequential losses arising from the free holiday program, except for loss caused by our negligence, fraud or breach of privacy law. You are not liable to us for any loss arising from your or your child's ordinary use of the program, except loss caused by fraud or deliberate misuse."],
+    ["Changes and ending the program.", "The program is new and we are improving it as we go. We may make minor updates to features at any time. We may make a material change to features, or end the program before 28 January 2027, only if we have a reasonable operational, technical or commercial reason, and we will give you at least 7 days' notice by email (or less if needed urgently for security, safety or legal reasons). If we end the program early or you don't agree with a change, you can ask us for a copy of your child's reports and delete your account at any time."],
+    ["Your consumer rights.", "Nothing in these terms excludes, restricts or changes any guarantee, right or remedy you have under the Australian Consumer Law, including your right to recover reasonably foreseeable loss if we fail to meet a consumer guarantee. Apart from those rights, and to the extent the law allows, we are not liable for indirect or consequential losses arising from the free holiday program, except for loss involving death or personal injury, or caused by our negligence, fraud or breach of privacy law. You are not liable to us for any loss arising from your or your child's ordinary use of the program, except loss caused by fraud or deliberate misuse."],
     ["Privacy.", <>Our <Link href="/privacy" style={linkStyle}>Privacy Policy</Link> explains how we handle your and your child's information.</>],
     ["Law.", "These terms are governed by the laws of Victoria, Australia."],
     ["Contact.", <a href="mailto:rahul@classup.com.au" style={linkStyle}>rahul@classup.com.au</a>],
