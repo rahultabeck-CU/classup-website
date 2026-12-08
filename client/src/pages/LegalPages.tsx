@@ -69,7 +69,7 @@ export function Privacy() {
       <ul style={ul}>
         <li>Your name and email address.</li>
         <li>Your Google profile name and email, if you sign in with Google.</li>
-        <li>What you type or say to the parent coach, and any feedback or questions you send us. If you talk to the parent coach by voice, your live voice is processed by Microsoft in the United States. ClassUp does not store the audio or a transcript, but Microsoft may keep content its safety systems flag for a limited period and its staff may review it (see section 3).</li>
+        <li>What you type or say to the parent coach, and any feedback or questions you send us (as text or a voice note). If you talk to the parent coach by voice, your live voice is processed by Microsoft in the United States. ClassUp does not store the audio or a transcript, but if Microsoft's safety systems flag content, Microsoft may keep it for a limited period and its staff may listen to or review it (see section 3).</li>
         <li>Your choices in the app, such as email preferences and whether you have given consent for the child voice coach.</li>
         <li>Technical information when you use the site, such as the browser you use. We do not use advertising cookies.</li>
       </ul>
@@ -79,8 +79,8 @@ export function Privacy() {
         <li>The year they are preparing for (Year 5 or Year 7).</li>
         <li>Gender, used only to choose "he", "she" or "they" in reports.</li>
         <li>Their answers, scores and time taken in the diagnostic and practice sessions, and the skills these show.</li>
-        <li>What they type to their coach (Luna or Leo), and their coach choice.</li>
-        <li>If you turn on the voice coach for your child: their voice, live, while they talk to the coach. ClassUp does not record or store the audio or a transcript. The live audio is processed by Microsoft in the United States, and Microsoft may keep content its safety systems flag for a limited period (see section 3).</li>
+        <li>What they type to their AI coach (Luna or Leo are AI characters, not people), and their coach choice.</li>
+        <li>If you turn on the voice coach for your child: their voice, live, while they talk to the coach. ClassUp does not record or store the audio or a transcript. The live audio is processed by Microsoft in the United States. If Microsoft's safety systems flag content, Microsoft may keep it for a limited period (Microsoft has not confirmed the exact length for our deployment) and authorised Microsoft staff, who may be outside the United States, may listen to or review it (see section 3).</li>
       </ul>
       <p style={p}>We collect only what we need to run the lessons and tell you how your child is going.</p>
 
@@ -99,7 +99,7 @@ export function Privacy() {
 
       <h2 style={h2}>3. Where your information goes</h2>
       <p style={p}>
-        We store your account and your child's records in Australia (Sydney). Some services we use process information overseas, in the United States and Japan. Before we send personal information to an overseas service, we take reasonable steps to ensure it does not breach the Australian Privacy Principles, including by using its business terms and data processing agreement and by limiting what we send (for example, replacing your child's first name before AI calls and removing personal details from error reports). We remain accountable under the Privacy Act for how these services handle it on our behalf. If you choose to sign in with Google, Google shares your name and email with us under its own terms; we do not send your ClassUp records to Google.
+        We store your account and your child's records in Australia (Sydney). Some services we use process information overseas, in the United States and Japan. Before we send personal information to an overseas service, we take reasonable steps to ensure it does not breach the Australian Privacy Principles, including by using its business terms and data processing agreement and by limiting what we send (for example, replacing exact matches of the first names you gave us for your children before text AI calls, not sending names to the voice coach, and removing names, emails, chat text and answers from error reports). We remain accountable under the Privacy Act for how these services handle it on our behalf. If you choose to sign in with Google, your browser connects to Google in the United States (sending your sign-in request, IP address and device details) and Google shares your name and email with us under its own terms; we do not send your child's ClassUp records to Google.
       </p>
       <Table
         head={["Service", "What it receives", "Where", "How long they keep it"]}
@@ -116,9 +116,9 @@ export function Privacy() {
             "Microsoft Azure OpenAI (voice coach)",
             "Your child's live voice, their year level and the question on screen (child voice coach, only if you turn it on); your voice if you use the parent voice coach. We do not send your child's name to the voice coach, but anything said aloud, including names, is sent in the audio.",
             "United States",
-            "ClassUp does not store the audio, and no transcript is made. We do not have Microsoft's approval to switch off its safety monitoring, so if Microsoft's safety (abuse monitoring) systems flag content, Microsoft may keep it for a limited period and authorised Microsoft staff, who may be outside the United States, may listen to or review it. Microsoft does not publish where these staff are for each deployment.",
+            "ClassUp does not store the audio, and no transcript is made. We do not have Microsoft's approval to switch off its safety monitoring, so if Microsoft's safety (abuse monitoring) systems flag content, Microsoft may keep it for a limited period and authorised Microsoft staff, who may be outside the United States, may listen to or review it. Microsoft has not confirmed the exact length of that period for our deployment, and does not publish where these staff are, so we cannot name those countries.",
           ],
-          ["Microsoft Azure Speech (read-aloud explanations)", "The text of the explanation only, no information about your child", "Australia", "Not kept"],
+          ["Microsoft Azure Speech (read-aloud explanations and voice notes)", "The text of explanations read aloud, with no information about your child. If you send our team a voice note, your recorded voice, to turn it into text.", "Australia (Australia East)", "Not stored by ClassUp; processed under Microsoft's Azure terms"],
           ["Resend (email delivery)", "Your email address, and your child's first name and progress in the emails we send you", "Japan", "For a short period under Resend's service. We do not track opens or clicks."],
           ["Sentry (error reports)", "Technical details of errors, with names, emails, chat text and answers removed before sending. Sentry uses your connection's IP address to work out an approximate city and country, and records browser and device details.", "United States", "Under Sentry's terms"],
           ["Google (only if you sign in with Google)", "Your sign-in request (such as your IP address and browser details) and the fact that you are signing in to ClassUp. Google then shares your name and email with us.", "United States", "Under Google's terms"],
@@ -136,7 +136,7 @@ export function Privacy() {
           ["Your account, your children's profiles, answers, reports and practice history", "While your account is open. Deleted when you delete your account or remove a child."],
           ["What your child types to their coach", "12 months, then deleted"],
           ["What you type to the parent coach", "12 months, then deleted"],
-          ["Feedback and questions you send our team", "Kept while useful to improve ClassUp; deleted on request or when you delete your account"],
+          ["Feedback and questions you send our team (as text)", "Kept while useful to improve ClassUp; deleted on request or when you delete your account"],
           ["Records of emails we sent you", "12 months"],
           ["Usage records we keep to prevent misuse", "30 days"],
           ["Usage statistics and learning alerts", "12 months"],
@@ -162,7 +162,7 @@ export function Privacy() {
         <li><strong>See your information:</strong> email <a href="mailto:rahul@classup.com.au" style={linkStyle}>rahul@classup.com.au</a> and we will send you a copy of what we hold about you and your children within 30 days.</li>
         <li><strong>Correct it:</strong> edit names and year levels in the app, or email us.</li>
         <li><strong>Delete a child:</strong> Settings on your child's card, "Remove [name]". We email you a code to confirm.</li>
-        <li><strong>Delete your account and everything in it:</strong> Settings, "Delete account". We email you a code to confirm.</li>
+        <li><strong>Delete your account:</strong> Settings, "Delete account". We email you a code to confirm. Your account, your children's profiles, answers, reports and chats are deleted (and gone from backups within about 7 days). A few records are kept for the periods in section 4, such as records of emails we sent and of our own staff actions, and overseas providers may keep data for the periods in section 3.</li>
         <li><strong>Withdraw voice consent:</strong> turn off the voice coach in your child's settings.</li>
         <li><strong>Stop emails:</strong> use the unsubscribe link in any email.</li>
       </ul>
@@ -197,9 +197,9 @@ export function HolidayTerms() {
     ["Places.", "Places are limited. After the first 100 families, sign-ups join a waitlist and places are offered at our discretion."],
     ["What ClassUp is, and isn't.", "ClassUp is an educational practice and coaching tool. It is not affiliated with or endorsed by ACARA or NAPLAN. We do not promise any particular NAPLAN result. Coach notes and parts of reports are written with AI help; we work to keep them accurate, but they are a guide, not a formal assessment."],
     ["The voice coach.", "The child voice coach is optional and off until you turn it on for each child. Turning it on requires your consent, a code emailed to you, and your child's agreement. You can turn it off at any time."],
-    ["Fair use.", "You and your child must not misuse ClassUp, try to break or overload it, copy our questions or content, or use it to harm others. To keep ClassUp fair and running for every family, we may set reasonable limits on use (for example, voice minutes). We may suspend or close an account that seriously or repeatedly breaks these terms, and we will tell you first where we can."],
-    ["Changes and ending the program.", "The program is new and we are improving it as we go. We may make minor updates to features at any time. We may make a material change to features, or end the program before 28 January 2027, only if we have a reasonable operational, technical or commercial reason, and we will give you at least 7 days' notice by email (or less if needed urgently for security, safety or legal reasons). If we end the program early or you don't agree with a change, you can ask us for a copy of your child's reports and delete your account at any time."],
-    ["Your consumer rights.", "Nothing in these terms excludes, restricts or changes any guarantee, right or remedy you have under the Australian Consumer Law, including your right to recover reasonably foreseeable loss if we fail to meet a consumer guarantee. Apart from those rights, and to the extent the law allows, we are not liable for indirect or consequential losses arising from the free holiday program, except for loss involving death or personal injury, or caused by our negligence, fraud or breach of privacy law. You are not liable to us for any loss arising from your or your child's ordinary use of the program, except loss caused by fraud or deliberate misuse."],
+    ["Fair use.", "You and your child must not misuse ClassUp, try to break or overload it, copy our questions or content, or use it to harm others. To keep ClassUp fair and running for every family, we may set reasonable limits on use (for example, voice minutes). We may suspend or close an account if these terms are seriously or repeatedly broken. Unless urgent action is needed to protect safety, security or other users, we will email you first and give you a reasonable chance to fix the problem."],
+    ["Changes and ending the program.", "The program is new and we are improving it as we go. We may make minor updates to features at any time. We may make a material change to features, or end the program before 28 January 2027, only if this is reasonably necessary for genuine technical, operational, security, safety or legal reasons (for example, if a service we rely on becomes unavailable). Where we can, we will give you at least 7 days' notice by email before the change or closure takes effect. If we end the program early or you don't accept a change, you can ask us for a copy of your child's reports and delete your account at any time."],
+    ["Your consumer rights.", "Nothing in these terms excludes, restricts or changes any guarantee, right or remedy you have under the Australian Consumer Law, including your right to recover reasonably foreseeable loss if we fail to meet a consumer guarantee. Subject to those rights, and to the extent the law allows, we are not otherwise liable for loss that was not reasonably foreseeable when you created your account, except for loss involving death or personal injury, or caused by our negligence, fraud or breach of privacy law. You are not liable to us for any loss arising from your or your child's ordinary use of the program, except loss caused by fraud or deliberate misuse."],
     ["Privacy.", <>Our <Link href="/privacy" style={linkStyle}>Privacy Policy</Link> explains how we handle your and your child's information.</>],
     ["Law.", "These terms are governed by the laws of Victoria, Australia."],
     ["Contact.", <a href="mailto:rahul@classup.com.au" style={linkStyle}>rahul@classup.com.au</a>],
