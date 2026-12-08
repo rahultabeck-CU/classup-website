@@ -16,6 +16,7 @@ import CoachLeo from "./pages/CoachLeo";
 import NAPLAN from "./pages/NAPLAN";
 import NaplanYear5Hub from "./pages/NaplanYear5Hub";
 import NaplanYear5Numeracy from "./pages/NaplanYear5Numeracy";
+import NaplanDemonstrationSite from "./pages/NaplanDemonstrationSite";
 import NaplanYear5Reading from "./pages/NaplanYear5Reading";
 import NaplanYear5LanguageConventions from "./pages/NaplanYear5LanguageConventions";
 import NaplanYear7Hub from "./pages/NaplanYear7Hub";
@@ -72,6 +73,7 @@ function Router() {
       {/* NAPLAN hub */}
       <Route path="/naplan" component={NAPLAN} />
       <Route path="/naplan-year-5" component={NaplanYear5Hub} />
+      <Route path="/naplan-practice-test-demonstration-site" component={NaplanDemonstrationSite} />
       <Route path="/naplan-year-5-numeracy" component={NaplanYear5Numeracy} />
       <Route path="/naplan-year-5-reading" component={NaplanYear5Reading} />
       <Route path="/naplan-year-5-language-conventions" component={NaplanYear5LanguageConventions} />
