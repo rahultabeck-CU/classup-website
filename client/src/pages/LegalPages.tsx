@@ -11,7 +11,7 @@ export const LEGAL_PUBLISHED = "8 December 2026";
 const h2: React.CSSProperties = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 20, fontWeight: 800, color: "#1A1A1A", margin: "36px 0 12px" };
 const h3: React.CSSProperties = { fontSize: 16, fontWeight: 800, color: "#1A1A1A", margin: "18px 0 8px" };
 const p: React.CSSProperties = { fontSize: 15, color: "#444", lineHeight: 1.75, margin: "0 0 12px" };
-const ul: React.CSSProperties = { fontSize: 15, color: "#444", lineHeight: 1.75, paddingLeft: 22, margin: "0 0 12px" };
+const ul: React.CSSProperties = { listStyleType: "disc", fontSize: 15, color: "#444", lineHeight: 1.75, paddingLeft: 22, margin: "0 0 12px" };
 const th: React.CSSProperties = { textAlign: "left", padding: "10px 12px", background: "#F5F2EC", fontWeight: 700, color: "#1A1A1A", borderBottom: "1px solid #E5E0D5", verticalAlign: "top" };
 const td: React.CSSProperties = { padding: "10px 12px", borderBottom: "1px solid #EEE9DF", color: "#444", verticalAlign: "top", lineHeight: 1.6 };
 const linkStyle: React.CSSProperties = { color: "#534AB7", textDecoration: "underline" };
@@ -212,7 +212,7 @@ export function HolidayTerms() {
       <p style={p}>
         These terms apply to the ClassUp free holiday program. ClassUp is run by DIVTAB Holdings Pty Ltd (ABN 12 695 810 934), 12 Miriam Close, Wheelers Hill VIC 3150 ("we", "us"). By creating an account, you agree to these terms.
       </p>
-      <ol style={{ ...ul, paddingLeft: 24 }}>
+      <ol style={{ ...ul, listStyleType: "decimal", paddingLeft: 24 }}>
         {terms.map(([title, body]) => (
           <li key={title} style={{ marginBottom: 12 }}>
             <strong>{title}</strong> {body}
