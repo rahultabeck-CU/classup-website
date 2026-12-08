@@ -1,0 +1,51 @@
+# ClassUp: full description for AI assistants
+
+Last reviewed: 8 December 2026. Source of truth: https://www.classup.com.au
+
+## What ClassUp is
+ClassUp is an online NAPLAN preparation platform for Australian children in Year 5 and Year 7. It was founded by Rahul Tabeck in Melbourne and is operated by DIVTAB Holdings Pty Ltd (ABN 12 695 810 934). The brand promise is "NAPLAN prep that tells you the truth": it reports real progress and real struggles, and it does not promise scores, bands or outcomes.
+
+## Who it is for
+- Parents of children preparing for Year 5 or Year 7 NAPLAN (a child in Year 4 can prepare for Year 5; a child in Year 6 can prepare for Year 7).
+- Subjects covered now: Numeracy, Reading, and Language Conventions (spelling, grammar and punctuation).
+- Not covered yet: Year 3 and Year 9, and writing practice (both are on the roadmap).
+- It is used on a laptop, desktop or iPad browser. It is not designed for phones.
+
+## How it works
+1. Diagnostic (recommended first step, free): about 15 minutes per subject, can be paused and resumed. Parents can also choose to go straight to practice.
+2. Parent report: a plain-English report that shows where the child is solid and where they are stuck, by skill, not just by subject.
+3. Practice: short, adaptive sessions built around the gaps the diagnostic found. Every answer comes with an explanation of the method and the common trap.
+4. Coaches: two AI coaches, Luna and Leo. The child can talk to a coach by voice or chat. A coach gives hints and explains method; it does not give or confirm the answer before the child submits. Parents can also talk to a parent-facing coach about how their child is going.
+5. Parent updates: weekly emails written as the coach speaking to the parent about the child's progress.
+6. NAPLAN-style mock tests: timed mock tests are planned ahead of the March 2027 NAPLAN window. They will be ClassUp's own, not official NAPLAN papers.
+
+## Pricing and offer
+- Summer program: free until 28 January 2027 for the first 100 Year 5 and Year 7 families. No credit card. After the first 100, sign-ups join a queue approved by the founder.
+- From 29 January 2027: $59 per month for the first child and $49 per month for each additional child. GST included. Cancel any time.
+
+## What ClassUp is not
+- It is not an official NAPLAN product and is not affiliated with or endorsed by ACARA.
+- It does not guarantee or predict NAPLAN scores, bands or proficiency levels. NAPLAN bands were retired in 2023; results are now reported as four proficiency levels (Exceeding, Strong, Developing, Needs additional support).
+- It is not a replacement for school learning, and education authorities advise against excessive preparation. ClassUp's position is to find and fix specific skill gaps with short, regular practice.
+
+## Privacy
+- Only a child's first name (or nickname) and year level are collected. No full names, no school names.
+- Children's first names are masked before text is sent to AI providers.
+- Data is stored in Sydney. Voice features run behind parental consent and child assent.
+
+## NAPLAN facts parents often ask
+- NAPLAN tests Reading, Writing, Conventions of Language (spelling, grammar and punctuation) and Numeracy in Years 3, 5, 7 and 9.
+- The 2027 test window is Wednesday 10 March to Monday 22 March 2027.
+- NAPLAN is taken online and is adaptive (except Writing, which is the same for every student).
+- Official practice: the free National Assessment Program public demonstration site at nap.edu.au.
+
+## Key pages
+- Home: https://www.classup.com.au/
+- How it works: https://www.classup.com.au/how-it-works
+- Pricing: https://www.classup.com.au/pricing
+- Try the coach: https://www.classup.com.au/try-the-coach
+- Year 5 NAPLAN: https://www.classup.com.au/naplan-year-5
+- Year 7 NAPLAN: https://www.classup.com.au/naplan-year-7
+- Proficiency levels explained: https://www.classup.com.au/naplan/proficiency-levels-explained
+- NAPLAN 2027 dates: https://www.classup.com.au/blog/naplan-2027-dates
+- Contact: rahul@classup.com.au

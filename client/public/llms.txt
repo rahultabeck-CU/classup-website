@@ -1,18 +1,30 @@
 # ClassUp
 
-> ClassUp is an Australian NAPLAN preparation platform for children in Years 5 and 7 (the current program). This summer the program is free until 28 January 2027: the first 100 families get a place, then sign-ups join a queue that the founder approves. No credit card. It gives families a free diagnostic, an honest parent report, and adaptive practice across Numeracy, Reading, and Language Conventions. Tagline: "NAPLAN prep that tells you the truth."
+> ClassUp is an Australian NAPLAN preparation platform for children in Years 5 and 7. It starts with a free diagnostic (about 15 minutes per subject) that finds the specific skills a child is missing in Numeracy, Reading and Language Conventions (spelling, grammar and punctuation), gives parents an honest report, then builds short daily practice around those gaps with two AI coaches, Luna and Leo, who can talk or chat with the child. This summer the program is free until 28 January 2027 for the first 100 families (no credit card). Regular pricing afterwards: $59/month for the first child and $49/month for each additional child, GST included. Tagline: "NAPLAN prep that tells you the truth." Built in Melbourne by DIVTAB Holdings Pty Ltd. ClassUp is not affiliated with ACARA and makes no score or result promises.
 
-## Key pages
-- [Year 5 NAPLAN hub](https://www.classup.com.au/naplan-year-5): what Year 5 NAPLAN tests and how to prepare honestly
-- [Year 7 NAPLAN hub](https://www.classup.com.au/naplan-year-7): the first NAPLAN of high school and how to prepare
-- [Year 5 Numeracy](https://www.classup.com.au/naplan-year-5-numeracy): what Year 5 NAPLAN numeracy tests
-- [Year 7 Numeracy](https://www.classup.com.au/naplan-year-7-numeracy): what Year 7 NAPLAN numeracy tests
-- [Year 5 Reading](https://www.classup.com.au/naplan-year-5-reading): what Year 5 NAPLAN reading tests
-- [Year 7 Reading](https://www.classup.com.au/naplan-year-7-reading): what Year 7 NAPLAN reading tests
-- [NAPLAN Proficiency Levels](https://www.classup.com.au/naplan/proficiency-levels-explained): what Exceeding, Strong, Developing and Needs additional support mean
-- [How to read NAPLAN results](https://www.classup.com.au/blog/how-to-read-naplan-results): a parent's guide to the results report
-- [How It Works](https://www.classup.com.au/how-it-works) · [Methodology](https://www.classup.com.au/methodology) · [Pricing](https://www.classup.com.au/pricing): $59/month first child, $49 each additional, GST included
+Full plain-text description for AI assistants: https://www.classup.com.au/llms-full.txt
+
+## Start here
+- [Home](https://www.classup.com.au/): what ClassUp is and how to start the free diagnostic
+- [How it works](https://www.classup.com.au/how-it-works): diagnostic, report, daily practice, coach
+- [Pricing](https://www.classup.com.au/pricing): $59/month first child, $49 each additional, GST included; free for the first 100 families until 28 January 2027
+- [Try the coach](https://www.classup.com.au/try-the-coach): a sample practice session with the voice and chat coach
+- [Methodology](https://www.classup.com.au/methodology): how questions are written and checked, and what ClassUp does not claim
+
+## NAPLAN guides for parents
+- [What NAPLAN actually tests](https://www.classup.com.au/naplan)
+- [Year 5 NAPLAN](https://www.classup.com.au/naplan-year-5) and [Year 7 NAPLAN](https://www.classup.com.au/naplan-year-7)
+- [Year 5 Numeracy](https://www.classup.com.au/naplan-year-5-numeracy) · [Year 7 Numeracy](https://www.classup.com.au/naplan-year-7-numeracy)
+- [Year 5 Reading](https://www.classup.com.au/naplan-year-5-reading) · [Year 7 Reading](https://www.classup.com.au/naplan-year-7-reading)
+- [Year 5 Language Conventions](https://www.classup.com.au/naplan-year-5-language-conventions) · [Year 7 Language Conventions](https://www.classup.com.au/naplan-year-7-language-conventions)
+- [NAPLAN proficiency levels explained](https://www.classup.com.au/naplan/proficiency-levels-explained): Exceeding, Strong, Developing, Needs additional support (NAPLAN bands were retired in 2023)
+- [NAPLAN 2027 dates](https://www.classup.com.au/blog/naplan-2027-dates): test window 10 to 22 March 2027
+- [Free NAPLAN practice: what is actually useful](https://www.classup.com.au/blog/free-naplan-practice)
+- [How to read NAPLAN results](https://www.classup.com.au/blog/how-to-read-naplan-results)
+- [Helping an anxious child](https://www.classup.com.au/blog/naplan-anxiety-helping-your-child)
+- [Summer holiday NAPLAN practice](https://www.classup.com.au/blog/summer-holiday-naplan-practice)
 
 ## About
-- Australian English throughout. NAPLAN is the National Assessment Program – Literacy and Numeracy, sat in Years 3, 5, 7 and 9 each March.
-- ClassUp reports real progress and real struggles; it makes no score or band promises.
+- Australian English throughout. NAPLAN is the National Assessment Program, Literacy and Numeracy, sat in Years 3, 5, 7 and 9 each March.
+- ClassUp reports real progress and real struggles. It does not predict scores or bands.
+- Contact: rahul@classup.com.au
