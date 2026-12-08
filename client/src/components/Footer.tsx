@@ -107,7 +107,6 @@ export function Footer() {
               <Link href="/contact" style={linkStyle}>Contact</Link>
               <Link href="/privacy" style={linkStyle}>Privacy Policy</Link>
               <Link href="/holiday-terms" style={linkStyle}>Holiday Program Terms</Link>
-              <Link href="/terms" style={linkStyle}>Terms of Service</Link>
             </div>
           </div>
         </div>
@@ -120,7 +119,6 @@ export function Footer() {
           <div style={{ display: "flex", gap: 16, flexShrink: 0 }}>
             <Link href="/privacy" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Privacy</Link>
             <Link href="/holiday-terms" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Holiday Terms</Link>
-            <Link href="/terms" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Terms</Link>
             <Link href="/contact" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Contact</Link>
           </div>
         </div>

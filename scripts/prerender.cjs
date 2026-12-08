@@ -43,7 +43,6 @@ const ROUTES = [
   '/contact',
   '/privacy',
   '/holiday-terms',
-  '/terms',
   '/resources',
   '/404',
 ];

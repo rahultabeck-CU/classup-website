@@ -4,7 +4,7 @@ import { PageLayout } from "@/components/PageLayout";
 import { Breadcrumb } from "@/components/ClassUpUI";
 import { SEO } from "@/components/SEO";
 
-// Interim legal documents cleared by Sprintlaw (8 December 2026).
+// Interim legal documents (8 December 2026). Not lawyer-reviewed: do not describe them as reviewed.
 // Source: claude/ClassUp_Interim_Legal_Documents_v2.md, sections A and C. Wording used as written.
 export const LEGAL_PUBLISHED = "8 December 2026";
 

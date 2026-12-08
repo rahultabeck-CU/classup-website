@@ -127,69 +127,6 @@ export function Contact() {
   );
 }
 
-// ============================================================
-// TERMS PAGE
-// ============================================================
-export function Terms() {
-  return (
-    <PageLayout>
-      <SEO
-        title="Terms of service | ClassUp"
-        description="ClassUp's terms of service. Your rights and responsibilities as a ClassUp subscriber."
-        canonicalPath="/terms"
-      />
-      <section className="cu-section" style={{ paddingTop: 32 }}>
-        <div className="container" style={{ maxWidth: 800 }}>
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]} />
-          <div className="cu-eyebrow mb-4">LEGAL</div>
-          <h1 className="cu-h1 mb-4">Terms of Service</h1>
-          <p style={{ fontSize: 14, color: "#888", marginBottom: 32 }}>Last updated: March 2025 · DIVTAB Holdings Pty Ltd</p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
-            {[
-              {
-                title: "Agreement",
-                body: "By using ClassUp, you agree to these Terms of Service. If you do not agree, do not use ClassUp. These terms are governed by the laws of Victoria, Australia.",
-              },
-              {
-                title: "Service description",
-                body: "ClassUp is an adaptive NAPLAN coaching service for Australian students in Years 5 and 7. It includes a free diagnostic, personalised coaching sessions, and a weekly parent report. ClassUp is not a tutoring service and does not provide human tutors.",
-              },
-              {
-                title: "Subscription and billing",
-                body: "ClassUp subscriptions are billed monthly. You can cancel at any time from your account settings. Cancellation takes effect at the end of the current billing period. We do not offer refunds for partial months.",
-              },
-              {
-                title: "Acceptable use",
-                body: "You may use ClassUp only for its intended purpose: NAPLAN preparation for your child. You may not: share your account with others, use ClassUp for commercial purposes, attempt to reverse-engineer or copy our question bank or coaching methodology, or use ClassUp in any way that violates Australian law.",
-              },
-              {
-                title: "Intellectual property",
-                body: "All content in ClassUp, including questions, explanations, coaching responses, and methodology, is the intellectual property of DIVTAB Holdings Pty Ltd. You may not reproduce, distribute, or create derivative works from our content without written permission.",
-              },
-              {
-                title: "Disclaimer",
-                body: "ClassUp is designed to help children prepare for NAPLAN. We do not guarantee specific NAPLAN results. NAPLAN performance depends on many factors beyond coaching, including test-day conditions, health, and prior learning.",
-              },
-              {
-                title: "Limitation of liability",
-                body: "To the maximum extent permitted by Australian law, DIVTAB Holdings Pty Ltd is not liable for any indirect, incidental, or consequential damages arising from your use of ClassUp.",
-              },
-              {
-                title: "Contact",
-                body: "Questions about these terms? Email rahul@classup.com.au.",
-              },
-            ].map((section) => (
-              <div key={section.title}>
-                <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 18, fontWeight: 800, color: "#1A1A1A", marginBottom: 10 }}>{section.title}</h2>
-                <p style={{ fontSize: 15, color: "#444", lineHeight: 1.75 }}>{section.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </PageLayout>
-  );
-}
 
 // ============================================================
 // RESOURCES PAGE (lead magnet hub)
