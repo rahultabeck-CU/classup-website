@@ -48,6 +48,16 @@ for (const route of [...new Set(routes)]) {
     console.error(`FAILED ${route}: ${err.message}`);
   }
 }
+// Unknown URLs must answer 404, not 200 (soft 404s waste crawl budget and block indexing).
+// Vercel serves dist/public/404.html with a real 404 status when no route matches.
+const notFound = path.join(publicDir, "404", "index.html");
+if (fs.existsSync(notFound)) {
+  fs.copyFileSync(notFound, path.join(publicDir, "404.html"));
+  console.log("wrote 404.html");
+} else {
+  console.error("FAILED: /404 was not prerendered, cannot write 404.html");
+  failures++;
+}
 if (failures) {
   console.error(`${failures} route(s) failed to prerender`);
   process.exit(1);
