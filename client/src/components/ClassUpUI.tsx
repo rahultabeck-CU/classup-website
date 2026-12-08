@@ -804,7 +804,7 @@ export function FinalCTABanner({
           {CTA_LABEL} →
         </a>
         <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
-          No credit card. 30 minutes. Honest report.
+          No credit card. 15 minutes a subject. Honest report.
         </p>
       </div>
     </section>

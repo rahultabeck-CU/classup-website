@@ -13,7 +13,7 @@ import { SEO } from "@/components/SEO";
 const PRICING_FAQ = [
   {
     question: "Is the diagnostic really free?",
-    answer: "Yes. The diagnostic covers three NAPLAN domains and takes approximately 30 minutes. No credit card required. You get a full report showing your child's specific gaps. There is no catch.",
+    answer: "Yes. The diagnostic covers three NAPLAN domains and takes about 15 minutes a subject. No credit card required. You get a full report showing your child's specific gaps. There is no catch.",
   },
   {
     question: "Can I cancel anytime?",
@@ -54,7 +54,7 @@ export default function Pricing() {
     <PageLayout>
       <SEO
         title="ClassUp pricing: $59/month, one plan, everything included"
-        description="ClassUp is $59/month for Year 5 and Year 7 families. Free 30-minute diagnostic included. No lock-in. Cancel anytime. Every future feature included."
+        description="ClassUp is $59/month for Year 5 and Year 7 families. Free diagnostic, 15 min a subject included. No lock-in. Cancel anytime. Every future feature included."
         canonicalPath="/pricing"
       />
       <section className="cu-section" style={{ paddingTop: 32 }}>

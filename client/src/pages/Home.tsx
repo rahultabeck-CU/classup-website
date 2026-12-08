@@ -31,7 +31,7 @@ function HeroSection() {
               <em className="cu-italic-accent">the truth.</em>
             </h1>
             <p className="cu-body-large mb-5">
-              A 30-minute diagnostic that shows exactly where your child stands, then a coach who works on those exact gaps, every time your child practises.{" "}
+              A free diagnostic, about 15 minutes a subject, that shows exactly where your child stands, then a coach who works on those exact gaps, every time your child practises.{" "}
               <strong>From your first session to NAPLAN day, and beyond if you want.</strong>
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 20 }}>
@@ -685,7 +685,7 @@ function HowItWorksSection() {
     {
       num: "01",
       title: "Free diagnostic",
-      body: "~30 mins across 3 NAPLAN domains. Pause anytime. Save and resume. Finish in one go or three short sittings.",
+      body: "About 15 mins a subject, 3 NAPLAN domains. Pause anytime. Save and resume. Finish in one go or three short sittings.",
       tagline: "Designed to feel like practice, not a test.",
       color: "#EAF3DE",
       textColor: "#4A7515",
@@ -1131,7 +1131,7 @@ function PricingSection() {
               Regular price after the program: $59/month (incl. GST). Nothing is charged during the program.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
-              {["Free 30-minute diagnostic", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "Parent report in your dashboard", "No credit card"].map((feat) => (
+              {["Free diagnostic, 15 min a subject", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "Parent report in your dashboard", "No credit card"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#26215C" }}>
                   <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
                   {feat}
@@ -1255,7 +1255,11 @@ const HOME_FAQ = [
   },
   {
     question: "How long does the free diagnostic take?",
-    answer: "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes approximately 10-15 minutes. You can pause and resume across up to three sittings, your child doesn't have to do it all at once. Most families complete it across two evenings.",
+    answer: "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes about 15 minutes. You can pause and resume across up to three sittings, your child doesn't have to do it all at once. Most families complete it across two evenings.",
+  },
+  {
+    question: "Does my child have to do the diagnostic first?",
+    answer: "No, but we recommend it. When you add your child you choose: the free diagnostic (about 15 minutes a subject), or straight to practice. Without a diagnostic, the first practice session mixes every topic so the coach can see where to help, and the plan sharpens as your child answers. You can start the diagnostic at any time, and its report appears once it's done.",
   },
   {
     question: "What happens after the diagnostic?",
@@ -1315,7 +1319,7 @@ function FinalCTASection() {
           <em className="cu-italic-accent">actually stands?</em>
         </h2>
         <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>
-          No credit card. 30 minutes. Honest report.
+          No credit card. 15 minutes a subject. Honest report.
         </p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
           <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px" }}>
@@ -1349,7 +1353,7 @@ const HOME_SCHEMA = [
     "name": "ClassUp",
     "url": "https://www.classup.com.au",
     "logo": "https://www.classup.com.au/og-image.png",
-    "description": "ClassUp is an adaptive NAPLAN preparation tool for Australian students in Years 5 and 7. It provides a free 30-minute diagnostic and adaptive coaching via two AI coaches, Luna and Leo.",
+    "description": "ClassUp is an adaptive NAPLAN preparation tool for Australian students in Years 5 and 7. It provides a free diagnostic (about 15 minutes a subject) and adaptive coaching via two AI coaches, Luna and Leo.",
     "parentOrganization": {
       "@type": "Organization",
       "name": "DIVTAB Holdings Pty Ltd",
@@ -1408,7 +1412,15 @@ const HOME_SCHEMA = [
         "name": "How long does the free diagnostic take?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes approximately 10-15 minutes. You can pause and resume across up to three sittings. Most families complete it across two evenings."
+          "text": "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes about 15 minutes. You can pause and resume across up to three sittings. Most families complete it across two evenings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does my child have to do the diagnostic first?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, but we recommend it. When you add your child you choose: the free diagnostic (about 15 minutes a subject), or straight to practice. Without a diagnostic, the first practice session mixes every topic so the coach can see where to help, and the plan sharpens as your child answers. You can start the diagnostic at any time, and its report appears once it's done."
         }
       },
       {
@@ -1451,7 +1463,7 @@ export default function Home() {
     <PageLayout>
       <SEO
         title="ClassUp, NAPLAN prep that tells you the truth"
-        description="A free 30-minute diagnostic that shows exactly where your child stands, then a coach who works on those exact gaps every session. For Year 5 and Year 7 Australian families."
+        description="A free diagnostic (about 15 minutes a subject) that shows exactly where your child stands, then a coach who works on those exact gaps every session. For Year 5 and Year 7 Australian families."
         canonicalPath="/"
         schemaMarkup={HOME_SCHEMA}
       />

@@ -39,6 +39,7 @@ const STAGES: Stage[] = [
       { title: "Talk to Luna or Leo, out loud", body: "Your child can talk a question through with their coach during practice. The coach guides one step at a time and never hands over the answer. Parents switch voice on for each child." },
       { title: "Parents can talk to the coach too", body: "New: talk to Luna out loud, or type if you prefer. On this website, tap Ask Luna for how ClassUp and NAPLAN work; it can't see any child's results. In your parent dashboard, ask your child's coach how they're going: what's improving, what's still hard and what comes next (up to 10 minutes of voice a week)." },
       { title: "Ask your coach anything", body: "A coach chat your child can use mid-question for a hint or a nudge, in their own words." },
+      { title: "Start your way", body: "New: the free diagnostic is recommended, but families who would rather start practising can. The first session mixes every topic, and the plan sharpens as your child answers. The diagnostic stays open any time." },
       { title: "Free skill diagnostic", body: "An honest, skill-by-skill picture of where your child stands across Numeracy, Reading and Language Conventions." },
       { title: "Adaptive practice", body: "Questions that adjust to your child's actual gaps, getting easier or harder based on how they answer." },
       { title: "An explanation for every question", body: "Not just the right answer, but why the tempting wrong answers are wrong. A mistake becomes a lesson." },
@@ -376,7 +377,7 @@ export default function Roadmap() {
             </Link>
           </div>
           <p style={{ fontSize: 14, color: "#888", margin: 0 }}>
-            First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
+            First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
       </section>

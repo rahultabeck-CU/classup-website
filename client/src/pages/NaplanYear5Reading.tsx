@@ -179,7 +179,7 @@ export default function NaplanYear5Reading() {
           </p>
           <PrimaryCTA />
           <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
-            First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
+            First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
       </section>
@@ -440,7 +440,7 @@ export default function NaplanYear5Reading() {
               Find out where your Year 5 child really stands in reading, free.
             </h2>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
-              An honest diagnostic across all three reading skills, and a report that tells you the truth. About 30 minutes.
+              An honest diagnostic across all three reading skills, and a report that tells you the truth. About 15 minutes a subject.
             </p>
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
@@ -451,7 +451,7 @@ export default function NaplanYear5Reading() {
               </Link>
             </div>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 14 }}>
-              First 100 families this summer · Your child's first name is all we ask for · About 30 minutes
+              First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
             </p>
           </div>
         </div>

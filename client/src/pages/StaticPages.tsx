@@ -349,7 +349,7 @@ export function Resources() {
 
           <div style={{ textAlign: "center", padding: "48px 0" }}>
             <div className="cu-eyebrow mb-4">THE BEST FREE RESOURCE</div>
-            <h2 className="cu-h2 mb-4">The diagnostic. Free. 30 minutes.</h2>
+            <h2 className="cu-h2 mb-4">The diagnostic. Free. 15 minutes a subject.</h2>
             <p style={{ fontSize: 15, color: "#444", marginBottom: 28 }}>
               The most useful thing we offer for free is the diagnostic. It identifies your child's specific gaps, better than any checklist.
             </p>
