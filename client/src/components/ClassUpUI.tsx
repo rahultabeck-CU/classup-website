@@ -196,7 +196,7 @@ export function TrustStrip() {
       <span style={{ color: "#D3D1C7" }}>·</span>
       <span>ACARA-aligned content</span>
       <span style={{ color: "#D3D1C7" }}>·</span>
-      <span>Australian-hosted data</span>
+      <span>Records stored in Australia</span>
       <span style={{ color: "#D3D1C7" }}>·</span>
       <span>By parents, for Australian families</span>
     </div>
