@@ -78,7 +78,7 @@ export function Privacy() {
       <ul style={ul}>
         <li>First name or a nickname. We never ask for your child's surname, date of birth, school or photo.</li>
         <li>The year they are preparing for (Year 5 or Year 7).</li>
-        <li>Gender, used only to choose "he", "she" or "they" in reports.</li>
+        <li>Gender, only if you choose to give it. It is used only to choose "he" or "she" in reports; if you leave it blank, we use "they".</li>
         <li>Their answers, scores and time taken in the diagnostic and practice sessions, and the skills these show.</li>
         <li>What they type to their AI coach (Luna or Leo are AI characters, not people), and their coach choice.</li>
         <li>If you turn on the voice coach for your child: their voice, live, while they talk to the coach. ClassUp does not record or store the audio or a transcript. The live audio is processed by Microsoft in the United States. If Microsoft's safety systems flag content, Microsoft may keep it for a limited period (Microsoft has not confirmed the exact length for our deployment) and authorised Microsoft staff, who may be outside the United States, may listen to or review it (see section 3).</li>
@@ -137,7 +137,7 @@ export function Privacy() {
           ["Your account, your children's profiles, answers, reports and practice history", "While your account is open. Deleted when you delete your account or remove a child."],
           ["What your child types to their coach", "12 months, then deleted (or earlier, when you delete your account or remove the child)"],
           ["What you type to the parent coach", "12 months, then deleted (or earlier, when you delete your account)"],
-          ["Feedback and questions you send our team (as text)", "Kept while useful to improve ClassUp; deleted on request or when you delete your account"],
+          ["Feedback and questions you send our team (as text)", "12 months, then deleted (or earlier, when you delete your account or remove the child)"],
           ["Records of emails we sent you", "12 months"],
           ["Usage records we keep to prevent misuse", "30 days"],
           ["Usage statistics and learning alerts", "12 months"],
@@ -195,7 +195,7 @@ export function HolidayTerms() {
       "What's free, and for how long.",
       <>The program is free until <strong>28 January 2027</strong>. We do not collect a card during the program and will never charge you without your agreement. Before the program ends we will email you about paid plans. If you choose to subscribe, separate subscription terms will apply and you will see them before you enter any payment details. If you don't subscribe, your free access ends on 28 January 2027.</>,
     ],
-    ["Places.", "Places are limited. After the first 100 families, sign-ups join a waitlist and places are offered at our discretion."],
+    ["Places.", "Places are limited. The first 100 families get a place automatically. After that, new sign-ups join a waitlist, and each place is approved by our founder, Rahul Tabeck, as capacity allows."],
     ["What ClassUp is, and isn't.", "ClassUp is an educational practice and coaching tool. It is not affiliated with or endorsed by ACARA or NAPLAN. We do not promise any particular NAPLAN result. Coach notes, explanations and parts of reports are written with AI help. AI can make mistakes, including in maths; we work to keep them accurate, but they are a guide, not a formal assessment."],
     ["The voice coach.", "The child voice coach is optional and off until you turn it on for each child. Turning it on requires your consent, a code emailed to you, and your child's agreement. You can turn it off at any time."],
     ["Fair use.", "You and your child must not misuse ClassUp, try to break or overload it, copy our questions or content, or use it to harm others. To keep ClassUp fair and running for every family, we may set reasonable limits on use (for example, voice minutes). We may suspend or close an account if these terms are seriously or repeatedly broken. Unless urgent action is needed to protect safety, security or other users, we will email you first and give you a reasonable chance to fix the problem."],
