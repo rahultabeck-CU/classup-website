@@ -1450,3 +1450,160 @@ export function BlogPostSummerHolidayNaplan() {
     </BlogLayout>
   );
 }
+
+// ============================================================
+// POST: How NAPLAN online adaptive testing works (~5 min read)
+// ============================================================
+
+const BLOG_ADAPTIVE_FAQ = [
+  {
+    question: "Is NAPLAN adaptive?",
+    answer:
+      "Yes. NAPLAN online reading, numeracy and conventions of language tests are tailored (adaptive). The test adjusts to the student's answers, so the next questions may be easier or harder.",
+  },
+  {
+    question: "Does my child get an easier test if they struggle?",
+    answer:
+      "They may be given a set of questions that better matches their achievement level. Every student's result is reported on the same NAPLAN scale, based on both the number and the complexity of the questions they answer correctly.",
+  },
+  {
+    question: "Do two children in the same class get the same NAPLAN questions?",
+    answer:
+      "Not necessarily. Students at each level start with a similar set of questions, then the test branches onto easier or harder pathways depending on their answers.",
+  },
+  {
+    question: "Does changing an answer affect which questions come next?",
+    answer:
+      "According to education department guidance, changing an answer does not change the branching, but it can change the final score.",
+  },
+  {
+    question: "Should I prepare differently because NAPLAN is adaptive?",
+    answer:
+      "Preparation is the same in spirit: build understanding and be familiar with the format. Because the test adapts, there is no reason to rush or to fear a hard question. The NAP public demonstration site is the best free way to see the format.",
+  },
+];
+
+const BLOG_ADAPTIVE_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "How NAPLAN online adaptive testing works: what parents should know",
+    description:
+      "NAPLAN online is a tailored (adaptive) test. What that means for your child, what it doesn't mean, and what it changes for preparation.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/how-naplan-online-adaptive-testing-works",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_ADAPTIVE_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanAdaptive() {
+  const post = BLOG_POSTS.find((p) => p.slug === "how-naplan-online-adaptive-testing-works")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="How NAPLAN Online Adaptive Testing Works: A Parent's Guide | ClassUp"
+        description="NAPLAN online is a tailored (adaptive) test. What that means for your child, what it doesn't mean, and what it changes for preparation."
+        canonicalPath="/blog/how-naplan-online-adaptive-testing-works"
+        schemaMarkup={BLOG_ADAPTIVE_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          NAPLAN is not one fixed test that every child sits identically. Online, the reading, numeracy and conventions of language
+          tests are <strong>tailored</strong>, also called adaptive. Here's what that means in plain English, and what it does and
+          doesn't change for your child.
+        </p>
+
+        <h2>What "adaptive" means</h2>
+        <p>
+          According to the official NAP website, students at each year level start with a similar set of questions. Depending on
+          how a student answers, the next set may be easier or more difficult. At several points the test branches each student
+          onto a pathway that suits their answers so far.
+        </p>
+        <p>
+          The aim, in ACARA's words, is to let all students show what they know and to stay engaged, rather than facing a run of
+          questions that are far too hard or far too easy.
+        </p>
+
+        <h2>How the result is worked out</h2>
+        <p>
+          A student's overall result is based on both the <em>number</em> and the <em>complexity</em> of the questions they answer
+          correctly. That is why two children who answer the same number of questions correctly can receive different results.
+          Results from online and paper tests are reported on the same NAPLAN scale.
+        </p>
+        <p>
+          Each student answers the same number of questions as in the old paper tests, but the pool of possible questions is
+          larger, which gives broader coverage of the curriculum.
+        </p>
+
+        <h2>What it doesn't mean</h2>
+        <ul>
+          <li>
+            <strong>It doesn't mean a harder question is bad news.</strong> Meeting more difficult questions can simply mean the
+            test is finding the edge of what your child can do.
+          </li>
+          <li>
+            <strong>It doesn't mean your child is being graded on a different scale.</strong> Everyone is reported on the same
+            NAPLAN scale, regardless of the pathway taken.
+          </li>
+          <li>
+            <strong>It doesn't mean changing an answer sends them down a different path.</strong> Education department guidance
+            says changing an answer doesn't affect the branching, though it can affect the final score.
+          </li>
+        </ul>
+
+        <h2>One extra detail for Years 7 and 9 numeracy</h2>
+        <p>
+          The Year 7 and Year 9 numeracy test has two sections, a non-calculator section and a calculator section. The online
+          calculator becomes available after the non-calculator section is finished. Year 5 numeracy has no calculator.
+        </p>
+
+        <h2>What it changes for preparation</h2>
+        <p>
+          Not much, and that's reassuring. Because the test tailors itself, you can't predict exactly which questions your child
+          will meet, so drilling a fixed list isn't a good use of time. What helps is understanding the underlying skills and being
+          comfortable with the on-screen format. The{" "}
+          <a
+            href="https://www.nap.edu.au/naplan/public-demonstration-site"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={BLOG_LINK}
+          >
+            NAP public demonstration site
+          </a>{" "}
+          lets your child see the real interface. Our guide to{" "}
+          <Link href="/blog/free-naplan-practice" style={BLOG_LINK}>free NAPLAN practice</Link> covers what's worth using, and{" "}
+          <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link> covers when to plan for.
+        </p>
+        <p>
+          ClassUp's free diagnostic is not NAPLAN and doesn't try to copy its scoring. It's a way to find where your child's skills
+          are strong and where they wobble, so any practice you do goes to the right place.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_ADAPTIVE_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Source: official NAP website pages on tailored tests and online assessment, and the NAP parents and carers page. Check
+          nap.edu.au for the latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}
