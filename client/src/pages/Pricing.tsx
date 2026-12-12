@@ -65,7 +65,7 @@ export default function Pricing() {
             <em className="cu-italic-accent">That's all you need.</em>
           </h1>
           <p className="cu-body-large mb-8" style={{ maxWidth: 680 }}>
-            The diagnostic is always free. Coaching is $59/month. No lock-in. Cancel anytime. Every feature we build is included. This summer, the first 100 families get the full program free until {HOLIDAY_PROGRAM_END}.
+            The diagnostic is always free. Coaching is $59/month. No lock-in. Cancel anytime. Every feature we build is included. This summer, the first 100 families get the full program free until {HOLIDAY_PROGRAM_END}. From 29 January 2027, new families start with a 7-day free trial, and every paid plan has a 30-day satisfaction guarantee.
           </p>
 
           {/* Two Pricing Cards */}

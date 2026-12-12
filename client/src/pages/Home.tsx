@@ -1128,7 +1128,7 @@ function PricingSection() {
               <span style={{ fontSize: 14, color: "#534AB7" }}>until 28 January 2027</span>
             </div>
             <div style={{ fontSize: 12, color: "#7F77DD", marginBottom: 20 }}>
-              Regular price after the program: $59/month (incl. GST). Nothing is charged during the program.
+              Regular price after the program: $59/month (incl. GST). Nothing is charged during the program. From 29 January 2027, new families start with a 7-day free trial.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
               {["Free diagnostic, 15 min a subject", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "Parent report in your dashboard", "No credit card"].map((feat) => (
@@ -1287,7 +1287,7 @@ const HOME_FAQ = [
   },
   {
     question: "Does it cost anything?",
-    answer: "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child.",
+    answer: "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child. From 29 January 2027, new families start with a 7-day free trial.",
   },
   {
     question: "Is this a year-long commitment?",
@@ -1456,7 +1456,7 @@ const HOME_SCHEMA = [
         "name": "Does it cost anything?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child."
+          "text": "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child. From 29 January 2027, new families start with a 7-day free trial."
         }
       },
       {
