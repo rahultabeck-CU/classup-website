@@ -611,6 +611,11 @@ const BLOG_FREE_PRACTICE_FAQ = [
       "Not a lot. A couple of familiarity sessions on the demo site, some focused practice on genuine weak areas, and understanding over repetition. Authorities advise against excessive drilling, it tends to raise stress more than results.",
   },
   {
+    question: "Is there free NAPLAN practice for Year 5 and Year 7?",
+    answer:
+      "Yes. The NAP public demonstration site and ACARA's 2012–2016 past papers cover both year levels, and ClassUp's free diagnostic gives a Year 5 or Year 7 child questions pitched at their year level across numeracy, reading and language conventions, with a plain-English report.",
+  },
+  {
     question: "Is ClassUp's diagnostic really free?",
     answer:
       "Yes. The diagnostic and your first honest report are free. It shows where your child stands across numeracy, reading and language conventions before you decide anything.",
@@ -633,7 +638,7 @@ const BLOG_FREE_PRACTICE_SCHEMA = [
     publisher: ORGANIZATION_REF,
     url: "https://www.classup.com.au/blog/free-naplan-practice",
     datePublished: "2026-07-08",
-    dateModified: "2026-07-08",
+    dateModified: "2026-12-12",
     inLanguage: "en-AU",
   },
   {
@@ -677,7 +682,7 @@ export function BlogPostFreeNaplanPractice() {
             NAP public demonstration site
           </a>{" "}
           is the closest thing to a dress rehearsal. It's the real online test interface: the same system your child uses on the
-          day, with sample questions across all four areas and the on-screen tools (calculator, ruler, and so on). No login,
+          day, with sample questions across all four areas and the on-screen tools students use. No login,
           completely free. Its best use is familiarity: a child who's seen the format is a calmer child on test day. What it won't
           do is mark your child or tell you how they went. It's a walk-through, not an assessment.
         </p>
@@ -712,6 +717,38 @@ export function BlogPostFreeNaplanPractice() {
             result, and a promise like that is a reason to be more sceptical, not less.
           </li>
         </ul>
+
+        <h2>Five questions to ask of any free NAPLAN practice test</h2>
+        <p>
+          Whatever you find, a quick checklist separates useful practice from a time-filler. Before your child spends 45 minutes on
+          it, check:
+        </p>
+        <ol>
+          <li>
+            <strong>Does every question come with an explanation?</strong> A score alone doesn't tell you what to fix. You want the
+            method and the reason the wrong options are wrong.
+          </li>
+          <li>
+            <strong>Does it cover the area you care about?</strong> NAPLAN has four areas: numeracy, reading, writing and
+            language conventions (spelling, grammar and punctuation). Many free tests cover only one or two.
+          </li>
+          <li>
+            <strong>Does it match your child's year level?</strong> A Year 7 child on Year 5 questions will feel confident and learn
+            little. A Year 5 child on Year 7 questions will feel the opposite.
+          </li>
+          <li>
+            <strong>What does it ask for in return?</strong> An email address is a fair trade. A card number for a "free" trial
+            deserves a closer read of the cancellation terms.
+          </li>
+          <li>
+            <strong>Does it tell you what to do next?</strong> The most useful free practice ends with "here's where to focus", not
+            just a percentage.
+          </li>
+        </ol>
+        <p>
+          Remember too that ACARA says students are not expected to study for NAPLAN. Practice is about familiarity and spotting a
+          genuine gap, not cramming.
+        </p>
 
         <h2>Why more questions isn't the answer</h2>
         <p>
