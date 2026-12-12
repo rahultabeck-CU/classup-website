@@ -382,6 +382,11 @@ const BLOG_NAPLAN_2027_FAQ = [
       "NAPLAN 2027 runs from Wednesday 10 March to Monday 22 March 2027. Schools sit the tests on different days within that nine-day window.",
   },
   {
+    question: "What happens if my child is sick during NAPLAN 2027?",
+    answer:
+      "Students can't sit NAPLAN at home. If your child is absent on a scheduled test day, the school may arrange a catch-up test if your child returns to school within the test window, 10 to 22 March 2027.",
+  },
+  {
     question: "What year levels sit NAPLAN in 2027?",
     answer: "Students in Years 3, 5, 7 and 9 at participating schools.",
   },
@@ -459,7 +464,25 @@ export function BlogPostNaplan2027Dates() {
           NAPLAN 2027 is held from Wednesday 10 March to Monday 22 March 2027. It's a nine-day window, and schools choose which
           days within it their students sit each test, so your child won't necessarily sit on the very first day. Your school
           will share its own timetable closer to March, so keep an eye on the newsletter in Term 1. If your child is away on a
-          scheduled test day, most schools run catch-up tests later in the same window.
+          scheduled test day, the NAP website says schools may schedule catch-up tests later in the same window. Students who are
+          sick can't sit the tests at home; they can catch up if they return to school within the window.
+        </p>
+
+        <h2>Does Eid al-Fitr affect the 2027 dates?</h2>
+        <p>
+          Yes, it can. Eid al-Fitr falls within the 2027 test window, with the national guidance giving approximate dates of 19 to
+          21 March. ACARA's guidance says schools can arrange catch-up sessions, where possible, for students absent on test days,
+          including those observing Eid. If this affects your family, ask your school how it is scheduling the tests, and see the
+          official{" "}
+          <a
+            href="https://nap.edu.au/naplan/for-schools/ramadan-and-naplan"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={BLOG_LINK}
+          >
+            Ramadan, Eid al-Fitr and NAPLAN
+          </a>{" "}
+          page.
         </p>
 
         <h2>Which students sit NAPLAN?</h2>
