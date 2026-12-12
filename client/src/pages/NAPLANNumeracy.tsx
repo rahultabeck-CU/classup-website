@@ -37,7 +37,7 @@ const NUMERACY_SUBDOMAINS = [
 const NUMERACY_FAQ = [
   {
     question: "Is NAPLAN Numeracy calculator-allowed?",
-    answer: "No. NAPLAN Numeracy is entirely non-calculator. This is one of the most common surprises for children who rely on calculators in class. Mental arithmetic and written working are both important.",
+    answer: "It depends on the year level. Years 3 and 5 are non-calculator. Years 7 and 9 start with a non-calculator section, then an on-screen calculator becomes available for the rest of the test. Either way, mental arithmetic and written working matter, and children who rely on calculators in class are often surprised.",
   },
   {
     question: "How many Numeracy questions are there?",
@@ -88,15 +88,15 @@ const NAPLAN_NUMERACY_SCHEMA = [
         "name": "What does NAPLAN Numeracy test?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "NAPLAN Numeracy covers six sub-domains: Number and Algebra, Measurement and Space, Statistics and Probability. It is non-calculator for all year levels. Questions include multiple choice, short answer, and drag-and-drop interactive formats."
+          "text": "NAPLAN Numeracy covers six sub-domains: Number and Algebra, Measurement and Space, Statistics and Probability. Years 3 and 5 are non-calculator; Years 7 and 9 have a non-calculator section followed by a calculator section. Questions include multiple choice, short answer, and drag-and-drop interactive formats."
         }
       },
       {
         "@type": "Question",
-        "name": "Is NAPLAN Numeracy calculator-free?",
+        "name": "Is a calculator allowed in NAPLAN Numeracy?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. NAPLAN Numeracy is entirely non-calculator for all year levels (Years 3, 5, 7, and 9). Students must perform all calculations mentally or on paper."
+          "text": "It depends on the year level. Years 3 and 5 are non-calculator. Years 7 and 9 start with a non-calculator section, then an on-screen calculator becomes available for the rest of the test."
         }
       },
       {
@@ -115,7 +115,7 @@ export default function NAPLANNumeracy() {
     <PageLayout>
       <SEO
         title="NAPLAN Numeracy: what is tested and how to improve | ClassUp"
-        description="NAPLAN Numeracy covers number, algebra, measurement, space, statistics, and probability. Non-calculator throughout. Here are the most common mistakes and how ClassUp addresses them."
+        description="NAPLAN Numeracy covers number, algebra, measurement, space, statistics, and probability. Calculator rules vary by year level. Here are the most common mistakes and how ClassUp addresses them."
         canonicalPath="/naplan/numeracy"
         schemaMarkup={NAPLAN_NUMERACY_SCHEMA}
       />
@@ -184,7 +184,7 @@ export default function NAPLANNumeracy() {
                 </p>
                 <p style={{ fontSize: 14, color: "#444", lineHeight: 1.7, marginBottom: 12 }}>
                   NAPLAN Numeracy tests transfer, not recall. It asks children to apply skills in
-                  unfamiliar contexts, under time pressure, without a calculator. That's a different
+                  unfamiliar contexts, under time pressure, and for much of the test without a calculator. That's a different
                   skill from knowing the content.
                 </p>
                 <p style={{ fontSize: 14, color: "#444", lineHeight: 1.7, margin: 0 }}>
