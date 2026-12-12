@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "how-naplan-online-adaptive-testing-works",
+    title: "How NAPLAN online adaptive testing works: what parents should know",
+    subtitle: "Why your child's test may look different from their friend's",
+    date: "December 2026",
+    readTime: "5 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "NAPLAN is a tailored (adaptive) test: the questions your child sees depend on how they answer. Here's what that means, what it doesn't mean, and what it changes for preparation.",
+  },
+  {
     slug: "summer-holiday-naplan-practice",
     title: "Summer holidays before NAPLAN: a calm plan for Year 5 and Year 7",
     subtitle: "How to use the break well without turning it into a boot camp",
