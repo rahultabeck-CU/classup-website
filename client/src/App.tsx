@@ -30,6 +30,7 @@ import About from "./pages/About";
 import Methodology from "./pages/Methodology";
 import HowItWorks from "./pages/HowItWorks";
 import Blog from "./pages/Blog";
+import { NaplanYear5PracticeTests, NaplanYear7PracticeTests } from "./pages/NaplanPracticeTestsYear";
 import {
   BlogPostWhyWeBuilt,
   BlogPostWhatNAPLANTests,
@@ -78,6 +79,8 @@ function Router() {
       <Route path="/naplan-practice-test-demonstration-site" component={NaplanDemonstrationSite} />
       <Route path="/how-to-prepare-for-naplan" component={HowToPrepareForNaplan} />
       <Route path="/naplan-year-5-numeracy" component={NaplanYear5Numeracy} />
+      <Route path="/naplan-year-5-practice-tests" component={NaplanYear5PracticeTests} />
+      <Route path="/naplan-year-7-practice-tests" component={NaplanYear7PracticeTests} />
       <Route path="/naplan-year-5-reading" component={NaplanYear5Reading} />
       <Route path="/naplan-year-5-language-conventions" component={NaplanYear5LanguageConventions} />
       <Route path="/naplan-year-7" component={NaplanYear7Hub} />
