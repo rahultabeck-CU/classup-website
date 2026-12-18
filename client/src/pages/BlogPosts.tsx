@@ -1699,7 +1699,7 @@ const BLOG_RESULTS_TIMING_FAQ = [
       "Every student who sits NAPLAN receives an individual student report. State and territory test authorities provide the reports to schools, and schools give them to parents and carers.",
   },
   {
-    question: "Does the individual student report give a score?",
+    question: "What does the individual student report show?",
     answer:
       "The report shows your child's result against NAPLAN proficiency standards, so it tells you whether they are Needs additional support, Developing, Strong or Exceeding in each area. Our proficiency levels guide explains what each level means.",
   },
@@ -1763,8 +1763,8 @@ export function BlogPostNaplanResultsTiming() {
           </li>
           <li>
             <strong>Start of Term 3:</strong> according to the NAP website, parents and carers received their child's individual
-            student report from school from the start of Term 3. Victoria's assessment authority set 13 July 2026 as its release
-            date for schools.
+            student report from school from the start of Term 3. Victoria's assessment authority (VCAA) scheduled its 2026
+            results release for Monday 13 July.
           </li>
           <li>
             <strong>5 August 2026:</strong> the national results, which describe groups of students rather than your child,
