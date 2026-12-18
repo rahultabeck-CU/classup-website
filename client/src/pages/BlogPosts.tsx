@@ -1820,3 +1820,159 @@ export function BlogPostNaplanResultsTiming() {
     </BlogLayout>
   );
 }
+
+// ============================================================
+// POST: Is NAPLAN compulsory? (~4 min read)
+// ============================================================
+
+const BLOG_COMPULSORY_FAQ = [
+  {
+    question: "Is NAPLAN compulsory?",
+    answer:
+      "All students in Years 3, 5, 7 and 9 are expected to sit the tests. Parents and carers can withdraw their child, and a small number of students may be formally exempt. The process runs through your child's school and your state or territory's test authority.",
+  },
+  {
+    question: "Can I withdraw my child from NAPLAN?",
+    answer:
+      "Yes. The NAP website says parents and carers may withdraw their child, giving religious beliefs or philosophical objections to testing as examples. A formal request goes to the principal before testing, following your state or territory's process.",
+  },
+  {
+    question: "What is the difference between a withdrawal and an exemption?",
+    answer:
+      "A withdrawal is a parent or carer's decision. An exemption is for specific circumstances, such as a student with a language background other than English who has been in Australia for less than one year, or a student with significant disability who cannot access the tests even with adjustments. Both need the right consent and process through the school.",
+  },
+  {
+    question: "What if my child is sick on test day?",
+    answer:
+      "Schools run catch-up sessions within the test window. A student is recorded as absent if they can't attend the scheduled session or the catch-up. If your child returns to school within the window, ask the school about a catch-up.",
+  },
+  {
+    question: "Can my child get help with NAPLAN if they have a disability?",
+    answer:
+      "Adjustments are available to help students with disability access the tests. Schools work with parents and carers to decide what is reasonable for each child. Talk to your child's school well before the test window.",
+  },
+  {
+    question: "Where do I find the withdrawal or exemption form?",
+    answer:
+      "Ask your child's school. Forms and processes are set by each state and territory's test administration authority, so the school is the right first stop.",
+  },
+];
+
+const BLOG_COMPULSORY_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Is NAPLAN compulsory? Withdrawals, exemptions and absences",
+    description:
+      "Who is expected to sit NAPLAN, how parents can withdraw a child, who can be exempt, and what happens if your child is away.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/is-naplan-compulsory",
+    datePublished: "2026-12-18",
+    dateModified: "2026-12-18",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_COMPULSORY_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanCompulsory() {
+  const post = BLOG_POSTS.find((p) => p.slug === "is-naplan-compulsory")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="Is NAPLAN Compulsory? Withdrawals, Exemptions and Absences | ClassUp"
+        description="Who is expected to sit NAPLAN, how parents can withdraw a child, who can be exempt, and what happens if your child is away on test day."
+        canonicalPath="/blog/is-naplan-compulsory"
+        schemaMarkup={BLOG_COMPULSORY_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Short answer: all students in Years 3, 5, 7 and 9 are expected to sit NAPLAN, but parents and carers can withdraw their
+          child, and a few students may be formally exempt. Here is how each works, based on the national NAP website.
+        </p>
+
+        <h2>Who is expected to sit NAPLAN</h2>
+        <p>
+          All students in Years 3, 5, 7 and 9 are expected to take part. A student can be recorded as absent, exempt or
+          withdrawn, and can be absent or exempt from one or more tests rather than all of them.
+        </p>
+
+        <h2>Withdrawing your child</h2>
+        <ul>
+          <li>
+            <strong>Who decides:</strong> parents and carers. The NAP website gives religious beliefs or philosophical objections
+            to testing as examples of reasons.
+          </li>
+          <li>
+            <strong>How:</strong> a formal request goes to the school principal before testing, following your state or
+            territory's process. Ask the school for the form.
+          </li>
+        </ul>
+        <p>
+          The national page doesn't say how a withdrawal affects a school's reporting, so ask your school if that matters to you.
+          If you are unsure, it helps to talk with your child's teacher first about what the results are used for. Our guide to{" "}
+          <Link href="/blog/how-to-read-naplan-results" style={BLOG_LINK}>reading NAPLAN results</Link> covers what a report does
+          and doesn't tell you.
+        </p>
+
+        <h2>Exemptions</h2>
+        <p>An exemption is different from a withdrawal. The NAP website describes two situations:</p>
+        <ul>
+          <li>
+            <strong>Language background other than English:</strong> the student has been in Australia for less than one year.
+            They are not automatically exempt and should be given the chance to take part. An exemption can cover one test, such
+            as reading, but not others, such as numeracy.
+          </li>
+          <li>
+            <strong>Disability:</strong> for students with significant intellectual disability and/or significant co-existing
+            conditions that severely limit their capacity to take part, and who cannot access the tests even with adjustments.
+            The decision follows consultation between the principal, the student and the parent or carer.
+          </li>
+        </ul>
+        <p>Schools must consult the parent or carer and get signed consent before testing begins.</p>
+
+        <h2>Adjustments for students with disability</h2>
+        <p>
+          Adjustments come first: an exemption only applies if a student can't access the tests even with them. Schools work with
+          families to decide what is reasonable for each child, so raise it with your child's school well before the test window. For 2027 the
+          window is 10 to 22 March (see <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link>).
+        </p>
+
+        <h2>If your child is away on test day</h2>
+        <p>
+          A student is recorded as absent if they can't attend the scheduled session or the catch-up session. Principals are
+          encouraged to support students who return within the test window, so ask your school about catch-up sessions.
+        </p>
+
+        <h2>If you do take part</h2>
+        <p>
+          ACARA says students aren't expected to study for NAPLAN. A calm, familiar start is plenty: our{" "}
+          <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>guide to preparing for NAPLAN</Link> and the official{" "}
+          <Link href="/naplan-practice-test-demonstration-site" style={BLOG_LINK}>demonstration site guide</Link> are good places
+          to start.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_COMPULSORY_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Source: the NAP website's student participation page (nap.edu.au). Processes and forms vary by state and territory, so
+          check with your school. This is general information, not advice about your child's circumstances.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}

@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "is-naplan-compulsory",
+    title: "Is NAPLAN compulsory? Withdrawals, exemptions and absences",
+    subtitle: "What parents can and can't do, in plain English",
+    date: "December 2026",
+    readTime: "4 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "All students in Years 3, 5, 7 and 9 are expected to sit NAPLAN, but parents can withdraw a child and some students are exempt. Here's how each works.",
+  },
+  {
     slug: "when-do-naplan-results-come-out",
     title: "When do NAPLAN results come out? What parents get, and when",
     subtitle: "How the 2026 timing worked, and what we know about 2027",
