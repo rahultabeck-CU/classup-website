@@ -1682,3 +1682,141 @@ export function BlogPostNaplanAdaptive() {
     </BlogLayout>
   );
 }
+
+// ============================================================
+// POST: When do NAPLAN results come out? (~4 min read)
+// ============================================================
+
+const BLOG_RESULTS_TIMING_FAQ = [
+  {
+    question: "When do NAPLAN results come out?",
+    answer:
+      "For 2026, schools began giving families individual student reports from the start of Term 3, and the national results were released on 5 August 2026. Timing can vary between states and territories, and the 2027 timing hasn't been published yet.",
+  },
+  {
+    question: "How will I get my child's NAPLAN result?",
+    answer:
+      "Every student who sits NAPLAN receives an individual student report. State and territory test authorities provide the reports to schools, and schools give them to parents and carers.",
+  },
+  {
+    question: "What does the individual student report show?",
+    answer:
+      "The report shows your child's result against NAPLAN proficiency standards, so it tells you whether they are Needs additional support, Developing, Strong or Exceeding in each area. Our proficiency levels guide explains what each level means.",
+  },
+  {
+    question: "Can I compare this year's report with the last one?",
+    answer:
+      "Yes, for the recent cycles. Victorian information for parents says reports from the 2024 and 2026 NAPLAN cycles use the same proficiency levels and can be compared. Always check the explanation on the front page of the report.",
+  },
+  {
+    question: "Does the school-wide result mean the same as my child's report?",
+    answer:
+      "No. National, state and school-level results are published separately from individual reports, and they describe groups of students. Your child's report describes your child.",
+  },
+];
+
+const BLOG_RESULTS_TIMING_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "When do NAPLAN results come out? What parents get, and when",
+    description:
+      "When NAPLAN results reached families in 2026, how individual student reports work, and what to expect for 2027.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/when-do-naplan-results-come-out",
+    datePublished: "2026-12-18",
+    dateModified: "2026-12-18",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_RESULTS_TIMING_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanResultsTiming() {
+  const post = BLOG_POSTS.find((p) => p.slug === "when-do-naplan-results-come-out")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="When Do NAPLAN Results Come Out? A Parent's Guide | ClassUp"
+        description="When NAPLAN results reached families in 2026, how individual student reports work, and what to expect for 2027."
+        canonicalPath="/blog/when-do-naplan-results-come-out"
+        schemaMarkup={BLOG_RESULTS_TIMING_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          NAPLAN is sat in March, but families don't see results straight away. Here is how the timing worked in 2026, how your
+          child's report reaches you, and what we don't yet know about 2027.
+        </p>
+
+        <h2>What happened in 2026</h2>
+        <ul>
+          <li>
+            <strong>March:</strong> students sat the tests online in the national test window.
+          </li>
+          <li>
+            <strong>Start of Term 3:</strong> according to the NAP website, parents and carers received their child's individual
+            student report from school from the start of Term 3. Victoria's assessment authority (VCAA) scheduled its 2026
+            results release for Monday 13 July.
+          </li>
+          <li>
+            <strong>5 August 2026:</strong> the national results, which describe groups of students rather than your child,
+            were released.
+          </li>
+        </ul>
+        <p>
+          The NAP website notes that individual student reports are provided to schools by each state or territory's test
+          authority, so the timing can differ a little between states.
+        </p>
+
+        <h2>What is in your child's report</h2>
+        <p>
+          Every student who sits NAPLAN receives an individual student report. It reports your child's result against the NAPLAN
+          proficiency standards, with a short explanation on the front page of how to read it. Our guide to{" "}
+          <Link href="/naplan/proficiency-levels-explained" style={BLOG_LINK}>NAPLAN proficiency levels</Link> and our post on <Link href="/blog/how-to-read-naplan-results" style={BLOG_LINK}>how to read your child's results</Link> explain what each
+          level means in plain English.
+        </p>
+        <p>
+          Victorian guidance for parents adds that reports from the 2024 and 2026 cycles use the same proficiency levels, so they
+          can be compared. Treat a report as one snapshot to talk through with your child's teacher, not a verdict.
+        </p>
+
+        <h2>What about 2027?</h2>
+        <p>
+          The test window for 2027 is 10 to 22 March (see our{" "}
+          <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link> guide). We haven't seen official
+          release dates for the 2027 results yet, and we won't guess. If 2026 is a guide, expect reports around the start of Term
+          3, but check with your school.
+        </p>
+
+        <h2>While you wait</h2>
+        <p>
+          Results arrive months after the test, so they can't tell you what to work on now. If you want to know where your child's
+          skills are today, ClassUp's free diagnostic is a way to find the gaps. It isn't NAPLAN, and it doesn't predict a result.
+          For the official free resources, see{" "}
+          <Link href="/blog/free-naplan-practice" style={BLOG_LINK}>our guide to free NAPLAN practice</Link>.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_RESULTS_TIMING_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: NAP website pages on results and reports (nap.edu.au) and the VCAA parent information on individual student
+          reports. Check nap.edu.au and your school for the latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}
