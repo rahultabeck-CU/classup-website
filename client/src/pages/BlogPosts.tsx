@@ -382,6 +382,11 @@ const BLOG_NAPLAN_2027_FAQ = [
       "NAPLAN 2027 runs from Wednesday 10 March to Monday 22 March 2027. Schools sit the tests on different days within that nine-day window.",
   },
   {
+    question: "Are NAPLAN 2027 dates different in each state?",
+    answer:
+      "The official NAPLAN key dates page lists one national test window, 10 to 22 March 2027, with no state-specific dates. Each school chooses which days within that window its students sit each test, so confirm the timetable with your school.",
+  },
+  {
     question: "What year levels sit NAPLAN in 2027?",
     answer: "Students in Years 3, 5, 7 and 9 at participating schools.",
   },
@@ -423,7 +428,7 @@ const BLOG_NAPLAN_2027_SCHEMA = [
     publisher: ORGANIZATION_REF,
     url: "https://www.classup.com.au/blog/naplan-2027-dates",
     datePublished: "2026-07-08",
-    dateModified: "2026-07-08",
+    dateModified: "2026-12-12",
     inLanguage: "en-AU",
   },
   {
@@ -460,6 +465,16 @@ export function BlogPostNaplan2027Dates() {
           days within it their students sit each test, so your child won't necessarily sit on the very first day. Your school
           will share its own timetable closer to March, so keep an eye on the newsletter in Term 1. If your child is away on a
           scheduled test day, most schools run catch-up tests later in the same window.
+        </p>
+
+        <h2>Are the NAPLAN 2027 dates different in Victoria, Queensland or other states?</h2>
+        <p>
+          The official NAPLAN key-dates page lists a single national test window, 10 to 22 March 2027, and does not list
+          different dates for any state or territory. What differs is the timetable inside that window: your school chooses
+          the days its students sit each test, so a school in Melbourne and a school in Brisbane can sit on different days
+          within the same nine days. Your school will confirm its own timetable, usually in the Term 1 newsletter. You can
+          check the national window yourself on the{" "}
+          <a href="https://nap.edu.au/naplan/key-dates" style={BLOG_LINK} rel="noopener noreferrer">official NAPLAN key dates page</a>.
         </p>
 
         <h2>Which students sit NAPLAN?</h2>
