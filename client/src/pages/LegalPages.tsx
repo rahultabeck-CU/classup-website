@@ -6,7 +6,7 @@ import { SEO } from "@/components/SEO";
 
 // Interim legal documents (8 December 2026). Not lawyer-reviewed: do not describe them as reviewed.
 // Source: claude/ClassUp_Interim_Legal_Documents_v2.md, sections A and C. Wording used as written.
-export const LEGAL_PUBLISHED = "8 December 2026";
+export const LEGAL_PUBLISHED = "18 December 2026";
 
 const h2: React.CSSProperties = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 20, fontWeight: 800, color: "#1A1A1A", margin: "36px 0 12px" };
 const h3: React.CSSProperties = { fontSize: 16, fontWeight: 800, color: "#1A1A1A", margin: "18px 0 8px" };
@@ -69,7 +69,7 @@ export function Privacy() {
       <ul style={ul}>
         <li>Your name and email address.</li>
         <li>Your Google profile name and email, if you sign in with Google.</li>
-        <li>What you type or say to the parent coach. If you talk to the parent coach by voice, your live voice is processed by Microsoft in the United States. ClassUp does not store the audio or a transcript, but if Microsoft's safety systems flag content, Microsoft may keep it for a limited period and its staff may listen to or review it (see section 3).</li>
+        <li>What you type or say to the parent coach. If you talk to the parent coach by voice, your live voice is processed by Microsoft in the United States. ClassUp does not store the audio or a transcript, but if Microsoft's safety systems flag content, Microsoft may keep it for a period set by Microsoft and its staff may listen to or review it (see section 3).</li>
         <li>Any feedback or questions you send our team, as text or as a voice note. A voice note is turned into text by Microsoft in Australia, and we keep the text, not the audio.</li>
         <li>Your choices in the app, such as email preferences and whether you have given consent for the child voice coach.</li>
         <li>Technical information when you use the site, such as the browser you use and your IP address. We do not use advertising cookies.</li>
@@ -81,7 +81,7 @@ export function Privacy() {
         <li>Gender, only if you choose to give it. It is used only to choose "he" or "she" in reports; if you leave it blank, we use "they".</li>
         <li>Their answers, scores and time taken in the diagnostic and practice sessions, and the skills these show.</li>
         <li>What they type to their AI coach (Luna or Leo are AI characters, not people), and their coach choice.</li>
-        <li>If you turn on the voice coach for your child: their voice, live, while they talk to the coach. ClassUp does not record or store the audio or a transcript. The live audio is processed by Microsoft in the United States. If Microsoft's safety systems flag content, Microsoft may keep it for a limited period (Microsoft has not confirmed the exact length for our deployment) and authorised Microsoft staff, who may be outside the United States, may listen to or review it (see section 3).</li>
+        <li>If you turn on the voice coach for your child: their voice, live, while they talk to the coach. ClassUp does not record or store the audio or a transcript. The live audio is processed by Microsoft in the United States. If Microsoft's safety systems flag content, Microsoft may keep it for a period set by Microsoft and authorised Microsoft staff, who may be outside the United States, may listen to or review it (see section 3).</li>
       </ul>
       <p style={p}>We aim to collect only what we need to run the lessons and tell you how your child is going.</p>
 
@@ -117,7 +117,7 @@ export function Privacy() {
             "Microsoft Azure OpenAI (voice coach)",
             "Your child's live voice, their year level and the question on screen (child voice coach, only if you turn it on); your voice if you use the parent voice coach. We do not send your child's name to the voice coach, but anything said aloud, including names, is sent in the audio.",
             "United States",
-            "ClassUp does not store the audio, and no transcript is made. We do not have Microsoft's approval to switch off its safety monitoring, so if Microsoft's safety (abuse monitoring) systems flag content, Microsoft may keep it for a limited period and authorised Microsoft staff, who may be outside the United States, may listen to or review it. Microsoft has not confirmed the exact length of that period for our deployment, and does not publish where these staff are, so we cannot name those countries.",
+            "ClassUp does not store the audio, and no transcript is made. We do not have Microsoft's approval to switch off its safety monitoring, so if Microsoft's safety (abuse monitoring) systems flag content, Microsoft may keep it for a period set by Microsoft and authorised Microsoft staff, who may be outside the United States, may listen to or review it. Microsoft does not publish where these staff are, so we cannot name those countries.",
           ],
           ["Microsoft Azure Speech (read-aloud explanations and voice notes)", "The text of explanations read aloud, with no information about your child. If you send our team a voice note, your recorded voice, to turn it into text.", "Australia (Australia East)", "Not stored by ClassUp; processed under Microsoft's Azure terms"],
           ["Resend (email delivery)", "Your email address, and your child's first name and progress in the emails we send you", "Japan", "For a short period under Resend's service. We do not track opens or clicks."],
