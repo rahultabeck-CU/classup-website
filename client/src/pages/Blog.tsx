@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "when-do-naplan-results-come-out",
+    title: "When do NAPLAN results come out? What parents get, and when",
+    subtitle: "How the 2026 timing worked, and what we know about 2027",
+    date: "December 2026",
+    readTime: "4 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "Reports reached families from the start of Term 3 in 2026, and the national results followed on 5 August. Here's how it works and what to check for 2027.",
+  },
+  {
     slug: "how-naplan-online-adaptive-testing-works",
     title: "How NAPLAN online adaptive testing works: what parents should know",
     subtitle: "Why your child's test may look different from their friend's",
