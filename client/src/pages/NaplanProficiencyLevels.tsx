@@ -45,6 +45,14 @@ const PAGE_FAQ = [
   },
 ];
 
+const CUT_OFFS: string[][] = [
+  ["Numeracy", "311 / 378 / 493", "386 / 451 / 577", "431 / 500 / 632", "463 / 536 / 673"],
+  ["Reading", "282 / 368 / 481", "377 / 448 / 555", "430 / 500 / 603", "464 / 539 / 639"],
+  ["Writing", "296 / 370 / 503", "385 / 455 / 570", "439 / 511 / 614", "469 / 553 / 647"],
+  ["Spelling", "294 / 380 / 489", "378 / 451 / 553", "430 / 497 / 595", "470 / 532 / 627"],
+  ["Grammar and Punctuation", "312 / 404 / 523", "397 / 470 / 582", "444 / 513 / 620", "460 / 545 / 649"],
+];
+
 const LEVEL_ROWS = [
   {
     level: "Exceeding",
@@ -284,6 +292,79 @@ export default function NaplanProficiencyLevels() {
             they should be. The proficiency standard was set by panels of teachers at a "challenging but reasonable" level, so
             Strong is a genuinely good result. Second, "Developing" is not failing. It's an early, useful signal that there are
             specific, workable gaps to close, with most of the school year ahead to close them.
+          </p>
+        </div>
+      </section>
+
+      {/* ── SCORE CUT-OFFS (source: nap.edu.au/naplan/results-and-reports, checked 12 Dec 2026) ── */}
+      <section className="cu-section" style={{ paddingTop: 0 }}>
+        <div className="container" style={{ maxWidth: 1000 }}>
+          <h2 style={H2}>The score cut-offs for each level, by year</h2>
+          <p style={P}>
+            If your child's report shows a scale score, these are the official cut-offs. Each cell shows three numbers: the lowest
+            score in <strong>Developing</strong>, then in <strong>Strong</strong>, then in <strong>Exceeding</strong>. A score below
+            the first number is <strong>Needs additional support</strong>.
+          </p>
+          <div style={{ overflowX: "auto", margin: "0 0 16px", maxWidth: 900 }}>
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                fontSize: 15,
+                lineHeight: 1.6,
+                background: "#FFF",
+                border: "1px solid #E8E4D8",
+              }}
+            >
+              <caption style={{ textAlign: "left", fontWeight: 700, color: "#1A1A1A", padding: "0 0 10px", fontSize: 16 }}>
+                NAPLAN proficiency level cut-off scores: Developing / Strong / Exceeding
+              </caption>
+              <thead>
+                <tr style={{ background: "#EEEDFE" }}>
+                  {["Test area", "Year 3", "Year 5", "Year 7", "Year 9"].map((h) => (
+                    <th
+                      key={h}
+                      scope="col"
+                      style={{
+                        textAlign: "left",
+                        padding: "14px 18px",
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontWeight: 800,
+                        color: "#534AB7",
+                        borderBottom: "2px solid #7F77DD",
+                      }}
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {CUT_OFFS.map((row, i) => (
+                  <tr key={row[0]} style={{ background: i % 2 === 0 ? "#FFF" : "#FAFAF8" }}>
+                    <th
+                      scope="row"
+                      style={{ textAlign: "left", padding: "14px 18px", fontWeight: 700, color: "#1A1A1A", borderBottom: "1px solid #E8E4D8" }}
+                    >
+                      {row[0]}
+                    </th>
+                    {row.slice(1).map((cell) => (
+                      <td key={cell} style={{ padding: "14px 18px", color: "#444", borderBottom: "1px solid #E8E4D8", whiteSpace: "nowrap" }}>
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ ...P, fontSize: 15, color: "#666" }}>
+            Source:{" "}
+            <a href="https://nap.edu.au/naplan/results-and-reports" style={LINK} target="_blank" rel="noopener">
+              ACARA, NAPLAN results and reports
+            </a>
+            , checked 12 December 2026. Example: a Year 5 student with a Numeracy score of 460 sits in Strong (451 to 576). Scores
+            are compared with the standard, not with other children, and a single score is one snapshot from one sitting.
           </p>
         </div>
       </section>
