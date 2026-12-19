@@ -2275,3 +2275,144 @@ export function BlogPostNaplanTestDay() {
     </BlogLayout>
   );
 }
+
+// ============================================================
+// POST: NAPLAN spelling test and audio dictation (~4 min read)
+// ============================================================
+
+const BLOG_SPELLING_FAQ = [
+  {
+    question: "How does the NAPLAN spelling test work?",
+    answer:
+      "Spelling is the first section of the conventions of language test. In the spelling section, students hear audio dictation items and also complete proofreading items. A grammar and punctuation section follows.",
+  },
+  {
+    question: "Can my child go back to the spelling section?",
+    answer:
+      "No. The first section is locked once a student moves on to grammar and punctuation, and a message tells students they can't return to spelling.",
+  },
+  {
+    question: "What if my child can't hear the audio?",
+    answer:
+      "Students with disability who cannot hear the audio can be provided with alternative questions without audio dictation. Talk to your child's school before the test window.",
+  },
+  {
+    question: "Is the spelling test adaptive?",
+    answer:
+      "Yes. Conventions of language uses a tailored test design, so the questions adapt to how your child is answering. The spelling section has two branching points.",
+  },
+  {
+    question: "How can my child get used to audio dictation?",
+    answer:
+      "Try the official public demonstration site for their year level, which includes the conventions of language test with spelling items. It shows the screen, the audio and the question types without any pressure.",
+  },
+];
+
+const BLOG_SPELLING_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "The NAPLAN spelling test: how audio dictation works",
+    description:
+      "How the NAPLAN spelling section works online, including audio dictation, proofreading items, locked sections and alternatives for students who can't hear the audio.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/naplan-spelling-test-audio-dictation",
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_SPELLING_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanSpelling() {
+  const post = BLOG_POSTS.find((p) => p.slug === "naplan-spelling-test-audio-dictation")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="NAPLAN Spelling Test: How Audio Dictation Works | ClassUp"
+        description="How the NAPLAN spelling section works online, including audio dictation, proofreading items, locked sections and alternatives for students who can't hear the audio."
+        canonicalPath="/blog/naplan-spelling-test-audio-dictation"
+        schemaMarkup={BLOG_SPELLING_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Many parents are surprised that NAPLAN spelling is partly heard, not just read. Here is how the spelling section works
+          online, based on the NAP website, and how to help your child feel at home with it.
+        </p>
+
+        <h2>Where spelling sits in the test</h2>
+        <p>
+          Spelling is the first of two sections in the conventions of language test. The second section covers grammar and
+          punctuation. Conventions of language is the third test after writing and reading (see{" "}
+          <Link href="/blog/naplan-test-day-what-to-expect" style={BLOG_LINK}>what happens on NAPLAN test days</Link>).
+        </p>
+
+        <h2>What the spelling section includes</h2>
+        <ul>
+          <li>
+            <strong>Audio dictation:</strong> students hear a spoken item and respond. The NAP website says the conventions of
+            language tests contain spelling questions that include audio dictation.
+          </li>
+          <li>
+            <strong>Proofreading items:</strong> in the tailored test design, the first two stages of spelling are audio
+            dictation and the third stage is proofreading.
+          </li>
+          <li>
+            <strong>Adapting questions:</strong> the test is tailored, so questions adjust to how your child answers (see{" "}
+            <Link href="/blog/how-naplan-online-adaptive-testing-works" style={BLOG_LINK}>how adaptive testing works</Link>).
+          </li>
+        </ul>
+
+        <h2>The section is locked once your child moves on</h2>
+        <p>
+          The first section is locked once a student moves to grammar and punctuation, and a message tells students they can't
+          return to spelling. It's worth telling your child so they check their answers before moving on.
+        </p>
+
+        <h2>If your child can't hear the audio</h2>
+        <p>
+          Students with disability who cannot hear the audio can be provided with alternative questions without audio dictation.
+          Schools work with parents on adjustments, so raise it early. Our post on{" "}
+          <Link href="/blog/is-naplan-compulsory" style={BLOG_LINK}>participation, adjustments and exemptions</Link> has more.
+        </p>
+
+        <h2>How to help</h2>
+        <ul>
+          <li>
+            Try the official{" "}
+            <Link href="/naplan-practice-test-demonstration-site" style={BLOG_LINK}>demonstration site</Link> for your child's
+            year level, including the conventions of language test, so the audio and the screen feel familiar.
+          </li>
+          <li>Reading widely and writing regularly does more for spelling than word lists alone.</li>
+          <li>
+            See our year guides for{" "}
+            <Link href="/naplan-year-5-language-conventions" style={BLOG_LINK}>Year 5</Link> and{" "}
+            <Link href="/naplan-year-7-language-conventions" style={BLOG_LINK}>Year 7</Link> language conventions.
+          </li>
+        </ul>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_SPELLING_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the NAP website's pages on online assessment, tailored tests and the public demonstration site (nap.edu.au).
+          Check nap.edu.au and your school for the latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}
