@@ -2105,3 +2105,171 @@ export function BlogPostDoesNaplanMatter() {
     </BlogLayout>
   );
 }
+
+// ============================================================
+// POST: NAPLAN test day (~4 min read)
+// ============================================================
+
+const BLOG_TESTDAY_FAQ = [
+  {
+    question: "How long are the NAPLAN tests for Year 5 and Year 7?",
+    answer:
+      "Under normal conditions: writing is 42 minutes for both years. Reading is 50 minutes in Year 5 and 65 in Year 7. Conventions of language is 45 minutes in both. Numeracy is 50 minutes in Year 5 and 65 in Year 7.",
+  },
+  {
+    question: "What order are the NAPLAN tests in?",
+    answer:
+      "Writing comes first, then reading, then conventions of language, then numeracy. Reading, conventions and numeracy follow that sequence, and Years 5 and 7 writing tests start on day 1 of the window.",
+  },
+  {
+    question: "Is there a timer?",
+    answer:
+      "Yes. A timer on screen shows the time allocated for the test under normal test conditions.",
+  },
+  {
+    question: "Are the NAPLAN tests all on one day?",
+    answer:
+      "No. Schools schedule the tests across the national test window. For 2027 the window is 10 to 22 March, and your school chooses the days within it.",
+  },
+  {
+    question: "What does my child need to bring?",
+    answer:
+      "Your school will tell you. Schools set up the devices and the test sessions, so check the information your child's school sends home.",
+  },
+  {
+    question: "Does my child need to study for NAPLAN?",
+    answer:
+      "ACARA says students aren't expected to study for NAPLAN, and does not recommend excessive preparation. Getting familiar with the online format is a sensible, low-key step.",
+  },
+];
+
+const BLOG_TESTDAY_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "NAPLAN test day: what happens, in what order, and for how long",
+    description:
+      "The four NAPLAN tests for Year 5 and Year 7, the order they run in, how long each one is, and what parents can do to make the days calm.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/naplan-test-day-what-to-expect",
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_TESTDAY_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanTestDay() {
+  const post = BLOG_POSTS.find((p) => p.slug === "naplan-test-day-what-to-expect")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="NAPLAN Test Day: What Happens and How Long Each Test Is | ClassUp"
+        description="The four NAPLAN tests for Year 5 and Year 7, the order they run in, how long each one is, and what parents can do to keep the days calm."
+        canonicalPath="/blog/naplan-test-day-what-to-expect"
+        schemaMarkup={BLOG_TESTDAY_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          NAPLAN isn't one long exam. It is four tests, sat online across the school's chosen days in the national window. Here
+          is what your Year 5 or Year 7 child will do, in order, and for how long, based on the NAP website's test window page.
+        </p>
+
+        <h2>The four tests, in order</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Year 5</th>
+              <th>Year 7</th>
+              <th>What it covers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Writing</td>
+              <td>42 minutes</td>
+              <td>42 minutes</td>
+              <td>One writing task, sat online</td>
+            </tr>
+            <tr>
+              <td>2. Reading</td>
+              <td>50 minutes</td>
+              <td>65 minutes</td>
+              <td>Informative, imaginative and persuasive texts, then related questions</td>
+            </tr>
+            <tr>
+              <td>3. Conventions of language</td>
+              <td>45 minutes</td>
+              <td>45 minutes</td>
+              <td>Spelling, grammar and punctuation</td>
+            </tr>
+            <tr>
+              <td>4. Numeracy</td>
+              <td>50 minutes</td>
+              <td>65 minutes</td>
+              <td>Number, algebra, measurement, space, statistics and probability</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Times are the allocations under normal test conditions. Years 5 and 7 writing tests start on day 1, and conventions of
+          language and numeracy follow reading in sequence. Schools choose the days within the window, which for 2027 is 10 to 22
+          March (see <Link href="/blog/naplan-2027-dates" style={BLOG_LINK}>NAPLAN 2027 dates</Link>).
+        </p>
+
+        <h2>On screen</h2>
+        <ul>
+          <li>A timer on screen shows the time allocated for the test.</li>
+          <li>
+            The tests are tailored: the questions depend on how your child answers (see{" "}
+            <Link href="/blog/how-naplan-online-adaptive-testing-works" style={BLOG_LINK}>how adaptive testing works</Link>).
+          </li>
+          <li>
+            Year 7 numeracy has a non-calculator section and then a calculator section; Year 5 numeracy has no calculator.
+          </li>
+        </ul>
+
+        <h2>What parents can do</h2>
+        <ul>
+          <li>
+            Let your child try the official{" "}
+            <Link href="/naplan-practice-test-demonstration-site" style={BLOG_LINK}>demonstration site</Link> so the screen
+            and tools feel familiar.
+          </li>
+          <li>Keep the days ordinary: sleep, breakfast and a calm morning matter more than extra study.</li>
+          <li>
+            If nerves are the issue, see our guide to{" "}
+            <Link href="/blog/naplan-anxiety-helping-your-child" style={BLOG_LINK}>helping a child with NAPLAN anxiety</Link>.
+          </li>
+        </ul>
+        <p>
+          ACARA says students aren't expected to study for NAPLAN, and does not recommend excessive preparation. Our{" "}
+          <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>guide to preparing for NAPLAN</Link> keeps it low-key.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_TESTDAY_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the NAP website's test window page and online assessment page (nap.edu.au) and WA information for parents.
+          Check nap.edu.au and your school for the latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}

@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "naplan-test-day-what-to-expect",
+    title: "NAPLAN test day: what happens, in what order, and for how long",
+    subtitle: "The four tests for Year 5 and Year 7, explained",
+    date: "December 2026",
+    readTime: "4 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "Writing, reading, conventions of language and numeracy: the order, the minutes for Year 5 and Year 7, and what helps the days feel calm.",
+  },
+  {
     slug: "does-naplan-matter",
     title: "Does NAPLAN matter? What the results are used for",
     subtitle: "A calm look at what a NAPLAN result can and can't tell you",
