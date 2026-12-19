@@ -1976,3 +1976,132 @@ export function BlogPostNaplanCompulsory() {
     </BlogLayout>
   );
 }
+
+// ============================================================
+// POST: Does NAPLAN matter? (~4 min read)
+// ============================================================
+
+const BLOG_MATTER_FAQ = [
+  {
+    question: "Does NAPLAN matter?",
+    answer:
+      "It gives you a snapshot of how your child is doing against national proficiency standards, and a starting point for a conversation with their teacher. It is one measure, taken on the test days, not a verdict on your child.",
+  },
+  {
+    question: "Does NAPLAN affect school entry?",
+    answer:
+      "Victorian guidance for parents says some schools may ask for NAPLAN reports, in addition to school reports, as part of their admissions process. Policies differ between schools, so check with the schools you are interested in.",
+  },
+  {
+    question: "Is a NAPLAN result part of my child's school report?",
+    answer:
+      "NAPLAN results come in their own report, in addition to your child's school reports, and are meant to be read alongside other school assessments. Ask your school how it uses them.",
+  },
+  {
+    question: "Who sees my child's NAPLAN report?",
+    answer:
+      "Your child's individual report goes to you through the school. School-level average results are published separately on the My School website.",
+  },
+  {
+    question: "Does my child need to study for NAPLAN?",
+    answer:
+      "ACARA says students aren't expected to study for NAPLAN. Familiarity with the format and the online tools is a sensible, low-key way to help.",
+  },
+];
+
+const BLOG_MATTER_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Does NAPLAN matter? What the results are used for",
+    description:
+      "What NAPLAN results are used for, whether schools ask for them at enrolment, and how much weight a parent should give them.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/does-naplan-matter",
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_MATTER_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostDoesNaplanMatter() {
+  const post = BLOG_POSTS.find((p) => p.slug === "does-naplan-matter")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="Does NAPLAN Matter? What the Results Are Used For | ClassUp"
+        description="What NAPLAN results are used for, whether schools ask for them at enrolment, and how much weight a parent should give them."
+        canonicalPath="/blog/does-naplan-matter"
+        schemaMarkup={BLOG_MATTER_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Short answer: NAPLAN matters as a snapshot and a conversation starter, not as a verdict on your child. Here is what the
+          results are used for, who sees them, and one thing worth checking if you are choosing a school.
+        </p>
+
+        <h2>What NAPLAN results are used for</h2>
+        <ul>
+          <li>
+            <strong>Parents and students:</strong> to see how your child is performing against national proficiency standards, not
+            just against others in their class or school, and to discuss progress with teachers.
+          </li>
+          <li>
+            <strong>Teachers and schools:</strong> to identify areas of need, improve teaching programs and set goals in literacy
+            and numeracy.
+          </li>
+          <li>
+            <strong>School systems:</strong> to review the effectiveness of programs and support offered to schools.
+          </li>
+        </ul>
+
+        <h2>Do schools ask for NAPLAN reports at enrolment?</h2>
+        <p>
+          Some do. Victorian guidance for parents says some schools may ask for NAPLAN reports, in addition to school reports, as
+          part of their admissions process. If you are applying to schools, ask each one what it looks at.
+        </p>
+
+        <h2>How much weight to give a result</h2>
+        <p>
+          A NAPLAN result is a snapshot of performance on the test days, and it should be read with care. Your child's teacher
+          will have the best insight into their progress, alongside other school assessments. Our guides to{" "}
+          <Link href="/blog/how-to-read-naplan-results" style={BLOG_LINK}>reading NAPLAN results</Link> and{" "}
+          <Link href="/naplan/proficiency-levels-explained" style={BLOG_LINK}>proficiency levels</Link> explain what each level
+          means. If the day itself worries your child, see{" "}
+          <Link href="/blog/naplan-anxiety-helping-your-child" style={BLOG_LINK}>helping a child with NAPLAN anxiety</Link>.
+        </p>
+
+        <h2>What helps</h2>
+        <p>
+          ACARA says students aren't expected to study for NAPLAN. A calm start is plenty: see our{" "}
+          <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>guide to preparing for NAPLAN</Link>, and{" "}
+          <Link href="/blog/is-naplan-compulsory" style={BLOG_LINK}>is NAPLAN compulsory?</Link> if you have questions about
+          participation.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_MATTER_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the Australian Government Department of Education NAPLAN page, the NAP parents and carers page (nap.edu.au) and
+          VCAA information for parents on individual student reports. Check with your school for its own policies.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}
