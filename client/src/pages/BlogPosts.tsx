@@ -2185,6 +2185,7 @@ export function BlogPostNaplanTestDay() {
         </p>
 
         <h2>The four tests, in order</h2>
+        <div style={{ overflowX: "auto" }}>
         <table>
           <thead>
             <tr>
@@ -2221,6 +2222,7 @@ export function BlogPostNaplanTestDay() {
             </tr>
           </tbody>
         </table>
+        </div>
         <p>
           Times are the allocations under normal test conditions. Years 5 and 7 writing tests start on day 1, and conventions of
           language and numeracy follow reading in sequence. Schools choose the days within the window, which for 2027 is 10 to 22
