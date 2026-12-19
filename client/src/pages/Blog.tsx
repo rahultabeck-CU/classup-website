@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "does-naplan-matter",
+    title: "Does NAPLAN matter? What the results are used for",
+    subtitle: "A calm look at what a NAPLAN result can and can't tell you",
+    date: "December 2026",
+    readTime: "4 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "NAPLAN is a snapshot and a conversation starter. Here's what the results are used for, whether schools ask for them at enrolment, and how much weight to give them.",
+  },
+  {
     slug: "is-naplan-compulsory",
     title: "Is NAPLAN compulsory? Withdrawals, exemptions and absences",
     subtitle: "What parents can and can't do, in plain English",
