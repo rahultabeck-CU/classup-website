@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "naplan-spelling-test-audio-dictation",
+    title: "The NAPLAN spelling test: how audio dictation works",
+    subtitle: "What your child will hear, see and be asked to do",
+    date: "December 2026",
+    readTime: "4 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "NAPLAN spelling is partly heard. Here's how the online spelling section works, why it locks, and what to do if your child can't hear the audio.",
+  },
+  {
     slug: "naplan-test-day-what-to-expect",
     title: "NAPLAN test day: what happens, in what order, and for how long",
     subtitle: "The four tests for Year 5 and Year 7, explained",
