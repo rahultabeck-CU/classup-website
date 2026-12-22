@@ -2835,3 +2835,151 @@ export function BlogPostNaplanReading() {
     </BlogLayout>
   );
 }
+
+const BLOG_NUMERACY_FAQ = [
+  {
+    question: "What does the NAPLAN numeracy test cover?",
+    answer:
+      "It measures how students apply mathematics knowledge, skills, procedures and processes from the Australian Curriculum: Mathematics, across understanding, fluency, problem-solving and reasoning. Content comes from six strands: number, algebra, measurement, space, statistics and probability.",
+  },
+  {
+    question: "What types of questions are in the numeracy test?",
+    answer:
+      "Multiple-choice, text entry, and technology-enhanced questions such as drag-and-drop and hot-spot. The public demonstration site shows these item types.",
+  },
+  {
+    question: "Can students use a calculator?",
+    answer:
+      "Year 7 and Year 9 tests have two sections: a short non-calculator section on arithmetical calculation, then an online calculator is available for the rest. Year 5 has no calculator.",
+  },
+  {
+    question: "Will the test include maths my child has not learned yet?",
+    answer:
+      "Questions mostly draw on skills taught in earlier years. A few cover content from the test year and the following year.",
+  },
+  {
+    question: "How long is the numeracy test?",
+    answer: "Under normal conditions, 50 minutes in Year 5 and 65 minutes in Year 7.",
+  },
+  {
+    question: "How should my child prepare for NAPLAN numeracy?",
+    answer:
+      "The NAP website says the best preparation for NAPLAN is to teach the curriculum. At home, short, calm practice with the question types, and talking through how an answer was worked out, helps the format feel familiar.",
+  },
+];
+
+const BLOG_NUMERACY_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "The NAPLAN numeracy test: strands, question types and calculators",
+    description:
+      "What the NAPLAN numeracy test covers: the six strands, question types, calculator rules by year, test length and how to help at home.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/naplan-numeracy-test-what-to-expect",
+    datePublished: "2026-12-23",
+    dateModified: "2026-12-23",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_NUMERACY_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanNumeracy() {
+  const post = BLOG_POSTS.find((p) => p.slug === "naplan-numeracy-test-what-to-expect")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="NAPLAN Numeracy Test: What to Expect | ClassUp"
+        description="What the NAPLAN numeracy test covers: the six strands, question types, calculator rules by year, test length and how to help at home."
+        canonicalPath="/blog/naplan-numeracy-test-what-to-expect"
+        schemaMarkup={BLOG_NUMERACY_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Numeracy is the last of the NAPLAN tests. Here is what the NAP website says it involves and how to help your child feel
+          ready.
+        </p>
+
+        <h2>What it measures</h2>
+        <p>
+          The test measures how students apply mathematics knowledge, skills, procedures and processes from the Australian
+          Curriculum: Mathematics, through understanding, fluency, problem-solving and reasoning.
+        </p>
+
+        <h2>The six strands</h2>
+        <ul>
+          <li>Number</li>
+          <li>Algebra</li>
+          <li>Measurement</li>
+          <li>Space</li>
+          <li>Statistics</li>
+          <li>Probability</li>
+        </ul>
+
+        <h2>The question types</h2>
+        <ul>
+          <li>Multiple-choice questions.</li>
+          <li>Text entry questions.</li>
+          <li>Technology-enhanced questions, such as drag-and-drop and hot-spot.</li>
+        </ul>
+        <p>
+          The official{" "}
+          <Link href="/naplan-practice-test-demonstration-site" style={BLOG_LINK}>demonstration site</Link> shows these item
+          types.
+        </p>
+
+        <h2>Calculators</h2>
+        <p>
+          Year 7 and Year 9 tests have two sections. The first is a short non-calculator section on arithmetical calculation; an
+          online calculator is available for the rest. Year 5 has no calculator.
+        </p>
+
+        <h2>How long it runs</h2>
+        <p>
+          Under normal conditions, 50 minutes in Year 5 and 65 minutes in Year 7. See the{" "}
+          <Link href="/blog/naplan-year-5-vs-year-7-differences" style={BLOG_LINK}>Year 5 and Year 7 comparison</Link>.
+        </p>
+
+        <h2>What it assumes your child knows</h2>
+        <p>
+          Questions mostly draw on skills taught in earlier years, with a few covering content from the test year and the
+          following year.
+        </p>
+
+        <h2>How to help at home</h2>
+        <ul>
+          <li>The NAP website says the best preparation for NAPLAN is to teach the curriculum.</li>
+          <li>Ask "how did you work that out?" so reasoning, not just the answer, gets practised.</li>
+          <li>Keep sessions short and calm.</li>
+          <li>
+            See our year guides for{" "}
+            <Link href="/naplan-year-5-numeracy" style={BLOG_LINK}>Year 5 numeracy</Link> and{" "}
+            <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>our honest guide to preparing</Link>.
+          </li>
+        </ul>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_NUMERACY_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the NAP website's numeracy test and test window pages (nap.edu.au). Check nap.edu.au and your school for the
+          latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}

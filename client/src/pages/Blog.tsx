@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "naplan-numeracy-test-what-to-expect",
+    title: "The NAPLAN numeracy test: strands, question types and calculators",
+    subtitle: "Six strands, three question types and what the calculator rules are",
+    date: "December 2026",
+    readTime: "3 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "Six strands, multiple-choice, text entry and technology-enhanced questions, and calculator rules by year. Here's what numeracy involves.",
+  },
+  {
     slug: "naplan-reading-test-what-to-expect",
     title: "The NAPLAN reading test: texts, questions and how to help",
     subtitle: "What your child reads, how it is tailored and how long it runs",
