@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "naplan-reading-test-what-to-expect",
+    title: "The NAPLAN reading test: texts, questions and how to help",
+    subtitle: "What your child reads, how it is tailored and how long it runs",
+    date: "December 2026",
+    readTime: "3 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "A range of texts, multiple-choice and technology-enhanced questions, and difficulty that adapts. Here's what the reading test involves.",
+  },
+  {
     slug: "naplan-year-5-vs-year-7-differences",
     title: "NAPLAN Year 5 vs Year 7: what is different?",
     subtitle: "Test lengths, calculators and writing prompts side by side",
