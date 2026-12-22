@@ -2559,3 +2559,139 @@ export function BlogPostNaplanWriting() {
     </BlogLayout>
   );
 }
+
+const BLOG_Y5Y7_FAQ = [
+  {
+    question: "Is NAPLAN harder in Year 7 than Year 5?",
+    answer:
+      "The tests are built for each year level's curriculum, and the tailored design adapts to how each student answers. What changes is the content, the length of the reading and numeracy tests and, in Year 7, the calculator section in numeracy.",
+  },
+  {
+    question: "Are calculators allowed in Year 5 and Year 7?",
+    answer:
+      "Year 5 numeracy has no calculator section. Year 7 numeracy has a non-calculator section followed by a calculator section.",
+  },
+  {
+    question: "How long are the tests for Year 5 and Year 7?",
+    answer:
+      "Under normal conditions: writing is 42 minutes at both year levels, conventions of language is 45 minutes at both, reading is 50 minutes in Year 5 and 65 minutes in Year 7, and numeracy is 50 minutes in Year 5 and 65 minutes in Year 7.",
+  },
+  {
+    question: "Do Year 5 and Year 7 get the same writing prompt?",
+    answer:
+      "No. Years 3 and 5 receive different prompts from Years 7 and 9. All year levels write the same text type on a given test, either narrative or persuasive, revealed on the day.",
+  },
+  {
+    question: "When is NAPLAN in 2027?",
+    answer:
+      "The 2027 test window is 10 to 22 March. Check nap.edu.au and your school for your child's exact days.",
+  },
+];
+
+const BLOG_Y5Y7_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "NAPLAN Year 5 vs Year 7: what is different?",
+    description:
+      "How the NAPLAN tests differ between Year 5 and Year 7: test lengths, the numeracy calculator section and writing prompts.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/naplan-year-5-vs-year-7-differences",
+    datePublished: "2026-12-23",
+    dateModified: "2026-12-23",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_Y5Y7_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanY5vY7() {
+  const post = BLOG_POSTS.find((p) => p.slug === "naplan-year-5-vs-year-7-differences")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="NAPLAN Year 5 vs Year 7: What's Different? | ClassUp"
+        description="How the NAPLAN tests differ between Year 5 and Year 7: test lengths, the numeracy calculator section and writing prompts."
+        canonicalPath="/blog/naplan-year-5-vs-year-7-differences"
+        schemaMarkup={BLOG_Y5Y7_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Year 5 and Year 7 students sit the same four NAPLAN tests, in the same order, in the same March window. The differences
+          are in the length of some tests, the calculator and the writing prompts. Here they are side by side, based on the NAP
+          website.
+        </p>
+
+        <h2>Test lengths under normal conditions</h2>
+        <div style={{ overflowX: "auto" }}>
+          <table>
+            <thead>
+              <tr><th>Test</th><th>Year 5</th><th>Year 7</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Writing</td><td>42 minutes</td><td>42 minutes</td></tr>
+              <tr><td>Reading</td><td>50 minutes</td><td>65 minutes</td></tr>
+              <tr><td>Conventions of language</td><td>45 minutes</td><td>45 minutes</td></tr>
+              <tr><td>Numeracy</td><td>50 minutes</td><td>65 minutes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The order is writing, reading, conventions of language, then numeracy. See{" "}
+          <Link href="/blog/naplan-test-day-what-to-expect" style={BLOG_LINK}>NAPLAN test day: what to expect</Link>.
+        </p>
+
+        <h2>Calculators</h2>
+        <p>
+          Year 5 numeracy has no calculator section. Year 7 numeracy has a non-calculator section followed by a calculator
+          section. Our year guides cover{" "}
+          <Link href="/naplan-year-5-numeracy" style={BLOG_LINK}>Year 5 numeracy</Link> and{" "}
+          <Link href="/naplan-year-7-numeracy" style={BLOG_LINK}>Year 7 numeracy</Link>.
+        </p>
+
+        <h2>Writing prompts</h2>
+        <p>
+          Years 3 and 5 receive different prompts from Years 7 and 9. Students write either a narrative or a persuasive text,
+          revealed on the day, and there is no choice of text type. More in{" "}
+          <Link href="/blog/naplan-writing-test-what-to-expect" style={BLOG_LINK}>the NAPLAN writing test</Link>.
+        </p>
+
+        <h2>What stays the same</h2>
+        <ul>
+          <li>Both years sit the tests online, and the reading, conventions and numeracy tests are tailored to each student.</li>
+          <li>Both sit in the same national window, 10 to 22 March in 2027.</li>
+          <li>
+            The NAP website says the best preparation is to teach the curriculum, and ACARA doesn't recommend excessive
+            preparation. See our{" "}
+            <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>honest guide to preparing</Link>.
+          </li>
+        </ul>
+        <p>
+          Year guides: <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN</Link> and{" "}
+          <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN</Link>.
+        </p>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_Y5Y7_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the NAP website's test window, key dates and writing pages (nap.edu.au). Check nap.edu.au and your school for
+          the latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}
