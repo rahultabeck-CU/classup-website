@@ -44,6 +44,7 @@ import {
   BlogPostDoesNaplanMatter,
   BlogPostNaplanTestDay,
   BlogPostNaplanSpelling,
+  BlogPostNaplanWriting,
   BlogPostNaplanAnxietyHelpingYourChild,
   BlogPostSummerHolidayNaplan,
   BlogPostLunaVsLeo,
@@ -137,6 +138,7 @@ function Router() {
       <Route path="/blog/does-naplan-matter" component={BlogPostDoesNaplanMatter} />
       <Route path="/blog/naplan-test-day-what-to-expect" component={BlogPostNaplanTestDay} />
       <Route path="/blog/naplan-spelling-test-audio-dictation" component={BlogPostNaplanSpelling} />
+      <Route path="/blog/naplan-writing-test-what-to-expect" component={BlogPostNaplanWriting} />
       <Route path="/blog/naplan-anxiety-helping-your-child" component={BlogPostNaplanAnxietyHelpingYourChild} />
       <Route path="/blog/summer-holiday-naplan-practice" component={BlogPostSummerHolidayNaplan} />
       <Route path="/blog/luna-vs-leo" component={BlogPostLunaVsLeo} />
