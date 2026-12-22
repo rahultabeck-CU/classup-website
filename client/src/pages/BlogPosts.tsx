@@ -2695,3 +2695,143 @@ export function BlogPostNaplanY5vY7() {
     </BlogLayout>
   );
 }
+
+const BLOG_READING_FAQ = [
+  {
+    question: "What kinds of texts are in the NAPLAN reading test?",
+    answer:
+      "Students read a range of texts that illustrate different writing styles and answer questions about them. The texts range from short and simple to longer and more complex.",
+  },
+  {
+    question: "What types of questions does the reading test use?",
+    answer:
+      "Multiple-choice questions and technology-enhanced questions, such as drag-and-drop and hot-text. The public demonstration site shows these item types.",
+  },
+  {
+    question: "Why do two students see texts of different difficulty?",
+    answer:
+      "The complexity of the texts a student sees depends on the pathway they take through the tailored test design. The test adapts to how each student answers.",
+  },
+  {
+    question: "Does the reading test cover content my child hasn't learned yet?",
+    answer:
+      "Reading questions are mostly based on skills taught in previous years. A few cover content from the test year and the following year, but they are designed to be answerable using strategies students learned in earlier years.",
+  },
+  {
+    question: "How long is the reading test?",
+    answer:
+      "Under normal conditions, 50 minutes in Year 5 and 65 minutes in Year 7.",
+  },
+  {
+    question: "How should my child prepare for NAPLAN reading?",
+    answer:
+      "The NAP website says the best preparation for NAPLAN is to teach the curriculum. At home, that means reading widely, talking about what was read and trying the official demonstration site so the screen and question types feel familiar.",
+  },
+];
+
+const BLOG_READING_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "The NAPLAN reading test: texts, questions and how to help",
+    description:
+      "What the NAPLAN reading test includes: the range of texts, multiple-choice and technology-enhanced questions, tailored difficulty, test length and how to help at home.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/naplan-reading-test-what-to-expect",
+    datePublished: "2026-12-23",
+    dateModified: "2026-12-23",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_READING_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanReading() {
+  const post = BLOG_POSTS.find((p) => p.slug === "naplan-reading-test-what-to-expect")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="NAPLAN Reading Test: What to Expect | ClassUp"
+        description="What the NAPLAN reading test includes: the range of texts, multiple-choice and technology-enhanced questions, tailored difficulty, test length and how to help at home."
+        canonicalPath="/blog/naplan-reading-test-what-to-expect"
+        schemaMarkup={BLOG_READING_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          The reading test is the second NAPLAN test Year 5 and Year 7 students sit, straight after writing. Here is what the NAP
+          website says it involves and how to help your child feel ready.
+        </p>
+
+        <h2>What students read</h2>
+        <p>
+          Students read a range of texts that illustrate different writing styles and answer questions about them. The texts
+          range from short and simple to longer and more complex. The test measures reading of written English, in line with the
+          Australian Curriculum: English, and many questions also draw on knowledge of language conventions in context.
+        </p>
+
+        <h2>The question types</h2>
+        <ul>
+          <li>Multiple-choice questions.</li>
+          <li>Technology-enhanced questions, such as drag-and-drop and hot-text.</li>
+        </ul>
+        <p>
+          The official{" "}
+          <Link href="/naplan-practice-test-demonstration-site" style={BLOG_LINK}>demonstration site</Link> shows these item
+          types.
+        </p>
+
+        <h2>Why the difficulty differs between students</h2>
+        <p>
+          The complexity of the texts a student sees depends on the pathway they take through the tailored test design. Read more
+          in{" "}
+          <Link href="/blog/how-naplan-online-adaptive-testing-works" style={BLOG_LINK}>how NAPLAN's adaptive testing works</Link>.
+        </p>
+
+        <h2>How long it runs</h2>
+        <p>
+          Under normal conditions, 50 minutes in Year 5 and 65 minutes in Year 7. See the{" "}
+          <Link href="/blog/naplan-year-5-vs-year-7-differences" style={BLOG_LINK}>Year 5 and Year 7 comparison</Link>.
+        </p>
+
+        <h2>What it assumes your child knows</h2>
+        <p>
+          Reading questions are mostly based on skills taught in previous years. A few cover content from the test year and the
+          following year, but they are designed to be answerable with strategies students learned in earlier years.
+        </p>
+
+        <h2>How to help at home</h2>
+        <ul>
+          <li>The NAP website says the best preparation for NAPLAN is to teach the curriculum. Regular reading is the foundation.</li>
+          <li>Talk about what your child reads: what the author wants you to think, and which words give it away.</li>
+          <li>Mix text types: stories, news, information and opinion pieces.</li>
+          <li>
+            See our year guides for{" "}
+            <Link href="/naplan-year-5-reading" style={BLOG_LINK}>Year 5 reading</Link> and{" "}
+            <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>our honest guide to preparing</Link>.
+          </li>
+        </ul>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_READING_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the NAP website's reading test and test window pages (nap.edu.au). Check nap.edu.au and your school for the
+          latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}
