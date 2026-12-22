@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "naplan-year-5-vs-year-7-differences",
+    title: "NAPLAN Year 5 vs Year 7: what is different?",
+    subtitle: "Test lengths, calculators and writing prompts side by side",
+    date: "December 2026",
+    readTime: "3 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "Same four tests, same window. The differences are test length, the Year 7 calculator section and the writing prompts.",
+  },
+  {
     slug: "naplan-writing-test-what-to-expect",
     title: "The NAPLAN writing test: what students write and how it is marked",
     subtitle: "Narrative or persuasive, 42 minutes, 10 marking criteria",
