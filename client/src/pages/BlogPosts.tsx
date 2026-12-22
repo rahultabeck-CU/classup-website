@@ -2416,3 +2416,146 @@ export function BlogPostNaplanSpelling() {
     </BlogLayout>
   );
 }
+
+const BLOG_WRITING_FAQ = [
+  {
+    question: "What does the NAPLAN writing test ask students to write?",
+    answer:
+      "Students write one text, either narrative or persuasive. There is no choice of text type, and it is revealed on the day of the assessment. Students respond to a writing prompt, which is an idea or topic.",
+  },
+  {
+    question: "Can my child choose their writing topic?",
+    answer:
+      "No. Students are given a prompt. Years 3 and 5 receive different prompts from Years 7 and 9, and students in the same year level may receive different prompts depending on the day. The prompts are designed to be of a similar level of difficulty.",
+  },
+  {
+    question: "How long is the writing test for Year 5 and Year 7?",
+    answer:
+      "Under normal conditions, the writing test runs for 42 minutes at both Year 5 and Year 7. Writing is the first test for Year 5 and Year 7 students, on the first test day.",
+  },
+  {
+    question: "How is NAPLAN writing marked?",
+    answer:
+      "Trained assessors mark each response against a rubric with 10 criteria. State and territory test authorities do the marking in their own jurisdictions, using the same rubric, training and quality assurance. Spelling, grammar and punctuation are assessed in context within the writing test.",
+  },
+  {
+    question: "Do students type or handwrite the writing test?",
+    answer:
+      "Year 3 sits NAPLAN on paper, while Years 5, 7 and 9 sit it online. The NAP website's writing page doesn't spell out the writing format in more detail, so ask your child's school how it will run.",
+  },
+  {
+    question: "How should my child prepare for NAPLAN writing?",
+    answer:
+      "The NAP website says the best preparation for NAPLAN is to teach the curriculum. For families, that means regular, relaxed writing practice in both narrative and persuasive styles, plus reading widely. There's no need to memorise a template.",
+  },
+];
+
+const BLOG_WRITING_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "The NAPLAN writing test: what students write and how it is marked",
+    description:
+      "What the NAPLAN writing test involves: narrative or persuasive text, prompts, test length for Year 5 and Year 7, the 10-criteria marking rubric and how to help at home.",
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    url: "https://www.classup.com.au/blog/naplan-writing-test-what-to-expect",
+    datePublished: "2026-12-23",
+    dateModified: "2026-12-23",
+    inLanguage: "en-AU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: BLOG_WRITING_FAQ.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+
+export function BlogPostNaplanWriting() {
+  const post = BLOG_POSTS.find((p) => p.slug === "naplan-writing-test-what-to-expect")!;
+  return (
+    <BlogLayout post={post}>
+      <SEO
+        title="NAPLAN Writing Test: What to Expect and How It's Marked | ClassUp"
+        description="What the NAPLAN writing test involves: narrative or persuasive text, prompts, test length for Year 5 and Year 7, the 10-criteria marking rubric and how to help at home."
+        canonicalPath="/blog/naplan-writing-test-what-to-expect"
+        schemaMarkup={BLOG_WRITING_SCHEMA}
+      />
+      <div className="blog-body">
+        <p>
+          Writing is the first test Year 5 and Year 7 students sit. Here is what
+          the NAP website says the writing test involves, how it is marked and what helps at home.
+        </p>
+
+        <h2>What students write</h2>
+        <p>
+          Students write one text, either narrative or persuasive. There is no choice of text type, and it is revealed on the day
+          of the assessment. All year levels write the same text type. The test assesses the accurate, fluent and purposeful
+          writing of a text in Standard Australian English.
+        </p>
+
+        <h2>The prompt</h2>
+        <ul>
+          <li>Students respond to a writing prompt, which is an idea or topic. They don't choose their own topic.</li>
+          <li>Years 3 and 5 receive different prompts from Years 7 and 9.</li>
+          <li>Students in the same year level may receive different prompts depending on the test day.</li>
+          <li>Prompts are designed to be of a similar level of difficulty.</li>
+        </ul>
+
+        <h2>How long it runs</h2>
+        <p>
+          Under normal conditions the writing test is 42 minutes for both Year 5 and Year 7, and it comes first on the first test
+          day. See{" "}
+          <Link href="/blog/naplan-test-day-what-to-expect" style={BLOG_LINK}>NAPLAN test day: what happens and in what order</Link>{" "}
+          for all four tests.
+        </p>
+
+        <h2>How writing is marked</h2>
+        <p>
+          Trained assessors mark each response against a rubric with 10 criteria. State and territory test authorities do the
+          marking in their own jurisdictions, using the same rubric, training and quality assurance. Spelling, grammar and
+          punctuation are assessed in context, within the writing itself.
+        </p>
+
+        <h2>How to help at home</h2>
+        <ul>
+          <li>
+            The NAP website says the best preparation for NAPLAN is to teach the curriculum. Regular, relaxed writing in both
+            narrative and persuasive styles builds the skill without turning it into a drill.
+          </li>
+          <li>Read widely together. Exposure to varied texts supports vocabulary and sentence variety.</li>
+          <li>
+            Practise planning for a few minutes before writing, then rereading and editing. It's a habit that carries into the
+            test.
+          </li>
+          <li>
+            Try the official{" "}
+            <Link href="/naplan-practice-test-demonstration-site" style={BLOG_LINK}>demonstration site</Link> so the screen and
+            the typing feel familiar.
+          </li>
+          <li>
+            For the rest of the test, see our{" "}
+            <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>honest guide to preparing for NAPLAN</Link>.
+          </li>
+        </ul>
+        <InPostCTA />
+
+        <h2>Frequently asked questions</h2>
+        {BLOG_WRITING_FAQ.map((item) => (
+          <React.Fragment key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          Sources: the NAP website's writing test page and key dates and test window pages (nap.edu.au). Check nap.edu.au and
+          your school for the latest.
+        </p>
+      </div>
+    </BlogLayout>
+  );
+}

@@ -6,6 +6,17 @@ import { SEO } from "@/components/SEO";
 
 export const BLOG_POSTS = [
   {
+    slug: "naplan-writing-test-what-to-expect",
+    title: "The NAPLAN writing test: what students write and how it is marked",
+    subtitle: "Narrative or persuasive, 42 minutes, 10 marking criteria",
+    date: "December 2026",
+    readTime: "4 min read",
+    category: "NAPLAN",
+    categoryColor: "#EAF3DE",
+    categoryTextColor: "#4A7515",
+    excerpt: "One text, narrative or persuasive, revealed on the day. Here's how the writing prompt works, how long it runs and how responses are marked.",
+  },
+  {
     slug: "naplan-spelling-test-audio-dictation",
     title: "The NAPLAN spelling test: how audio dictation works",
     subtitle: "What your child will hear, see and be asked to do",
