@@ -2,12 +2,12 @@ import React from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { FAQAccordion } from "@/components/ClassUpUI";
-import { DIAGNOSTIC_URL, CTA_LABEL, HOLIDAY_PROGRAM_END } from "@/lib/classup";
+import { DIAGNOSTIC_URL, CTA_LABEL, HOLIDAY_PROGRAM_END, PASS_END, PASS_PRICE, PASS_REFUND_BY, TESTS_PER_WEEK } from "@/lib/classup";
 import { SEO } from "@/components/SEO";
 
 // ============================================================
-// /pricing -- Single $59/month plan. No tiers. No lock-in.
-// "One plan. That's all you need."
+// /pricing -- the $59/month plan with everything in it, and the $29 Practice Test Pass
+// for families who only want timed tests.
 // ============================================================
 
 const PRICING_FAQ = [
@@ -32,8 +32,16 @@ const PRICING_FAQ = [
     answer: "Yes. Your child's records are stored in Australia. AI coaching and the voice coach are processed by Anthropic and Microsoft in the United States, and your child's name is removed before anything goes to the AI. We never sell data or use it for advertising. Our Privacy Policy lists every provider.",
   },
   {
+    question: "What is the Practice Test Pass?",
+    answer: `A one-off $${PASS_PRICE} for one child: up to ${TESTS_PER_WEEK} practice tests a week in each subject until ${PASS_END}. It does not renew. Daily practice and the coach are not included. If you move to the $59 plan, the $${PASS_PRICE} comes off your first month. If the pass isn't working for your family, ask us before ${PASS_REFUND_BY} and we will refund it.`,
+  },
+  {
+    question: "Do I need the pass if I have the plan?",
+    answer: `No. The $59 plan already includes up to ${TESTS_PER_WEEK} practice tests a week in each subject. The free holiday program includes 1 a week in each subject.`,
+  },
+  {
     question: "Does the $59 include everything on the roadmap?",
-    answer: "Yes. Voice coaching is already included, and so is every feature we build next (writing support, Years 3 and 9, and anything else on the roadmap), all in your $59/month subscription. We do not add tiers or charge extra for new features. Your subscription grows with ClassUp.",
+    answer: "Yes. Voice coaching is already included, and so is every feature we build next (writing support, Years 3 and 9, and anything else on the roadmap), all in your $59/month subscription. We do not charge plan families extra for new features. Your subscription grows with ClassUp.",
   },
 ];
 
@@ -44,6 +52,7 @@ const COMPARISON = [
   { feature: "Australian NAPLAN content", classup: true, tutoring: true, generic: "Often overseas" },
   { feature: "ACARA code mapping", classup: true, tutoring: false, generic: false },
   { feature: "Weekly parent report", classup: true, tutoring: "Sometimes", generic: false },
+  { feature: "Timed NAPLAN-style practice tests", classup: true, tutoring: "Sometimes", generic: "Sometimes" },
   { feature: "Available 24/7", classup: true, tutoring: false, generic: true },
   { feature: "No lock-in contract", classup: true, tutoring: false, generic: true },
   { feature: "Monthly cost", classup: "$59", tutoring: "$80-$150/hr", generic: "$20-$40" },
@@ -53,19 +62,19 @@ export default function Pricing() {
   return (
     <PageLayout>
       <SEO
-        title="ClassUp pricing: $59/month, one plan, everything included"
-        description="ClassUp is $59/month for Year 5 and Year 7 families. Free diagnostic, 15 min a subject included. No lock-in. Cancel anytime. Every future feature included."
+        title="ClassUp pricing: $59/month plan or $29 Practice Test Pass"
+        description="ClassUp is $59/month for Year 5 and Year 7 families, with practice tests included. Only want NAPLAN practice tests? $29 once until 22 March 2027. Free diagnostic."
         canonicalPath="/pricing"
       />
       <section className="cu-section" style={{ paddingTop: 32 }}>
         <div className="container" style={{ maxWidth: 1000 }}>
           <div className="cu-eyebrow mb-4">PRICING</div>
           <h1 className="cu-h1 mb-4">
-            One plan.{" "}
-            <em className="cu-italic-accent">That's all you need.</em>
+            The full plan,{" "}
+            <em className="cu-italic-accent">or just the tests.</em>
           </h1>
           <p className="cu-body-large mb-8" style={{ maxWidth: 680 }}>
-            The diagnostic is always free. Coaching is $59/month. No lock-in. Cancel anytime. Every feature we build is included. This summer, the first 100 families get the full program free until {HOLIDAY_PROGRAM_END}. From 29 January 2027, new families start with a 7-day free trial, and every paid plan has a 30-day satisfaction guarantee.
+            The diagnostic is always free. The plan is $59/month with everything in it. No lock-in. Cancel anytime. Only want timed practice tests before NAPLAN? That is ${PASS_PRICE}, paid once. This summer, the first 100 families get the holiday program free until {HOLIDAY_PROGRAM_END}. From 29 January 2027, new families start with a 7-day free trial, and every paid plan has a 30-day satisfaction guarantee.
           </p>
 
           {/* Two Pricing Cards */}
@@ -79,7 +88,7 @@ export default function Pricing() {
                   <div style={{ fontSize: 15, color: "#555", marginTop: 6, fontWeight: 600 }}>per month</div>
                   <div style={{ fontSize: 14, color: "#888", marginTop: 2 }}>Includes GST. Month-to-month. Cancel anytime.</div>
                 </div>
-                <span style={{ background: "#EEEDFE", color: "#534AB7", fontSize: 11, fontWeight: 700, padding: "6px 12px", borderRadius: 999, whiteSpace: "nowrap" }}>ONE PLAN</span>
+                <span style={{ background: "#EEEDFE", color: "#534AB7", fontSize: 11, fontWeight: 700, padding: "6px 12px", borderRadius: 999, whiteSpace: "nowrap" }}>EVERYTHING</span>
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 24 }}>
@@ -89,6 +98,7 @@ export default function Pricing() {
                   "Numeracy, Reading, Language Conventions",
                   "Luna or Leo adaptive coaching",
                   "Specific mistake explanations",
+                  `Up to ${TESTS_PER_WEEK} NAPLAN-style practice tests a week in each subject`,
                   "Parent dashboard with full session history",
                   "Parent report in your dashboard",
                   "Every future feature as we build it",
@@ -104,7 +114,7 @@ export default function Pricing() {
 
               <div style={{ background: "#EEEDFE", borderRadius: 12, padding: "12px 16px", marginBottom: 20 }}>
                 <span style={{ fontSize: 13, color: "#534AB7", fontWeight: 600 }}>
-                  Free holiday program: the first 100 families get everything free until {HOLIDAY_PROGRAM_END}. No card needed.
+                  Free holiday program: the first 100 families get daily practice, the coach and 1 practice test a week in each subject, free until {HOLIDAY_PROGRAM_END}. No card needed.
                 </span>
               </div>
 
@@ -153,12 +163,33 @@ export default function Pricing() {
             Free for the first 100 Year 5 and Year 7 families until 28 January 2027. No credit card.
           </p>
 
+          {/* Practice Test Pass */}
+          <div className="cu-card-large pass-card" style={{ padding: "36px 40px", marginBottom: 48, border: "1px solid #E8E4D8", display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 32, alignItems: "center" }}>
+            <div>
+              <div className="cu-eyebrow mb-2">PRACTICE TEST PASS</div>
+              <div style={{ fontSize: 52, fontWeight: 800, color: "#1A1A1A", fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: 1 }}>${PASS_PRICE}</div>
+              <div style={{ fontSize: 15, color: "#555", marginTop: 6, fontWeight: 600 }}>paid once, for one child</div>
+              <div style={{ fontSize: 14, color: "#6B6B6B", marginTop: 2 }}>Until {PASS_END}. Does not renew.</div>
+            </div>
+            <div>
+              <h2 className="cu-h2-card mb-3">Only want the tests?</h2>
+              <p style={{ fontSize: 16, color: "#444", lineHeight: 1.75, marginBottom: 16 }}>
+                Up to {TESTS_PER_WEEK} timed practice tests a week in each subject, full or short, with a result for you after each
+                one. Daily practice and the coach stay in the $59 plan. Move up at any time and the ${PASS_PRICE} comes off your
+                first month. Your child's first full test is free.
+              </p>
+              <Link href="/naplan-practice-tests" style={{ color: "#534AB7", fontWeight: 700, fontSize: 16 }}>
+                See how the practice tests work &#8594;
+              </Link>
+            </div>
+          </div>
+
           {/* Roadmap teaser */}
           <div className="cu-card-large" style={{ padding: "32px 40px", marginBottom: 48, borderLeft: "4px solid #7F77DD" }}>
             <div className="cu-eyebrow mb-3">YOUR $59 INCLUDES EVERYTHING WE BUILD NEXT</div>
             <h2 className="cu-h2-card mb-4">Your subscription grows with ClassUp.</h2>
             <p style={{ fontSize: 15, color: "#444", lineHeight: 1.75, marginBottom: 20 }}>
-              Voice coaching is here now. Writing support, Years 3 and 9 and more are on the roadmap. Every one of those features is included in your $59/month. No extra tiers, no upgrade prompts.
+              Voice coaching is here now. Writing support, Years 3 and 9 and more are on the roadmap. Every one of those features is included in your $59/month. No extra charge.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }} className="roadmap-grid">
               {[
@@ -252,7 +283,7 @@ export default function Pricing() {
       <style>{`
         @media (max-width: 767px) {
           .roadmap-grid { grid-template-columns: 1fr !important; }
-          .pricing-cards { grid-template-columns: 1fr !important; }
+          .pricing-cards, .pass-card { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </PageLayout>

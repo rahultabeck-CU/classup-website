@@ -5,6 +5,11 @@ export const APP_URL = import.meta.env.VITE_APP_URL ?? "https://app.classup.com.
 export const DIAGNOSTIC_URL = `${APP_URL}/auth/sign-up?intent=diagnostic`;
 // Free holiday program, open to all families: first 100 get a place, then a queue. The app grants access until this date.
 export const HOLIDAY_PROGRAM_END = "28 January 2027";
+// Practice Test Pass and weekly test allowance. Must match the app (lib/mock/access.ts, lib/mock/pass-copy.ts).
+export const PASS_PRICE = 29;
+export const PASS_END = "22 March 2027";
+export const PASS_REFUND_BY = "10 March 2027";
+export const TESTS_PER_WEEK = 4;
 // Label on every primary button.
 export const CTA_LABEL = "Start free diagnostic";
 

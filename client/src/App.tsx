@@ -56,6 +56,7 @@ import {
   BlogPostReadingCatchup,
   BlogPostYear7MathsShock,
 } from "./pages/BlogPosts";
+import NaplanPracticeTests from "./pages/NaplanPracticeTests";
 import Pricing from "./pages/Pricing";
 import Roadmap from "./pages/Roadmap";
 import { Contact, Resources } from "./pages/StaticPages";
@@ -89,6 +90,7 @@ function Router() {
       <Route path="/naplan-practice-test-demonstration-site" component={NaplanDemonstrationSite} />
       <Route path="/how-to-prepare-for-naplan" component={HowToPrepareForNaplan} />
       <Route path="/naplan-year-5-numeracy" component={NaplanYear5Numeracy} />
+      <Route path="/naplan-practice-tests" component={NaplanPracticeTests} />
       <Route path="/naplan-year-5-practice-tests" component={NaplanYear5PracticeTests} />
       <Route path="/naplan-year-7-practice-tests" component={NaplanYear7PracticeTests} />
       <Route path="/naplan-year-5-reading" component={NaplanYear5Reading} />

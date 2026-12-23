@@ -300,7 +300,7 @@ export default function Roadmap() {
                 $59 a month.
               </p>
               <p style={{ fontSize: 17, color: "#444", lineHeight: 1.8, margin: "0 0 28px" }}>
-                Every new feature included, forever. No upsells, no new tiers, no new invoice.
+                Every new feature included. Nothing extra to buy, no new invoice.
               </p>
               <div
                 style={{
