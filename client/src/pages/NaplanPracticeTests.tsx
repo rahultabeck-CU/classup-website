@@ -62,7 +62,7 @@ const WAYS = [
   {
     name: "ClassUp plan",
     price: "$59 a month",
-    detail: `Up to ${TESTS_PER_WEEK} tests a week in each subject, plus daily practice, Luna or Leo, and weekly parent updates.`,
+    detail: `Up to ${TESTS_PER_WEEK} tests a week in each subject, plus daily practice, Luna or Leo, and weekly parent updates. Each extra child is $49.`,
   },
 ];
 
@@ -95,12 +95,12 @@ const FAQ = [
   },
   {
     question: "What if the pass isn't right for us?",
-    answer: `It is covered by our 30-day satisfaction guarantee. Ask us before ${PASS_REFUND_BY}, when NAPLAN starts, and we will refund it.`,
+    answer: `Ask us before ${PASS_REFUND_BY}, when NAPLAN starts, and we will refund the $${PASS_PRICE}.`,
   },
   {
     question: "Does my child have to finish in one go?",
     answer:
-      "No. The clock only runs while the test is on screen, so a test can be paused and finished later that week. There is also a short test of about half the questions in half the time.",
+      "No. The clock only runs while the test is on screen, so a test can be paused. It needs to be finished by Sunday of the same week. There is also a short test of about half the questions in half the time. Either one counts as one of the week's tests.",
   },
   {
     question: "Will practice tests raise my child's NAPLAN result?",

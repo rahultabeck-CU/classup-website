@@ -74,7 +74,7 @@ export default function Pricing() {
             <em className="cu-italic-accent">or just the tests.</em>
           </h1>
           <p className="cu-body-large mb-8" style={{ maxWidth: 680 }}>
-            The diagnostic is always free. The plan is $59/month with everything in it. No lock-in. Cancel anytime. Only want timed practice tests before NAPLAN? That is ${PASS_PRICE}, paid once. This summer, the first 100 families get the holiday program free until {HOLIDAY_PROGRAM_END}. From 29 January 2027, new families start with a 7-day free trial, and every paid plan has a 30-day satisfaction guarantee.
+            The diagnostic is always free. The plan is $59/month with everything in it. No lock-in. Cancel anytime. Only want timed practice tests before NAPLAN? That is ${PASS_PRICE}, paid once. This summer, the first 100 families get the holiday program free until {HOLIDAY_PROGRAM_END}. From 29 January 2027, new families start with a 7-day free trial, and every monthly plan has a 30-day satisfaction guarantee.
           </p>
 
           {/* Two Pricing Cards */}
@@ -174,8 +174,8 @@ export default function Pricing() {
             <div>
               <h2 className="cu-h2-card mb-3">Only want the tests?</h2>
               <p style={{ fontSize: 16, color: "#444", lineHeight: 1.75, marginBottom: 16 }}>
-                Up to {TESTS_PER_WEEK} timed practice tests a week in each subject, full or short, with a result for you after each
-                one. Daily practice and the coach stay in the $59 plan. Move up at any time and the ${PASS_PRICE} comes off your
+                For one child, up to {TESTS_PER_WEEK} timed practice tests a week in each subject until {PASS_END}, full or short, with a
+                result for you after each one. Daily practice and the coach stay in the $59 plan. Move up at any time and the ${PASS_PRICE} comes off your
                 first month. Your child's first full test is free.
               </p>
               <Link href="/naplan-practice-tests" style={{ color: "#534AB7", fontWeight: 700, fontSize: 16 }}>
