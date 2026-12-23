@@ -33,7 +33,7 @@ const PRICING_FAQ = [
   },
   {
     question: "What is the Practice Test Pass?",
-    answer: `A one-off $${PASS_PRICE} for one child: up to ${TESTS_PER_WEEK} practice tests a week in each subject until ${PASS_END}. It does not renew. Daily practice and the coach are not included. If you move to the $59 plan, the $${PASS_PRICE} comes off your first month. If the pass isn't working for your family, ask us before ${PASS_REFUND_BY} and we will refund it.`,
+    answer: `A one-off $${PASS_PRICE} for one child: up to ${TESTS_PER_WEEK} practice tests a week in each subject until ${PASS_END}. It does not renew. Daily practice and the coach are not included. If you move to the $59 plan, the $${PASS_PRICE} comes off your first month. If the pass isn't working for your family, ask us within 30 days of buying it, and before NAPLAN starts on ${PASS_REFUND_BY}, and we will refund it.`,
   },
   {
     question: "Do I need the pass if I have the plan?",

@@ -95,12 +95,12 @@ const FAQ = [
   },
   {
     question: "What if the pass isn't right for us?",
-    answer: `Ask us before ${PASS_REFUND_BY}, when NAPLAN starts, and we will refund the $${PASS_PRICE}.`,
+    answer: `Ask us within 30 days of buying it, and before NAPLAN starts on ${PASS_REFUND_BY}, and we will refund the $${PASS_PRICE}.`,
   },
   {
     question: "Does my child have to finish in one go?",
     answer:
-      "No. The clock only runs while the test is on screen, so a test can be paused. It needs to be finished by Sunday of the same week. There is also a short test of about half the questions in half the time. Either one counts as one of the week's tests.",
+      "No. The clock only runs while the test is on screen, so a test can be paused and finished later. There is also a short test of about half the questions in half the time. Either one counts as one of the week's tests.",
   },
   {
     question: "Will practice tests raise my child's NAPLAN result?",
