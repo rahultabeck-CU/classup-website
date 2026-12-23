@@ -37,7 +37,7 @@ const TD: React.CSSProperties = { padding: "14px 18px", color: "#444", borderBot
 
 const SHAPES = [
   { subject: "Numeracy", y5: "42 questions, 50 minutes", y7: "48 questions, 65 minutes. The first 8 are done without a calculator." },
-  { subject: "Reading", y5: "39 questions, 50 minutes", y7: "48 questions, 65 minutes" },
+  { subject: "Reading", y5: "Up to 39 questions, 50 minutes", y7: "Up to 48 questions, 65 minutes" },
   {
     subject: "Language Conventions",
     y5: "52 questions, 45 minutes. Starts with spelling words your child hears and types.",
