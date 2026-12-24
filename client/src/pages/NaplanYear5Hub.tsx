@@ -41,7 +41,7 @@ const HUB_FAQ = [
   {
     question: "How much does ClassUp cost?",
     answer:
-      "The diagnostic and your first honest report are free. A ClassUp subscription is $59 a month for your first child and $49 a month for each additional child on the same account, GST included, month-to-month. You can decide after you've seen the report.",
+      "The diagnostic and your first honest report are free. The ClassUp Coach Plan is $59 a month for your first child and $49 a month for each additional child on the same account, GST included, month-to-month. You can decide after you've seen the report.",
   },
   {
     question: "Is my child's data safe?",

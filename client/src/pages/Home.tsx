@@ -5,6 +5,7 @@ import { CoachAvatar, FounderAvatar, FAQAccordion, EmailCapture, TalkToLunaButto
 import { SAMPLE_2, CTA_LABEL } from "@/lib/classup";
 import { DIAGNOSTIC_URL } from "@/lib/classup";
 import { SEO } from "@/components/SEO";
+import { PracticeTestsHomeSection } from "@/components/practice/PracticeTestParts";
 import { ORGANIZATION_ID, ORGANIZATION_REF } from "@/lib/schema";
 
 // ============================================================
@@ -1121,7 +1122,7 @@ function PricingSection() {
           >
 
             <div style={{ fontSize: 13, fontWeight: 600, color: "#534AB7", marginBottom: 8 }}>
-              First child
+              ClassUp Coach Plan, first child
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
               <span style={{ fontSize: 42, fontWeight: 800, color: "#26215C", lineHeight: 1 }}>Free</span>
@@ -1131,7 +1132,7 @@ function PricingSection() {
               Regular price after the program: $59/month (incl. GST). Nothing is charged during the program. From 29 January 2027, new families start with a 7-day free trial.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
-              {["Free diagnostic, 15 min a subject", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "Parent report in your dashboard", "No credit card"].map((feat) => (
+              {["Free diagnostic, 15 min a subject", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "1 practice test a week in each subject", "Two emails a week to you from the coach", "No credit card"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#26215C" }}>
                   <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
                   {feat}
@@ -1146,7 +1147,7 @@ function PricingSection() {
           {/* Standard */}
           <div className="cu-card-large" style={{ padding: 32 }}>
             <div style={{ fontSize: 13, fontWeight: 600, color: "#888", marginBottom: 8 }}>
-              Additional child
+              ClassUp Coach Plan, each extra child
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
               <span style={{ fontSize: 42, fontWeight: 800, color: "#1A1A1A", lineHeight: 1 }}>Free</span>
@@ -1156,7 +1157,7 @@ function PricingSection() {
               Regular price after the program: $49/month per additional child (incl. GST).
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
-              {["Everything in first child plan", "Separate coach selection", "Separate parent report", "Shared parent dashboard"].map((feat) => (
+              {["Everything the first child gets", "Separate coach selection", "Separate parent report", "Shared parent dashboard"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#444" }}>
                   <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
                   {feat}
@@ -1171,6 +1172,10 @@ function PricingSection() {
 
         <p style={{ textAlign: "center", fontSize: 15, color: "#1A1A1A", fontWeight: 600, marginTop: 20 }}>
           Free for the first 100 Year 5 and Year 7 families. After that, sign-ups join a queue. No credit card.
+        </p>
+        <p style={{ textAlign: "center", fontSize: 15, color: "#444", marginTop: 10 }}>
+          Only want the tests? The Practice Test Pass is $29 once, with no coach.{" "}
+          <Link href="/pricing" style={{ color: "#534AB7", fontWeight: 700 }}>Compare them →</Link>
         </p>
       </div>
       <style>{`
@@ -1271,7 +1276,7 @@ const HOME_FAQ = [
   },
   {
     question: "Does my child have to do the diagnostic first?",
-    answer: "No, but we recommend it. When you add your child you choose: the free diagnostic (about 15 minutes a subject), or straight to practice. Without a diagnostic, the first practice session mixes every topic so the coach can see where to help, and the plan sharpens as your child answers. You can start the diagnostic at any time, and its report appears once it's done.",
+    answer: "No, but we recommend it. When you add your child you choose: the free diagnostic (about 15 minutes a subject), or straight to practice. Without a diagnostic, the first practice session mixes every topic so the coach can see where to help, and practice sharpens as your child answers. You can start the diagnostic at any time, and its report appears once it's done.",
   },
   {
     question: "What happens after the diagnostic?",
@@ -1287,7 +1292,7 @@ const HOME_FAQ = [
   },
   {
     question: "Does it cost anything?",
-    answer: "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child. From 29 January 2027, new families start with a 7-day free trial.",
+    answer: "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. After the program, the ClassUp Coach Plan is $59/month for the first child. From 29 January 2027, new families start with a 7-day free trial.",
   },
   {
     question: "Is this a year-long commitment?",
@@ -1391,14 +1396,14 @@ const HOME_SCHEMA = [
     "offers": [
       {
         "@type": "Offer",
-        "name": "Year 5 Plan",
+        "name": "ClassUp Coach Plan, Year 5",
         "price": "59",
         "priceCurrency": "AUD",
         "billingIncrement": "P1M"
       },
       {
         "@type": "Offer",
-        "name": "Year 7 Plan",
+        "name": "ClassUp Coach Plan, Year 7",
         "price": "59",
         "priceCurrency": "AUD",
         "billingIncrement": "P1M"
@@ -1432,7 +1437,7 @@ const HOME_SCHEMA = [
         "name": "Does my child have to do the diagnostic first?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No, but we recommend it. When you add your child you choose: the free diagnostic (about 15 minutes a subject), or straight to practice. Without a diagnostic, the first practice session mixes every topic so the coach can see where to help, and the plan sharpens as your child answers. You can start the diagnostic at any time, and its report appears once it's done."
+          "text": "No, but we recommend it. When you add your child you choose: the free diagnostic (about 15 minutes a subject), or straight to practice. Without a diagnostic, the first practice session mixes every topic so the coach can see where to help, and practice sharpens as your child answers. You can start the diagnostic at any time, and its report appears once it's done."
         }
       },
       {
@@ -1456,7 +1461,7 @@ const HOME_SCHEMA = [
         "name": "Does it cost anything?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. Regular pricing after the program is $59/month for the first child. From 29 January 2027, new families start with a 7-day free trial."
+          "text": "Not during the summer program. ClassUp is free until 28 January 2027 for the first 100 Year 5 and Year 7 families, and no credit card is needed. After that, sign-ups join a queue. After the program, the ClassUp Coach Plan is $59/month for the first child. From 29 January 2027, new families start with a 7-day free trial."
         }
       },
       {
@@ -1480,6 +1485,7 @@ export default function Home() {
         schemaMarkup={HOME_SCHEMA}
       />
       <HeroSection />
+      <PracticeTestsHomeSection />
       <DemoLoopSection />
       <TryCoachSection />
       <CoachesSection />

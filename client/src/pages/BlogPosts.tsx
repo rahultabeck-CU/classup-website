@@ -123,7 +123,7 @@ export function BlogPostWhyWeBuilt() {
         <h2>The principle we build by</h2>
         <p>Every product decision at ClassUp goes through one filter: is this good enough for Kavya?</p>
         <p>If a question explanation is vague, it does not ship. If a coach response is generic, it does not ship. If a parent report is full of marketing language instead of honest information, it does not ship. That filter has killed a lot of features that looked good on paper but would not have actually helped a real child sitting at a kitchen table at 7pm.</p>
-        <p>The diagnostic is free because we wanted every family to be able to see where their child actually stands, not just the families who can afford a private tutor. The coaching is $59 per month because that is what it costs to build and maintain something that actually works at this level of specificity.</p>
+        <p>The diagnostic is free because we wanted every family to be able to see where their child actually stands, not just the families who can afford a private tutor. The ClassUp Coach Plan is $59 per month because that is what it costs to build and maintain something that actually works at this level of specificity.</p>
 
         <h3>A note on what ClassUp is not</h3>
         <p>ClassUp is not a replacement for school. It is not a guarantee of a particular NAPLAN result. It is a targeted preparation tool for children in <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> who have specific, identifiable gaps in the skills NAPLAN tests. If your child's gaps are different from what NAPLAN covers, ClassUp is not the right tool. But if they are preparing for NAPLAN and you want to know exactly where to focus, this is what we built it for.</p>
@@ -1495,9 +1495,9 @@ export function BlogPostSummerHolidayNaplan() {
 
         <h2>Our free summer holiday program</h2>
         <p>
-          We built ClassUp's summer program for exactly this window. The first 100 families get the full program free until 28
-          January 2027: the diagnostic, an honest report, and practice with Luna or Leo that adapts to your child's actual
-          gaps, across Year 5 and Year 7 Numeracy, Reading and Language Conventions. Every question explains the method and the
+          We built ClassUp's summer program for exactly this window. The first 100 families get the program free until 28
+          January 2027: the diagnostic, an honest report, one practice test a week in each subject, and daily practice with
+          Luna or Leo that adapts to your child's actual gaps, across Year 5 and Year 7 Numeracy, Reading and Language Conventions. Every question explains the method and the
           common mistake, so a wrong answer turns into the next right one. No credit card, and nothing to cancel.
         </p>
         <p>

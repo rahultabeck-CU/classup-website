@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { APP_URL, DIAGNOSTIC_URL, HOLIDAY_PROGRAM_END, CTA_LABEL } from "@/lib/classup";
+import {
+  APP_URL,
+  DIAGNOSTIC_URL,
+  HOLIDAY_PROGRAM_END,
+  CTA_LABEL,
+} from "@/lib/classup";
 
 // ============================================================
 // FOUNDERS BANNER
@@ -19,7 +24,14 @@ export function FoundersBanner() {
           maxWidth: 1100,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
+        >
           <span
             style={{
               fontSize: 10,
@@ -32,7 +44,8 @@ export function FoundersBanner() {
             SUMMER PROGRAM
           </span>
           <span style={{ fontSize: 13, color: "#CCC" }}>
-            The free holiday program runs until {HOLIDAY_PROGRAM_END}. The first 100 families get a place; after that you join the queue.
+            The free holiday program runs until {HOLIDAY_PROGRAM_END}. The first
+            100 families get a place; after that you join the queue.
           </span>
         </div>
         <a
@@ -77,7 +90,9 @@ export function TopNav() {
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
   return (
@@ -131,7 +146,7 @@ export function TopNav() {
 
           {/* Desktop nav links — hidden on mobile via CSS */}
           <div className="nav-desktop-links">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -142,7 +157,8 @@ export function TopNav() {
                   textDecoration: "none",
                   padding: "6px 12px",
                   borderRadius: 999,
-                  background: location === link.href ? "#F5F2EC" : "transparent",
+                  background:
+                    location === link.href ? "#F5F2EC" : "transparent",
                   transition: "background 0.15s ease",
                 }}
               >
@@ -182,9 +198,32 @@ export function TopNav() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
             >
-              <div style={{ width: 22, height: 2, background: "#1A1A1A", marginBottom: 5, borderRadius: 2 }} />
-              <div style={{ width: 22, height: 2, background: "#1A1A1A", marginBottom: 5, borderRadius: 2 }} />
-              <div style={{ width: 22, height: 2, background: "#1A1A1A", borderRadius: 2 }} />
+              <div
+                style={{
+                  width: 22,
+                  height: 2,
+                  background: "#1A1A1A",
+                  marginBottom: 5,
+                  borderRadius: 2,
+                }}
+              />
+              <div
+                style={{
+                  width: 22,
+                  height: 2,
+                  background: "#1A1A1A",
+                  marginBottom: 5,
+                  borderRadius: 2,
+                }}
+              />
+              <div
+                style={{
+                  width: 22,
+                  height: 2,
+                  background: "#1A1A1A",
+                  borderRadius: 2,
+                }}
+              />
             </button>
           </div>
         </nav>
@@ -203,7 +242,14 @@ export function TopNav() {
               overflowY: "auto",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 40 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 40,
+              }}
+            >
               <span
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -216,14 +262,22 @@ export function TopNav() {
               </span>
               <button
                 onClick={() => setMenuOpen(false)}
-                style={{ background: "none", border: "none", color: "#FFF", fontSize: 32, cursor: "pointer", lineHeight: 1, padding: "0 4px" }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "#FFF",
+                  fontSize: 32,
+                  cursor: "pointer",
+                  lineHeight: 1,
+                  padding: "0 4px",
+                }}
                 aria-label="Close menu"
               >
                 ×
               </button>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.map(link => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -255,17 +309,39 @@ export function TopNav() {
                 About
               </Link>
             </div>
-            <div style={{ marginTop: "auto", paddingTop: 32, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div
+              style={{
+                marginTop: "auto",
+                paddingTop: 32,
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
               <a
                 href={DIAGNOSTIC_URL}
                 className="cu-btn-primary"
-                style={{ background: "#FFF", color: "#1A1A1A", textAlign: "center", justifyContent: "center", display: "block", padding: "16px 24px", fontSize: 16 }}
+                style={{
+                  background: "#FFF",
+                  color: "#1A1A1A",
+                  textAlign: "center",
+                  justifyContent: "center",
+                  display: "block",
+                  padding: "16px 24px",
+                  fontSize: 16,
+                }}
               >
                 {CTA_LABEL} →
               </a>
               <a
                 href={`${APP_URL}/sign-in`}
-                style={{ fontSize: 14, color: "rgba(255,255,255,0.8)", textAlign: "center", textDecoration: "none", padding: "8px 0" }}
+                style={{
+                  fontSize: 14,
+                  color: "rgba(255,255,255,0.8)",
+                  textAlign: "center",
+                  textDecoration: "none",
+                  padding: "8px 0",
+                }}
               >
                 Sign in
               </a>
@@ -295,8 +371,8 @@ export function TopNav() {
           align-items: center;
         }
 
-        /* Mobile: hide desktop nav, show hamburger */
-        @media (max-width: 767px) {
+        /* Phones and iPads: hide desktop nav, show hamburger */
+        @media (max-width: 1099px) {
           .nav-desktop-links {
             display: none !important;
           }
@@ -306,6 +382,8 @@ export function TopNav() {
           .nav-hamburger {
             display: flex !important;
           }
+          }
+        @media (max-width: 767px) {
           .founders-cta-link {
             display: none;
           }

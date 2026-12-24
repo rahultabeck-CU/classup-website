@@ -85,7 +85,7 @@ const CONFIGS: Record<5 | 7, Cfg> = {
       {
         question: "Does ClassUp have Year 5 practice tests?",
         answer:
-          "Yes. ClassUp has its own timed Year 5 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. The first full test is free. There is no writing test yet.",
+          "Yes. ClassUp has its own timed Year 5 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. Families in the free holiday program get 1 a week in each subject, and every other child's first full test is free. There is no writing test yet.",
       },
     ],
     otherYear: { label: "Year 7 NAPLAN practice tests", href: "/naplan-year-7-practice-tests" },
@@ -121,7 +121,7 @@ const CONFIGS: Record<5 | 7, Cfg> = {
       {
         question: "Does ClassUp have Year 7 practice tests?",
         answer:
-          "Yes. ClassUp has its own timed Year 7 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. The first full test is free. There is no writing test yet.",
+          "Yes. ClassUp has its own timed Year 7 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. Families in the free holiday program get 1 a week in each subject, and every other child's first full test is free. There is no writing test yet.",
       },
     ],
     otherYear: { label: "Year 5 NAPLAN practice tests", href: "/naplan-year-5-practice-tests" },
@@ -297,9 +297,20 @@ function PracticeTestsPage({ c }: { c: Cfg }) {
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
               {CTA_LABEL} &#8594;
             </a>
-            <p style={{ ...P, margin: "20px 0 0" }}>
+            <Link href="/naplan-practice-tests" style={{ display: "block", margin: "28px 0 0", maxWidth: 620 }}>
+              <img
+                src="/images/practice-tests/reading-laptop.webp"
+                width={1600}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                alt="ClassUp Reading practice test screen with a clock, a story and a question beside it"
+                style={{ display: "block", width: "100%", height: "auto", borderRadius: 14, border: "1px solid #D9D4C5" }}
+              />
+            </Link>
+            <p style={{ ...P, margin: "16px 0 0" }}>
               Want your child to try the clock? See{" "}
-              <Link href="/naplan-practice-tests" style={LINK}>ClassUp's Year 5 and Year 7 practice tests</Link>. The first full test is free.
+              <Link href="/naplan-practice-tests" style={LINK}>what a ClassUp practice test looks like</Link>.
             </p>
           </div>
         </div>
