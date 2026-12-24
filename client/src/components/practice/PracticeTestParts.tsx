@@ -308,7 +308,7 @@ const WAYS = [
     per: "paid once, for one child",
     tests: "Shows where your child stands",
     more: "Tests only, no coach. Up to 4 a week in each subject until 22 March 2027. Does not renew. Get $29 off your first month if you move to the Coach Plan.",
-    foot: "Want it now? Email info@classup.com.au and we will set it up.",
+    foot: "Want it now? Email rahul@classup.com.au and we will set it up.",
   },
   {
     ...WHITE,
