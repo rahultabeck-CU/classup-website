@@ -45,9 +45,10 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
           >
             SUMMER PROGRAM
           </span>
-          <span style={{ fontSize: 13, color: "#CCC" }}>
-            The free holiday program runs until {HOLIDAY_PROGRAM_END}. The first
-            100 families get a place; after that you join the queue.
+          <span style={{ fontSize: 13, color: "#CCC", textWrap: "pretty" }}>
+            The free holiday program runs until{" "}
+            <span style={{ whiteSpace: "nowrap" }}>{HOLIDAY_PROGRAM_END}</span>. The
+            first 100 families get a place; after that you join the queue.
           </span>
         </div>
         <a
