@@ -2,7 +2,9 @@ import React from "react";
 import { PageLayout } from "@/components/PageLayout";
 import { SEO } from "@/components/SEO";
 import {
+  FREE_TEST_URL,
   FaqList,
+  SampleMistake,
   SampleResult,
   WaysToGetTests,
   faqSchema,
@@ -14,7 +16,7 @@ import {
 const PATH = "/naplan-practice-tests";
 const TITLE = "NAPLAN Practice Tests Online for Years 5 and 7 | ClassUp";
 const DESCRIPTION =
-  "See ClassUp's timed NAPLAN-style practice tests for Years 5 and 7 in numeracy, reading and language conventions. 1 a week in each subject in the free holiday program.";
+  "Timed NAPLAN-style practice tests for Years 5 and 7 in numeracy, reading and language conventions. First full test free, with every mistake explained.";
 
 const SUBJECTS = [
   {
@@ -55,22 +57,22 @@ const SUBJECTS = [
   },
 ];
 
-const HONEST = [
+const MAKERS = [
   {
-    h: "Not official NAPLAN tests",
-    d: "They are ClassUp's own. ClassUp is not affiliated with ACARA. The official free practice site is at nap.edu.au, and it is worth a visit.",
+    h: "Every question is checked",
+    d: "For the right year level in the Australian Curriculum, one correct answer and clear wording. The answer is worked out again separately before the question goes into a test.",
   },
   {
-    h: "Not adaptive",
-    d: "The real test adjusts to your child's answers as they go. Ours does not.",
+    h: "No score promises",
+    d: "We tell you what your child can do and what to work on. We won't tell you what NAPLAN will say.",
   },
   {
-    h: "No pictures, no writing",
-    d: "Our questions are text only, while NAPLAN also uses pictures and diagrams. There is no writing test yet.",
+    h: "A first name is enough",
+    d: "For your child, we ask for a first name or nickname and a year. Their test records are stored in Sydney.",
   },
   {
-    h: "Not a prediction",
-    d: "The result is a practice guide. It shows what to work on. It does not predict a NAPLAN result.",
+    h: "You can reach us",
+    d: "ClassUp is run by DIVTAB Holdings Pty Ltd, ABN 12 695 810 934, in Melbourne. Write to rahul@classup.com.au.",
   },
 ];
 
@@ -78,11 +80,19 @@ const FAQ = (
   [
     [
       "How do we start?",
-      "Claim a free place, create your account and add your child with a first name or nickname and their year. Then tap Practice tests on their card and choose a subject.",
+      "Tap Take a free test, create your account and add your child with a first name or nickname and their year. You land on the practice tests, ready to choose a subject.",
+    ],
+    [
+      "Are these official NAPLAN tests?",
+      "No. They are ClassUp’s own, and ClassUp is not affiliated with ACARA. The official free practice site is at nap.edu.au, and it is worth a visit. Four things differ from the real test. Ours do not adjust to your child’s answers as they go. Our questions are text only, while NAPLAN also uses pictures and diagrams. There is no writing test yet. And the result is a practice guide: it shows what to work on, and does not predict a NAPLAN result.",
+    ],
+    [
+      "Do we see the right answers?",
+      "Yes, once the test is handed in. You can open every question your child missed, with the answer they gave, the right answer, how to work it out and the mistake children often make. For a spelling word they heard, you see the right spelling and a common slip.",
     ],
     [
       "How many tests can my child take?",
-      "In the free holiday program, 1 a week in each subject. With the Practice Test Pass or the ClassUp Coach Plan, up to 4 a week in each subject. A full or a short test counts as one, and the week runs Monday to Sunday, Melbourne time. Unused tests do not carry over.",
+      "In the free holiday program, 1 a week in each subject. With the Practice Test Pass or the ClassUp Coach Plan, up to 4 a week in each subject, which is up to 12 a week. A full or a short test counts as one, and the week runs Monday to Sunday, Melbourne time. Unused tests do not carry over.",
     ],
     [
       "Do the questions repeat?",
@@ -127,7 +137,10 @@ const SCHEMA = [
 
 export default function NaplanPracticeTests() {
   return (
-    <PageLayout showStickyCTA={false}>
+    <PageLayout
+      showStickyCTA={false}
+      cta={{ href: FREE_TEST_URL, label: "Take a free test" }}
+    >
       <SEO
         title={TITLE}
         description={DESCRIPTION}
@@ -151,7 +164,7 @@ export default function NaplanPracticeTests() {
                 fontSize: "15px",
               }}
             >
-              NAPLAN-style practice tests for Years 5 and 7
+              Timed like the real test. Explained afterwards.
             </p>
             <h1
               style={{
@@ -160,11 +173,13 @@ export default function NaplanPracticeTests() {
                 lineHeight: "1",
                 letterSpacing: "-0.035em",
                 fontWeight: "800",
-                maxWidth: "13em",
+                maxWidth: "15em",
               }}
             >
-              Sit the test at the kitchen table{" "}
-              <em style={{ color: "#6A61CF", fontWeight: "700" }}>first.</em>
+              NAPLAN practice tests for Years 5 and 7.{" "}
+              <em style={{ color: "#6A61CF", fontWeight: "700" }}>
+                First full test free.
+              </em>
             </h1>
             <p
               style={{
@@ -175,11 +190,11 @@ export default function NaplanPracticeTests() {
               }}
             >
               The clock, the screen, the question types. Your child gets used to
-              them at home before March, and you get an honest result as soon as
-              they hand it in.
+              them at home before March. You get an honest result as soon as
+              they hand it in, with every mistake explained.
             </p>
             <a
-              href="/holiday"
+              href={FREE_TEST_URL}
               style={{
                 display: "inline-block",
                 background: "#1A1A1A",
@@ -191,7 +206,7 @@ export default function NaplanPracticeTests() {
                 textDecoration: "none",
               }}
             >
-              Claim your free place
+              Take a free test
             </a>
             <p
               style={{
@@ -200,8 +215,12 @@ export default function NaplanPracticeTests() {
                 color: "#555555",
               }}
             >
-              1 practice test a week in each subject, free until 28 January
-              2027. No card.
+              No card. Until 28 January, the free holiday program includes 1
+              test a week in each subject.
+              <br />
+              Want more? The $29 Practice Test Pass gives up to 12 tests a week
+              until 22 March 2027. Not for you? Refund within 30 days, asked for
+              before 10 March.
             </p>
           </div>
           <div className="pt-wide">
@@ -1260,7 +1279,57 @@ export default function NaplanPracticeTests() {
           </div>
         </section>
         <section
+          id="mistakes"
           style={{
+            padding: "clamp(34px, 6.4cqi, 92px) clamp(20px, 5cqi, 70px)",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: "1140px",
+              margin: "0 auto",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "clamp(28px, 5cqi, 72px)",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ flex: "1 1 330px", minWidth: "0" }}>
+              <h2
+                style={{
+                  margin: "0 0 16px",
+                  fontSize: "clamp(30px, 3.6cqi, 46px)",
+                  lineHeight: "1.08",
+                  letterSpacing: "-0.03em",
+                  fontWeight: "800",
+                }}
+              >
+                Every mistake, explained.
+              </h2>
+              <p
+                style={{
+                  margin: "0 0 18px",
+                  fontSize: "18px",
+                  color: "#444444",
+                }}
+              >
+                A score tells you how many they missed. This tells you why. Open
+                any question your child got wrong and see their answer, the
+                right one and how to work it out.
+              </p>
+              <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
+                Written so you can go through it together, even if it has been a
+                while since you did fractions.
+              </p>
+            </div>
+            <div style={{ flex: "1.1 1 340px", minWidth: "0" }}>
+              <SampleMistake />
+            </div>
+          </div>
+        </section>
+        <section
+          style={{
+            background: "#FBF9F4",
             padding: "clamp(34px, 6.4cqi, 92px) clamp(20px, 5cqi, 70px)",
           }}
         >
@@ -1284,13 +1353,15 @@ export default function NaplanPracticeTests() {
                 maxWidth: "40em",
               }}
             >
-              This summer, start with the holiday program. It includes the
-              tests, daily practice and a coach, and it costs nothing.
+              Every child's first full test is free. This summer, a free account
+              also includes the holiday program: a test a week in each subject,
+              daily practice and a coach.
             </p>
             <WaysToGetTests />
           </div>
         </section>
         <section
+          id="who"
           style={{
             background: "#FFFFFF",
             padding: "clamp(34px, 6.4cqi, 92px) clamp(20px, 5cqi, 70px)",
@@ -1315,13 +1386,19 @@ export default function NaplanPracticeTests() {
                   fontWeight: "800",
                 }}
               >
-                What these tests aren't
+                Made by a Melbourne dad, for his own daughter first.
               </h2>
-              <div className="pt-wide">
-                <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
-                  You should know this before you start, so here it is.
-                </p>
-              </div>
+              <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
+                Rahul Tabeck started ClassUp after a NAPLAN practice night with
+                Kavya. She told him, “Dad, you explain it like it's obvious.
+                It's not obvious to me.”{" "}
+                <a
+                  href="/about"
+                  style={{ color: "#3B3391", fontWeight: "700" }}
+                >
+                  Read the story
+                </a>
+              </p>
             </div>
             <div
               style={{
@@ -1330,24 +1407,22 @@ export default function NaplanPracticeTests() {
                 display: "grid",
                 gridTemplateColumns:
                   "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
-                gap: "16px 32px",
+                gap: "20px 32px",
               }}
             >
-              {HONEST.map((h, i) => (
-                <React.Fragment key={i}>
-                  <div>
-                    <h3
-                      style={{
-                        margin: "0 0 6px",
-                        fontSize: "18px",
-                        fontWeight: "800",
-                      }}
-                    >
-                      {h.h}
-                    </h3>
-                    <p style={{ margin: "0", color: "#444444" }}>{h.d}</p>
-                  </div>
-                </React.Fragment>
+              {MAKERS.map(h => (
+                <div key={h.h}>
+                  <h3
+                    style={{
+                      margin: "0 0 6px",
+                      fontSize: "18px",
+                      fontWeight: "800",
+                    }}
+                  >
+                    {h.h}
+                  </h3>
+                  <p style={{ margin: "0", color: "#444444" }}>{h.d}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -1400,11 +1475,11 @@ export default function NaplanPracticeTests() {
               maxWidth: "34em",
             }}
           >
-            Claim a place, add your child, then tap Practice tests. You could
+            Create an account, add your child and choose a subject. You could
             have a result tonight.
           </p>
           <a
-            href="/holiday"
+            href={FREE_TEST_URL}
             style={{
               display: "inline-block",
               background: "#FFFFFF",
@@ -1416,10 +1491,10 @@ export default function NaplanPracticeTests() {
               textDecoration: "none",
             }}
           >
-            Claim your free place
+            Take a free test
           </a>
           <p style={{ margin: "16px 0 0", fontSize: "15px", color: "#BDB9AE" }}>
-            Free until 28 January 2027. No card.
+            First full test free. No card.
           </p>
         </section>
       </div>

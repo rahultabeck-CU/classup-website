@@ -10,7 +10,9 @@ import {
 // ============================================================
 // FOUNDERS BANNER
 // ============================================================
-export function FoundersBanner() {
+type PageCta = { href: string; label: string };
+
+export function FoundersBanner({ cta }: { cta?: PageCta }) {
   return (
     <div className="cu-founders-banner">
       <div
@@ -49,7 +51,7 @@ export function FoundersBanner() {
           </span>
         </div>
         <a
-          href={DIAGNOSTIC_URL}
+          href={cta?.href ?? DIAGNOSTIC_URL}
           className="founders-cta-link"
           style={{
             fontSize: 12,
@@ -59,7 +61,7 @@ export function FoundersBanner() {
             whiteSpace: "nowrap",
           }}
         >
-          Start free diagnostic →
+          {cta?.label ?? "Start free diagnostic"} →
         </a>
       </div>
     </div>
@@ -79,7 +81,7 @@ const NAV_LINKS = [
   { label: "Blog", href: "/blog" },
 ];
 
-export function TopNav() {
+export function TopNav({ cta }: { cta?: PageCta }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [location] = useLocation();
 
@@ -185,11 +187,11 @@ export function TopNav() {
             </a>
             {/* CTA — desktop only */}
             <a
-              href={DIAGNOSTIC_URL}
+              href={cta?.href ?? DIAGNOSTIC_URL}
               className="cu-btn-primary nav-cta-desktop"
               style={{ fontSize: 13, padding: "10px 18px" }}
             >
-              {CTA_LABEL} →
+              {cta?.label ?? CTA_LABEL} →
             </a>
             {/* Hamburger — mobile only */}
             <button
@@ -319,7 +321,7 @@ export function TopNav() {
               }}
             >
               <a
-                href={DIAGNOSTIC_URL}
+                href={cta?.href ?? DIAGNOSTIC_URL}
                 className="cu-btn-primary"
                 style={{
                   background: "#FFF",
@@ -331,7 +333,7 @@ export function TopNav() {
                   fontSize: 16,
                 }}
               >
-                {CTA_LABEL} →
+                {cta?.label ?? CTA_LABEL} →
               </a>
               <a
                 href={`${APP_URL}/sign-in`}

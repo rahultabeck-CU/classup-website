@@ -7,17 +7,20 @@ interface PageLayoutProps {
   children: React.ReactNode;
   showStickyCTA?: boolean;
   showAskLuna?: boolean;
+  /** One action per page: replaces the diagnostic button in the top bar and menu. */
+  cta?: { href: string; label: string };
 }
 
 export function PageLayout({
   children,
   showStickyCTA = true,
   showAskLuna = true,
+  cta,
 }: PageLayoutProps) {
   return (
     <div style={{ minHeight: "100vh", background: "#F5F2EC" }}>
-      <FoundersBanner />
-      <TopNav />
+      <FoundersBanner cta={cta} />
+      <TopNav cta={cta} />
       <main>{children}</main>
       <Footer />
       {showStickyCTA && <StickyCTA />}
