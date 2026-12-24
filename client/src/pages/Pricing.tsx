@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { SEO } from "@/components/SEO";
 import { FaqList, faqSchema } from "@/components/practice/PracticeTestParts";
+import { tidy } from "@/lib/tidyText";
 
 // /pricing: the free holiday program first, then the ClassUp Coach Plan ($59 a month) and the
 // Practice Test Pass ($29 once). Design and product names approved by Rahul, 24 Dec 2026.
@@ -118,7 +119,7 @@ function PricingFaq() {
 }
 
 export default function Pricing() {
-  return (
+  return tidy(
     <PageLayout showStickyCTA={false}>
       <SEO
         title="ClassUp pricing: Coach Plan $59 a month, Practice Test Pass $29"
@@ -2140,5 +2141,5 @@ export default function Pricing() {
         }
       `}</style>
     </PageLayout>
-  );
+  ) as React.ReactElement;
 }

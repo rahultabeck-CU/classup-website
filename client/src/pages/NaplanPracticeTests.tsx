@@ -9,6 +9,7 @@ import {
   WaysToGetTests,
   faqSchema,
 } from "@/components/practice/PracticeTestParts";
+import { tidy } from "@/lib/tidyText";
 
 // /naplan-practice-tests: ClassUp's practice tests, shown with the app's real test screens.
 // Design approved by Rahul, 24 Dec 2026. Test shapes match apps/web/lib/mock/blueprint.ts in the app.
@@ -136,7 +137,7 @@ const SCHEMA = [
 ];
 
 export default function NaplanPracticeTests() {
-  return (
+  return tidy(
     <PageLayout
       showStickyCTA={false}
       cta={{ href: FREE_TEST_URL, label: "Take a free test" }}
@@ -166,20 +167,9 @@ export default function NaplanPracticeTests() {
             >
               Timed like the real test. Explained afterwards.
             </p>
-            <h1
-              style={{
-                margin: "0 auto",
-                fontSize: "clamp(37px, 5.4cqi, 68px)",
-                lineHeight: "1",
-                letterSpacing: "-0.035em",
-                fontWeight: "800",
-                maxWidth: "15em",
-              }}
-            >
-              NAPLAN practice tests for Years 5 and 7.{" "}
-              <em style={{ color: "#6A61CF", fontWeight: "700" }}>
-                First full test free.
-              </em>
+            <h1 className="pt-h1">
+              <span>NAPLAN practice tests</span> <span>for Years 5 and 7.</span>{" "}
+              <em>First full test free.</em>
             </h1>
             <p
               style={{
@@ -522,7 +512,7 @@ export default function NaplanPracticeTests() {
         >
           <div
             style={{
-              maxWidth: "1140px",
+              maxWidth: "calc(1140px + 2 * clamp(20px, 5cqi, 70px))",
               margin: "0 auto",
               padding: "0 clamp(20px, 5cqi, 70px)",
             }}
@@ -536,7 +526,8 @@ export default function NaplanPracticeTests() {
                 fontWeight: "800",
               }}
             >
-              This is what your child will see.
+              <span className="ln">This is what</span>{" "}
+              <span className="ln">your child will see.</span>
             </h2>
             <p
               style={{
@@ -553,7 +544,7 @@ export default function NaplanPracticeTests() {
           <div className="pt-wide">
             <div
               style={{
-                maxWidth: "1140px",
+                maxWidth: "calc(1140px + 2 * clamp(20px, 5cqi, 70px))",
                 margin: "0 auto",
                 padding: "0 clamp(20px, 5cqi, 70px)",
                 display: "grid",
@@ -1009,7 +1000,7 @@ export default function NaplanPracticeTests() {
           </div>
           <div
             style={{
-              maxWidth: "1140px",
+              maxWidth: "calc(1140px + 2 * clamp(20px, 5cqi, 70px))",
               margin: "0 auto",
               padding: "0 clamp(20px, 5cqi, 70px)",
             }}
@@ -1078,7 +1069,8 @@ export default function NaplanPracticeTests() {
                 maxWidth: "17em",
               }}
             >
-              Three subjects, set out like the online test.
+              <span className="ln">Three subjects,</span>{" "}
+              <span className="ln">set out like the online test.</span>
             </h2>
             <p
               style={{
@@ -1125,15 +1117,15 @@ export default function NaplanPracticeTests() {
                     <div
                       style={{
                         display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
-                        gap: "12px",
+                        gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+                        gap: "10px",
                       }}
                     >
                       <div
                         style={{
                           background: "#EEEDFE",
                           borderRadius: "14px",
-                          padding: "14px 16px",
+                          padding: "14px 12px",
                         }}
                       >
                         <div
@@ -1175,7 +1167,7 @@ export default function NaplanPracticeTests() {
                         style={{
                           background: "#EEEDFE",
                           borderRadius: "14px",
-                          padding: "14px 16px",
+                          padding: "14px 12px",
                         }}
                       >
                         <div
@@ -1249,7 +1241,8 @@ export default function NaplanPracticeTests() {
                   fontWeight: "800",
                 }}
               >
-                Then you get the truth, in plain English.
+                <span className="ln">Then you get the truth,</span>{" "}
+                <span className="ln">in plain English.</span>
               </h2>
               <p
                 style={{
@@ -1340,7 +1333,8 @@ export default function NaplanPracticeTests() {
                 fontWeight: "800",
               }}
             >
-              Ways to get practice tests
+              <span className="ln">Ways to get</span>{" "}
+              <span className="ln">practice tests</span>
             </h2>
             <p
               style={{
@@ -1383,7 +1377,8 @@ export default function NaplanPracticeTests() {
                   fontWeight: "800",
                 }}
               >
-                Made by a Melbourne dad, for his own daughter first.
+                <span className="ln">Made by a Melbourne dad,</span>{" "}
+                <span className="ln">for his own daughter first.</span>
               </h2>
               <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
                 Rahul Tabeck started ClassUp after a NAPLAN practice night with
@@ -1391,7 +1386,11 @@ export default function NaplanPracticeTests() {
                 It's not obvious to me.”{" "}
                 <a
                   href="/about"
-                  style={{ color: "#3B3391", fontWeight: "700" }}
+                  style={{
+                    color: "#3B3391",
+                    fontWeight: "700",
+                    whiteSpace: "nowrap",
+                  }}
                 >
                   Read the story
                 </a>
@@ -1462,7 +1461,9 @@ export default function NaplanPracticeTests() {
               maxWidth: "15em",
             }}
           >
-            The first time they see the clock shouldn't be in March.
+            <span className="ln">The first time they</span>{" "}
+            <span className="ln">see the clock</span>{" "}
+            <span className="ln">shouldn't be in March.</span>
           </h2>
           <p
             style={{
@@ -1496,5 +1497,5 @@ export default function NaplanPracticeTests() {
         </section>
       </div>
     </PageLayout>
-  );
+  ) as React.ReactElement;
 }

@@ -1,5 +1,6 @@
 import React from "react";
 import "./practice-tests.css";
+import { tidy } from "@/lib/tidyText";
 
 // Shared pieces of the practice tests page, the pricing page and the home page section.
 // Prices, limits and dates match the app (lib/mock/pass-copy.ts, lib/billing/offer-copy.ts and the
@@ -34,7 +35,7 @@ const MISTAKE_OPTIONS = [
 /** One explained question, laid out like the app's page. A sample question that is not in the bank. */
 export function SampleMistake() {
   const label = { margin: "18px 0 4px", fontSize: "15px", fontWeight: "800" };
-  return (
+  return tidy(
     <article
       style={{
         background: "#FFFFFF",
@@ -116,12 +117,12 @@ export function SampleMistake() {
         </p>
       </div>
     </article>
-  );
+  ) as React.ReactElement;
 }
 
 /** An example of the parent's result. Ruby is not a real child. */
 export function SampleResult() {
-  return (
+  return tidy(
     <article
       style={{
         containerType: "inline-size",
@@ -379,7 +380,7 @@ export function SampleResult() {
         </p>
       </div>
     </article>
-  );
+  ) as React.ReactElement;
 }
 
 const WHITE = {
@@ -438,7 +439,7 @@ const WAYS = [
 ];
 
 export function WaysToGetTests() {
-  return (
+  return tidy(
     <div
       style={{
         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -578,12 +579,12 @@ export function WaysToGetTests() {
         Prices include GST.
       </p>
     </div>
-  );
+  ) as React.ReactElement;
 }
 
 /** Home page section. */
 export function PracticeTestsHomeSection() {
-  return (
+  return tidy(
     <div className="pt-page">
       <section
         style={{
@@ -916,7 +917,7 @@ export function PracticeTestsHomeSection() {
         </div>
       </section>
     </div>
-  );
+  ) as React.ReactElement;
 }
 
 export type FaqItem = { q: string; a: string };
@@ -924,7 +925,7 @@ export type FaqItem = { q: string; a: string };
 /** Answers stay in the page when closed, so search engines and find-in-page can read them. */
 export function FaqList({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = React.useState<Record<number, boolean>>({ 0: true });
-  return (
+  return tidy(
     <div>
       {items.map((f, i) => (
         <div key={f.q} style={{ borderTop: "1px solid #D9D4C5" }}>
@@ -980,7 +981,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
         </div>
       ))}
     </div>
-  );
+  ) as React.ReactElement;
 }
 
 export function faqSchema(items: FaqItem[]) {
