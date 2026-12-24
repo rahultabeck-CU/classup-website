@@ -169,7 +169,7 @@ export default function NaplanPracticeTests() {
             <h1
               style={{
                 margin: "0 auto",
-                fontSize: "clamp(42px, 5.4cqi, 68px)",
+                fontSize: "clamp(37px, 5.4cqi, 68px)",
                 lineHeight: "1",
                 letterSpacing: "-0.035em",
                 fontWeight: "800",
@@ -189,9 +189,8 @@ export default function NaplanPracticeTests() {
                 maxWidth: "35em",
               }}
             >
-              The clock, the screen, the question types. Your child gets used to
-              them at home before March. You get an honest result as soon as
-              they hand it in, with every mistake explained.
+              Your child gets used to the clock, the screen and the questions at
+              home. You get an honest result, with every mistake explained.
             </p>
             <a
               href={FREE_TEST_URL}
@@ -215,12 +214,10 @@ export default function NaplanPracticeTests() {
                 color: "#555555",
               }}
             >
-              No card. Until 28 January, the free holiday program includes 1
-              test a week in each subject.
+              No card. After that, the $29 pass (opening soon) gives up to 12
+              tests a week until 22 March 2027.
               <br />
-              Want more? The $29 Practice Test Pass gives up to 12 tests a week
-              until 22 March 2027. Not for you? Refund within 30 days, asked for
-              before 10 March.
+              Refund if you ask within 30 days and before 10 March.
             </p>
           </div>
           <div className="pt-wide">
