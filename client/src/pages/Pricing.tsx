@@ -885,7 +885,7 @@ export default function Pricing() {
                     }}
                   >
                     <strong>Want it now?</strong> Email{" "}
-                    <strong>info@classup.com.au</strong> and we will set it up.
+                    <strong>rahul@classup.com.au</strong> and we will set it up.
                   </p>
                 </div>
               </article>
