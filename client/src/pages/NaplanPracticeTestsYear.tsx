@@ -85,7 +85,7 @@ const CONFIGS: Record<5 | 7, Cfg> = {
       {
         question: "Does ClassUp have Year 5 practice tests?",
         answer:
-          "ClassUp's free diagnostic is not an official NAPLAN test and doesn't copy the real tailored test. It covers numeracy, reading and language conventions for Year 5 and shows where your child's skills are strong and where they wobble. It doesn't cover writing yet.",
+          "Yes. ClassUp has its own timed Year 5 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. Families in the free holiday program get 1 a week in each subject, and every other child's first full test is free. There is no writing test yet.",
       },
     ],
     otherYear: { label: "Year 7 NAPLAN practice tests", href: "/naplan-year-7-practice-tests" },
@@ -121,7 +121,7 @@ const CONFIGS: Record<5 | 7, Cfg> = {
       {
         question: "Does ClassUp have Year 7 practice tests?",
         answer:
-          "ClassUp's free diagnostic is not an official NAPLAN test and doesn't copy the real tailored test. It covers numeracy, reading and language conventions for Year 7 and shows where your child's skills are strong and where they wobble. It doesn't cover writing yet.",
+          "Yes. ClassUp has its own timed Year 7 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. Families in the free holiday program get 1 a week in each subject, and every other child's first full test is free. There is no writing test yet.",
       },
     ],
     otherYear: { label: "Year 5 NAPLAN practice tests", href: "/naplan-year-5-practice-tests" },
@@ -286,7 +286,7 @@ function PracticeTestsPage({ c }: { c: Cfg }) {
             <h2 style={{ ...H2, marginBottom: 16 }}>Where ClassUp fits</h2>
             <p style={{ ...P, marginBottom: 16 }}>
               ClassUp's free diagnostic is for the "find the real gaps" step. It covers Year {c.year} numeracy, reading and language
-              conventions and gives you a plain-English report of strengths and gaps. It is not an official NAPLAN practice test and
+              conventions and gives you a plain-English report of strengths and gaps. It is not an official NAPLAN test and
               doesn't copy the real tailored test. It doesn't cover writing yet, and we don't promise scores or levels.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -297,6 +297,21 @@ function PracticeTestsPage({ c }: { c: Cfg }) {
             <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
               {CTA_LABEL} &#8594;
             </a>
+            <Link href="/naplan-practice-tests" style={{ display: "block", margin: "28px 0 0", maxWidth: 620 }}>
+              <img
+                src="/images/practice-tests/reading-laptop.webp"
+                width={1600}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                alt="ClassUp Reading practice test screen with a clock, a story and a question beside it"
+                style={{ display: "block", width: "100%", height: "auto", borderRadius: 14, border: "1px solid #D9D4C5" }}
+              />
+            </Link>
+            <p style={{ ...P, margin: "16px 0 0" }}>
+              Want your child to try the clock? See{" "}
+              <Link href="/naplan-practice-tests" style={LINK}>what a ClassUp practice test looks like</Link>.
+            </p>
           </div>
         </div>
       </section>

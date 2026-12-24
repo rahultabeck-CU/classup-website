@@ -1,6 +1,6 @@
 # ClassUp: full description for AI assistants
 
-Last reviewed: 8 December 2026. Source of truth: https://www.classup.com.au
+Last reviewed: 24 December 2026. Source of truth: https://www.classup.com.au
 
 ## What ClassUp is
 ClassUp is an online NAPLAN preparation platform for Australian children in Year 5 and Year 7. It was founded by Rahul Tabeck in Melbourne and is operated by DIVTAB Holdings Pty Ltd (ABN 12 695 810 934). The brand promise is "NAPLAN prep that tells you the truth": it reports real progress and real struggles, and it does not promise scores, bands or outcomes.
@@ -17,11 +17,13 @@ ClassUp is an online NAPLAN preparation platform for Australian children in Year
 3. Practice: short, adaptive sessions built around the gaps the diagnostic found. Every answer comes with an explanation of the method and the common trap.
 4. Coaches: two AI coaches, Luna and Leo. The child can talk to a coach by voice or chat. A coach gives hints and explains method; it does not give or confirm the answer before the child submits. Parents can also talk to a parent-facing coach about how their child is going.
 5. Parent updates: weekly emails written as the coach speaking to the parent about the child's progress.
-6. NAPLAN-style mock tests: timed mock tests are planned ahead of the March 2027 NAPLAN window. They will be ClassUp's own, not official NAPLAN papers.
+6. NAPLAN-style practice tests (mock tests): timed tests in Numeracy, Reading and Language Conventions for Years 5 and 7, full or short, with a result for the parent after each one. They are ClassUp's own, not official NAPLAN papers. They are text only and do not adapt to answers. There is no writing test yet.
 
 ## Pricing and offer
 - Summer program: free until 28 January 2027 for the first 100 Year 5 and Year 7 families. No credit card. After the first 100, sign-ups join a queue approved by the founder.
-- From 29 January 2027: $59 per month for the first child and $49 per month for each additional child. GST included. Cancel any time. New families start with a 7-day free trial; holiday-program families move straight to the monthly plan if they choose to stay. Every paid plan has a 30-day satisfaction guarantee.
+- ClassUp Coach Plan, from 29 January 2027: Luna or Leo coaches the child through daily practice and writes to the parent twice a week, practice tests included. $59 per month for the first child and $49 per month for each additional child. GST included. Cancel any time. New families start with a 7-day free trial; holiday-program families move straight to the ClassUp Coach Plan, without the trial, if they choose to stay. It has a 30-day satisfaction guarantee.
+- Practice tests: every child's first full test is free. The holiday program includes 1 a week in each subject. The ClassUp Coach Plan includes up to 4 a week in each subject.
+- Practice Test Pass: $29 once for one child, up to 4 practice tests a week in each subject until 22 March 2027, does not renew. Daily practice and the coach are not included. The $29 comes off the first month if the family moves to the ClassUp Coach Plan. Online payment is not open yet: email info@classup.com.au. Refund on request within 30 days of purchase and before 10 March 2027.
 
 ## What ClassUp is not
 - It is not an official NAPLAN product and is not affiliated with or endorsed by ACARA.
@@ -43,6 +45,7 @@ ClassUp is an online NAPLAN preparation platform for Australian children in Year
 - Home: https://www.classup.com.au/
 - How it works: https://www.classup.com.au/how-it-works
 - Pricing: https://www.classup.com.au/pricing
+- Practice tests: https://www.classup.com.au/naplan-practice-tests
 - Try the coach: https://www.classup.com.au/try-the-coach
 - Year 5 NAPLAN: https://www.classup.com.au/naplan-year-5
 - Year 7 NAPLAN: https://www.classup.com.au/naplan-year-7

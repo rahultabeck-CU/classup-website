@@ -78,6 +78,7 @@ export function Footer() {
               <Link href="/try-the-coach" style={linkStyle}>Try the voice coach</Link>
               <Link href="/how-it-works" style={linkStyle}>How It Works</Link>
               <Link href="/methodology" style={linkStyle}>Methodology</Link>
+              <Link href="/naplan-practice-tests" style={linkStyle}>Practice Tests</Link>
               <Link href="/pricing" style={linkStyle}>Pricing</Link>
               <a href={DIAGNOSTIC_URL} style={linkStyle}>Free Diagnostic</a>
             </div>

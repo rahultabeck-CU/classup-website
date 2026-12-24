@@ -25,6 +25,7 @@ const OG_BY_PATH: Record<string, string> = {
   "/methodology": "methodology",
   "/about": "about",
   "/pricing": "pricing",
+  "/naplan-practice-tests": "naplan-practice-tests",
   "/roadmap": "roadmap",
   "/try-the-coach": "try-the-coach",
   "/coaches/luna": "coach-luna",
