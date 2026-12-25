@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { SpotlightCards, SpotlightLinks } from "./MenuSpotlight";
 import {
   APP_URL,
   DIAGNOSTIC_URL,
@@ -35,6 +36,7 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
           }}
         >
           <span
+            className="founders-eyebrow"
             style={{
               fontSize: 10,
               fontWeight: 700,
@@ -46,9 +48,9 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
             SUMMER PROGRAM
           </span>
           <span style={{ fontSize: 13, color: "#CCC", textWrap: "pretty" }}>
-            The free holiday program runs until{" "}
-            <span style={{ whiteSpace: "nowrap" }}>{HOLIDAY_PROGRAM_END}</span>. The
-            first 100 families get a place; after that you join the queue.
+            Free until{" "}
+            <span style={{ whiteSpace: "nowrap" }}>{HOLIDAY_PROGRAM_END}</span>{" "}
+            for the first 100 families.
           </span>
         </div>
         <a
@@ -73,13 +75,9 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
 // TOP NAV
 // ============================================================
 const NAV_LINKS = [
-  { label: "NAPLAN", href: "/naplan" },
-  { label: "Practice tests", href: "/naplan-practice-tests" },
-  { label: "Coaches", href: "/coaches" },
-  { label: "Try the coach", href: "/try-the-coach" },
   { label: "How it works", href: "/how-it-works" },
+  { label: "NAPLAN", href: "/naplan" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
 ];
 
 export function TopNav({ cta }: { cta?: PageCta }) {
@@ -148,6 +146,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
           </Link>
 
           {/* Desktop nav links — hidden on mobile via CSS */}
+          <SpotlightLinks />
           <div className="nav-desktop-links">
             {NAV_LINKS.map(link => (
               <Link
@@ -158,7 +157,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
                   fontWeight: 600,
                   color: location === link.href ? "#1A1A1A" : "#666",
                   textDecoration: "none",
-                  padding: "6px 12px",
+                  padding: "6px 9px",
                   borderRadius: 999,
                   background:
                     location === link.href ? "#F5F2EC" : "transparent",
@@ -192,7 +191,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
               className="cu-btn-primary nav-cta-desktop"
               style={{ fontSize: 13, padding: "10px 18px" }}
             >
-              {cta?.label ?? CTA_LABEL} →
+              {cta?.label ?? "Free diagnostic"} →
             </a>
             {/* Hamburger — mobile only */}
             <button
@@ -231,6 +230,8 @@ export function TopNav({ cta }: { cta?: PageCta }) {
           </div>
         </nav>
 
+        <SpotlightCards />
+
         {/* Mobile menu overlay */}
         {menuOpen && (
           <div
@@ -250,7 +251,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                marginBottom: 40,
+                marginBottom: 24,
               }}
             >
               <span
@@ -279,6 +280,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
                 ×
               </button>
             </div>
+            <SpotlightCards always />
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {NAV_LINKS.map(link => (
                 <Link
@@ -297,6 +299,20 @@ export function TopNav({ cta }: { cta?: PageCta }) {
                   {link.label}
                 </Link>
               ))}
+              <Link
+                href="/blog"
+                style={{
+                  fontSize: 24,
+                  fontWeight: 800,
+                  color: "#FFF",
+                  textDecoration: "none",
+                  padding: "14px 0",
+                  borderBottom: "1px solid rgba(255,255,255,0.2)",
+                  display: "block",
+                }}
+              >
+                Blog
+              </Link>
               <Link
                 href="/about"
                 style={{
@@ -387,8 +403,18 @@ export function TopNav({ cta }: { cta?: PageCta }) {
           }
           }
         @media (max-width: 767px) {
-          .founders-cta-link {
-            display: none;
+          .founders-cta-link,
+          .founders-eyebrow {
+            display: none !important;
+          }
+          .cu-founders-banner {
+            padding: 9px 12px !important;
+            text-align: center;
+          }
+          .cu-founders-banner .container,
+          .cu-founders-banner .container > div {
+            justify-content: center !important;
+            padding: 0;
           }
         }
       `}</style>

@@ -26,10 +26,10 @@ function HeroSection() {
         >
           {/* Left, copy */}
           <div>
-            <div className="cu-eyebrow mb-4" style={{ fontSize: 14, letterSpacing: 2 }}>FOR YEAR 5 AND YEAR 7 AUSTRALIAN FAMILIES</div>
+            <div className="cu-eyebrow mb-4" style={{ fontSize: 14, letterSpacing: 2, textWrap: "balance" }}>FOR YEAR 5 AND YEAR 7 AUSTRALIAN FAMILIES</div>
             <h1 className="cu-h1 mb-5">
               NAPLAN prep that tells you{" "}
-              <em className="cu-italic-accent">the truth.</em>
+              <em className="cu-italic-accent" style={{ whiteSpace: "nowrap" }}>the truth.</em>
             </h1>
             <p className="cu-body-large mb-5">
               A free diagnostic, about 15 minutes a subject, that shows exactly where your child stands, then a coach who works on those exact gaps, every time your child practises.{" "}
@@ -77,7 +77,7 @@ function HeroSection() {
                 boxShadow: "0 4px 20px rgba(127,119,221,0.10)",
               }}
             >
-              <div className="cu-eyebrow mb-3">SAMPLE DIAGNOSTIC REPORT</div>
+              <div className="cu-eyebrow mb-3">DIAGNOSTIC REPORT</div>
               <div style={{ fontSize: 18, fontWeight: 800, color: "#1A1A1A", marginBottom: 4 }}>
                 Mia's Year 5 Report
               </div>

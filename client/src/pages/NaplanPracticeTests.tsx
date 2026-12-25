@@ -1307,10 +1307,17 @@ export default function NaplanPracticeTests() {
                 any question your child got wrong and see their answer, the
                 right one and how to work it out.
               </p>
-              <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
+              <p style={{ margin: "0 0 22px", fontSize: "18px", color: "#444444" }}>
                 Written so you can go through it together, even if it has been a
                 while since you did fractions.
               </p>
+              <a href="/try-the-coach" className="pt-coach-link">
+                <img src="/images/menu/luna-wave.webp" alt="" width={72} height={72} loading="lazy" />
+                <span>
+                  <strong>Stuck on one of these?</strong>
+                  Hear how Luna would coach your child through it.
+                </span>
+              </a>
             </div>
             <div style={{ flex: "1.1 1 340px", minWidth: "0" }}>
               <SampleMistake />

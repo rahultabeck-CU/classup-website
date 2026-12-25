@@ -78,3 +78,30 @@
   z-index: 1;
   border-right: 1px solid #e3dfd2;
 }
+
+.pt-coach-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 440px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 20px;
+  background: #e6e3fc;
+  color: #2b2468;
+  font-size: 16px;
+  line-height: 1.35;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+.pt-coach-link img {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: top;
+}
+.pt-coach-link strong {
+  display: block;
+  color: #1a1a1a;
+}
