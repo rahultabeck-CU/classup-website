@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { APP_URL, DIAGNOSTIC_URL, type SampleQuestion, CTA_LABEL } from "@/lib/classup";
+import { APP_API_URL, DIAGNOSTIC_URL, type SampleQuestion, CTA_LABEL } from "@/lib/classup";
 import { VoiceDemo } from "@/components/VoiceDemo";
 import { startWavRecorder, type WavRecorder } from "@/lib/wavRecorder";
 
@@ -313,8 +313,8 @@ export function StickyCTA() {
 // ============================================================
 type ChatMsg = { role: "user" | "assistant"; content: string; askTeam?: boolean };
 type TeamState = "sending" | "sent" | "failed";
-const FEEDBACK_URL = `${APP_URL}/api/public/feedback`;
-const FEEDBACK_VOICE_URL = `${APP_URL}/api/public/feedback/transcribe`;
+const FEEDBACK_URL = `${APP_API_URL}/api/public/feedback`;
+const FEEDBACK_VOICE_URL = `${APP_API_URL}/api/public/feedback/transcribe`;
 
 const FEEDBACK_KINDS: Array<{ kind: "feedback" | "problem" | "question"; label: string }> = [
   { kind: "feedback", label: "Idea or feedback" },

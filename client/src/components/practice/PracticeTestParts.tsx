@@ -1,3 +1,5 @@
+import { APP_URL } from "@/lib/classup";
+
 import React from "react";
 import "./practice-tests.css";
 import { tidy } from "@/lib/tidyText";
@@ -9,7 +11,7 @@ import { tidy } from "@/lib/tidyText";
 
 /** Sign-up page about practice tests; after sign-up the parent lands on the tests, not the diagnostic. */
 export const FREE_TEST_URL =
-  "https://app.classup.com.au/auth/sign-up?goal=tests&utm_source=website&utm_medium=cta&utm_campaign=practice-tests";
+  `${APP_URL}/auth/sign-up?goal=tests&utm_source=website&utm_medium=cta&utm_campaign=practice-tests`;
 
 const MISTAKE_OPTIONS = [
   {

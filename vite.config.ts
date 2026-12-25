@@ -4,6 +4,12 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vite";
 
+// The website's staging branch links to the staging app, so a test sign-up never reaches the live one.
+if (process.env.VERCEL_GIT_COMMIT_REF === "staging") {
+  process.env.VITE_APP_URL =
+    "https://classup-app-web-git-staging-rahultabeck-cus-projects.vercel.app";
+}
+
 const plugins = [react(), tailwindcss(), jsxLocPlugin()];
 
 export default defineConfig({

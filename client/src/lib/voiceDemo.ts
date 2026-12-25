@@ -1,7 +1,7 @@
 // Website voice demo client. Talks to the ClassUp app's adult-demo mint endpoint, then
 // connects the browser straight to the realtime service over WebRTC. No audio or
 // transcript is sent to or stored by classup.com.au.
-import { APP_URL } from "@/lib/classup";
+import { APP_API_URL } from "@/lib/classup";
 
 export type DemoCoach = "luna" | "leo";
 export type DemoScenario = "guide" | "practice";
@@ -20,7 +20,7 @@ export interface VoiceDemoOptions {
   onTick?: (secondsLeft: number) => void;
 }
 
-const MINT_URL = `${APP_URL}/api/voice/demo-session`;
+const MINT_URL = `${APP_API_URL}/api/voice/demo-session`;
 
 /** Wakes the voice service ahead of a call so the first start isn't slowed by a cold start. */
 export function warmVoiceService(): void {
