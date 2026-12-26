@@ -257,6 +257,8 @@ export function StickyCTA() {
 type ChatMsg = { role: "user" | "assistant"; content: string; askTeam?: boolean };
 type TeamState = "sending" | "sent" | "failed";
 export const FEEDBACK_URL = `${APP_API_URL}/api/public/feedback`;
+/** The start of a message becomes the email subject, which must not hold a line break or the email is refused. */
+export const feedbackMessage = (m: string) => m.trim().slice(0, 80).replace(/\s+/g, " ") + m.trim().slice(80);
 const FEEDBACK_VOICE_URL = `${APP_API_URL}/api/public/feedback/transcribe`;
 
 const FEEDBACK_KINDS: Array<{ kind: "feedback" | "problem" | "question"; label: string }> = [
@@ -336,7 +338,7 @@ function LunaFeedback({ onDone }: { onDone: () => void }) {
       const r = await fetch(FEEDBACK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, channel, message: text.trim(), contactEmail: email.trim() || null, page: window.location.pathname }),
+        body: JSON.stringify({ kind, channel, message: feedbackMessage(text), contactEmail: email.trim() || null, page: window.location.pathname }),
       });
       if (!r.ok) throw new Error(r.status === 429 ? "limit" : "failed");
       setSent(true);
@@ -469,7 +471,7 @@ export function AskLunaButton() {
       const r = await fetch(FEEDBACK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "question", channel: "text", message: question, lunaReply: messages[index]?.content ?? null, page: window.location.pathname }),
+        body: JSON.stringify({ kind: "question", channel: "text", message: feedbackMessage(question), lunaReply: messages[index]?.content ?? null, page: window.location.pathname }),
       });
       setTeam((t) => ({ ...t, [index]: r.ok ? "sent" : "failed" }));
     } catch {
