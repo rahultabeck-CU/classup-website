@@ -45,7 +45,7 @@ const COACHES_FAQ = [
   },
   {
     question: "Are Luna and Leo real teachers?",
-    answer: "No. Luna and Leo are AI coaches. Our team in Melbourne checks the questions and explanations for accuracy, year level and curriculum fit. The coaching itself (the question selection, the mistake identification, the next-question logic) is AI. We say this clearly because we think parents deserve to know exactly what they're paying for.",
+    answer: "No. Luna and Leo are AI coaches. Every question and explanation is put through a quality check for accuracy, year level and curriculum fit before your child sees it. The coaching itself (the question selection, the mistake identification, the next-question logic) is AI. We say this clearly because we think parents deserve to know exactly what they're paying for.",
   },
   {
     question: "What if my child doesn't like either coach?",
