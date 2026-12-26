@@ -1254,7 +1254,7 @@ function TrustStripSection() {
 const HOME_FAQ = [
   {
     question: "Who writes and checks the questions?",
-    answer: "Our team in Melbourne. Every question is written for Australian Year 5 or Year 7 students, matched to the Australian Curriculum, and checked for one correct answer and clear wording before your child sees it. No generic filler. No imported content.",
+    answer: "We build them in Melbourne. Every question is written for Australian Year 5 or Year 7 students, matched to the Australian Curriculum, and put through a quality check for one correct answer and clear wording before your child sees it. No generic filler. No imported content.",
   },
   {
     question: "How long does the free diagnostic take?",
@@ -1407,7 +1407,7 @@ const HOME_SCHEMA = [
         "name": "Who writes and checks the questions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our team in Melbourne. Every question is written for Australian Year 5 or Year 7 students, matched to the Australian Curriculum, and checked for one correct answer and clear wording before your child sees it. No generic filler. No imported content."
+          "text": "We build them in Melbourne. Every question is written for Australian Year 5 or Year 7 students, matched to the Australian Curriculum, and put through a quality check for one correct answer and clear wording before your child sees it. No generic filler. No imported content."
         }
       },
       {
