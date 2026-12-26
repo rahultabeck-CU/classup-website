@@ -15,7 +15,7 @@ const PAGE_FAQ = [
   {
     question: "How is spelling tested in Year 5 NAPLAN?",
     answer:
-      "By audio. A word is read aloud and used in a sentence, and your child types it from memory. There's no multiple choice and no visual hint. It tests recall, which is harder than recognising a correct spelling in a list.",
+      "Mostly by audio. A word is read aloud and used in a sentence, and your child types it from memory, which is harder than recognising a correct spelling in a list. Some questions also ask them to fix a spelling mistake in a sentence.",
   },
   {
     question: "How long is the Year 5 language conventions test?",
@@ -25,7 +25,7 @@ const PAGE_FAQ = [
   {
     question: "What does Year 5 NAPLAN language conventions include?",
     answer:
-      "Two parts: spelling (delivered by audio) and grammar and punctuation (word forms, tense, agreement, apostrophes, commas, speech marks and sentence structure).",
+      "Two parts: spelling (mostly by audio) and grammar and punctuation (word forms, tense, agreement, apostrophes, commas, speech marks and sentence structure).",
   },
   {
     question: "What are the hardest parts of Year 5 language conventions?",
@@ -35,12 +35,12 @@ const PAGE_FAQ = [
   {
     question: "How can I help my child prepare?",
     answer:
-      "Practise spelling by ear (read the word aloud, have them write it), notice apostrophes and homophones in everyday text, and read aloud together. Then target the specific gaps | ClassUp's free diagnostic shows you where they are.",
+      "Practise spelling by ear (read the word aloud, have them write it), notice apostrophes and homophones in everyday text, and read aloud together. Then target the specific gaps. ClassUp's free diagnostic shows you where they are.",
   },
   {
     question: "Does ClassUp practise spelling the way NAPLAN tests it?",
     answer:
-      "Yes, spelling is practised by audio, the same format as the real test, not as a pick-the-right-word list.",
+      "Yes. Your child hears a word and types it, as in the real test, and also practises spotting spelling mistakes.",
   },
 ];
 
@@ -48,7 +48,7 @@ const PART_ROWS = [
   {
     part: "Spelling",
     detail:
-      "Delivered by audio: a word is read aloud and used in a sentence, and your child types it from memory. No multiple choice, no visual hint. This is the harder way to test spelling, and it's exactly how NAPLAN does it.",
+      "Delivered by audio: a word is read aloud and used in a sentence, and your child types it from memory. This is the harder way to test spelling. Later questions show a sentence with a spelling mistake to fix.",
   },
   {
     part: "Grammar and punctuation",
@@ -140,11 +140,11 @@ export default function NaplanYear5LanguageConventions() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -165,15 +165,15 @@ export default function NaplanYear5LanguageConventions() {
             }}
           >
             Year 5 NAPLAN Language Conventions: what's tested, and how to prepare{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>honestly</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>honestly</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
-            Language conventions is the quiet mark-winner of NAPLAN, spelling, grammar and punctuation, tested precisely.
+            Language conventions is the quiet mark-winner of NAPLAN: spelling, grammar and punctuation, tested precisely.
             It's also the one section where a few targeted fixes can lift a result fast. Here's what it covers, where Year 5
             children slip, and how to find the real gaps before March.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -256,7 +256,7 @@ export default function NaplanYear5LanguageConventions() {
 
           <p style={P}>
             The audio spelling format catches a lot of families off guard. Most spelling apps show the word and ask your child
-            to pick the right version, NAPLAN plays the word and expects them to produce it from scratch. That's a genuinely
+            to pick the right version. NAPLAN plays the word and expects them to produce it from scratch. That's a genuinely
             different (and harder) skill, and it's worth practising the way the test actually works.
           </p>
           <p style={P}>
@@ -278,11 +278,11 @@ export default function NaplanYear5LanguageConventions() {
               "Audio spelling from memory. Children who \"recognise\" the right spelling in a list can't always produce it cold. The test rewards recall, not recognition.",
               "Apostrophes. Possessives versus plurals (\"the dog's bone\" vs \"two dogs\"), and its versus it's. A reliable source of dropped marks.",
               "Homophones: there / their / they're, to / too / two, your / you're. Easy to know, easy to slip under time pressure.",
-              "Verb tense and agreement. \"The team were\" vs \"the team was\"; keeping tense consistent across a sentence.",
+              "Verb tense and agreement. \"The dogs was\" vs \"the dogs were\"; keeping tense consistent across a sentence.",
               "Punctuating direct speech. Where the comma and speech marks go. A specific skill many children have never been taught explicitly.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -300,13 +300,11 @@ export default function NaplanYear5LanguageConventions() {
           <div style={{ background: "#F5F2EC", border: "1px solid #E8E4D8", borderRadius: 20, padding: "40px 44px", maxWidth: 860 }}>
             <h2 style={{ ...H2, marginBottom: 16 }}>How ClassUp approaches Year 5 language conventions</h2>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Diagnose first.</strong> The free diagnostic covers both parts, audio
-              spelling and grammar and punctuation, pitched so your child feels capable rather than examined. You get an
+              <strong style={{ color: "#1A1A1A" }}>Diagnose first.</strong> The free diagnostic covers both parts (spelling, then grammar and punctuation), pitched so your child feels capable rather than examined. You get an
               honest report of which skills are solid and which are wobbly, in plain English.
             </p>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual
-              gaps, more apostrophe work if apostrophes are the wall, less of what's already strong. Spelling is practised the
+              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual gaps: more apostrophe work if apostrophes are the wall, less of what's already strong. Spelling is practised the
               way NAPLAN tests it: by audio. Every question comes with a clear explanation, so a wrong answer becomes a lesson.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -332,7 +330,7 @@ export default function NaplanYear5LanguageConventions() {
               "Keep it calm. It's a snapshot, not a verdict. A relaxed child makes fewer careless slips.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -401,7 +399,7 @@ export default function NaplanYear5LanguageConventions() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -431,7 +429,7 @@ export default function NaplanYear5LanguageConventions() {
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
               An honest diagnostic across spelling, grammar and punctuation, and a report that tells you the truth. About 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

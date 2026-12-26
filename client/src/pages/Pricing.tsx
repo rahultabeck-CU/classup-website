@@ -109,8 +109,8 @@ const COMPARISON = [
   {
     feature: "Monthly cost",
     classup: "$59",
-    tutoring: "$80-$150/hr",
-    generic: "$20-$40",
+    tutoring: "$80 to $150 an hour",
+    generic: "$20 to $40",
   },
 ];
 
@@ -1887,7 +1887,7 @@ export default function Pricing() {
                   label: "Building next",
                   items: ["Writing support", "Be the Teacher"],
                   color: "#FAEEDA",
-                  textColor: "#B36B0A",
+                  textColor: "#8A4B00",
                 },
                 {
                   label: "On the horizon",
@@ -1944,11 +1944,11 @@ export default function Pricing() {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 13, color: "#888", marginTop: 16 }}>
+            <p style={{ fontSize: 13, color: "#6B675C", marginTop: 16 }}>
               Want to see the full roadmap?{" "}
               <Link
                 href="/roadmap"
-                style={{ color: "#7F77DD", fontWeight: 600 }}
+                style={{ color: "#534AB7", fontWeight: 600 }}
               >
                 View the ClassUp roadmap &#8594;
               </Link>
@@ -1974,7 +1974,7 @@ export default function Pricing() {
                         padding: "10px 16px",
                         fontSize: 12,
                         fontWeight: 700,
-                        color: "#888",
+                        color: "#6B675C",
                         textTransform: "uppercase",
                         letterSpacing: 1,
                         borderBottom: "1px solid #E8E4D8",
@@ -1988,7 +1988,7 @@ export default function Pricing() {
                         padding: "10px 16px",
                         fontSize: 12,
                         fontWeight: 700,
-                        color: "#7F77DD",
+                        color: "#534AB7",
                         textTransform: "uppercase",
                         letterSpacing: 1,
                         borderBottom: "1px solid #E8E4D8",
@@ -2003,7 +2003,7 @@ export default function Pricing() {
                         padding: "10px 16px",
                         fontSize: 12,
                         fontWeight: 700,
-                        color: "#888",
+                        color: "#6B675C",
                         textTransform: "uppercase",
                         letterSpacing: 1,
                         borderBottom: "1px solid #E8E4D8",
@@ -2017,7 +2017,7 @@ export default function Pricing() {
                         padding: "10px 16px",
                         fontSize: 12,
                         fontWeight: 700,
-                        color: "#888",
+                        color: "#6B675C",
                         textTransform: "uppercase",
                         letterSpacing: 1,
                         borderBottom: "1px solid #E8E4D8",
@@ -2082,7 +2082,7 @@ export default function Pricing() {
                             {row.tutoring ? "✓" : "✗"}
                           </span>
                         ) : (
-                          <span style={{ fontSize: 13, color: "#888" }}>
+                          <span style={{ fontSize: 13, color: "#6B675C" }}>
                             {row.tutoring}
                           </span>
                         )}
@@ -2098,7 +2098,7 @@ export default function Pricing() {
                             {row.generic ? "✓" : "✗"}
                           </span>
                         ) : (
-                          <span style={{ fontSize: 13, color: "#888" }}>
+                          <span style={{ fontSize: 13, color: "#6B675C" }}>
                             {row.generic}
                           </span>
                         )}

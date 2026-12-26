@@ -42,7 +42,7 @@ function LegalShell({ title, crumb, path, description, children }: { title: stri
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: crumb }]} />
           <div className="cu-eyebrow mb-4">LEGAL</div>
           <h1 className="cu-h1 mb-4">{title}</h1>
-          <p style={{ fontSize: 14, color: "#888", marginBottom: 24 }}>Last updated: {LEGAL_PUBLISHED}</p>
+          <p style={{ fontSize: 14, color: "#6B675C", marginBottom: 24 }}>Last updated: {LEGAL_PUBLISHED}</p>
           {children}
         </div>
       </section>

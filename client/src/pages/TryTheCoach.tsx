@@ -124,13 +124,13 @@ export default function TryTheCoach() {
           {scenario === "practice" && !done && (
             <div style={card}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 6 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", letterSpacing: 1 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", letterSpacing: 1 }}>
                   QUESTION {qi + 1} OF {DEMO_QUESTIONS.length} · YEAR 5 NUMERACY
                 </div>
-                <div style={{ fontSize: 12, color: "#777" }}>{q.skill}</div>
+                <div style={{ fontSize: 12, color: "#6B675C" }}>{q.skill}</div>
               </div>
               <div style={{ height: 6, background: "#EEEBFA", borderRadius: 99, marginBottom: 16 }}>
-                <div style={{ height: 6, width: `${(qi / DEMO_QUESTIONS.length) * 100}%`, background: "#7F77DD", borderRadius: 99 }} />
+                <div style={{ height: 6, width: `${(qi / DEMO_QUESTIONS.length) * 100}%`, background: "#6A61CF", borderRadius: 99 }} />
               </div>
               <div style={{ fontSize: 18, lineHeight: 1.5, marginBottom: 14 }}>{q.text}</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 10 }}>

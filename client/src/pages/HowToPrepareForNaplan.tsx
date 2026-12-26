@@ -172,7 +172,7 @@ export default function HowToPrepareForNaplan() {
               maxWidth: 840,
             }}
           >
-            How to prepare for NAPLAN, honestly: do you <em style={{ fontStyle: "italic", color: "#7F77DD" }}>need</em> to?
+            How to prepare for NAPLAN, honestly: do you <em style={{ fontStyle: "italic", color: "#534AB7" }}>need</em> to?
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 12 }}>
             <strong>Short answer:</strong> not in the way most advertising suggests. ACARA, which runs NAPLAN, says students are not
@@ -183,7 +183,7 @@ export default function HowToPrepareForNaplan() {
             We sell NAPLAN preparation, so don't take our word for it. Read the{" "}
             <a href={OFFICIAL_URL} style={LINK} rel="noopener">official advice for parents and carers</a> yourself.
           </p>
-          <p style={{ fontSize: 14, color: "#888", marginBottom: 24 }}>Checked against the official pages on 12 December 2026.</p>
+          <p style={{ fontSize: 14, color: "#6B675C", marginBottom: 24 }}>Checked against the official pages on 12 December 2026.</p>
           <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
             {CTA_LABEL} &#8594;
           </a>
@@ -299,7 +299,7 @@ export default function HowToPrepareForNaplan() {
               "How much of your child's information does it collect, and where does it go?",
             ].map((item) => (
               <li key={item} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}

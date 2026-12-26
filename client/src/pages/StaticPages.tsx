@@ -1,3 +1,4 @@
+import { FEEDBACK_URL } from "@/components/ClassUpUI";
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
@@ -12,9 +13,33 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const r = await fetch(FEEDBACK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: form.subject === "bug" ? "problem" : form.subject === "feedback" ? "feedback" : "question",
+          channel: "text",
+          message: `Contact form${form.subject ? ` (${form.subject})` : ""} from ${form.name.trim()}\n\n${form.message.trim()}`,
+          contactEmail: form.email.trim(),
+          page: "/contact",
+        }),
+      });
+      if (!r.ok) throw new Error("failed");
+      setSubmitted(true);
+    } catch {
+      setError("That didn't send. Please email rahul@classup.com.au instead.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -30,7 +55,7 @@ export function Contact() {
           <div className="cu-eyebrow mb-4">CONTACT</div>
           <h1 className="cu-h1 mb-4">We read every email.</h1>
           <p className="cu-body-large mb-8">
-            Questions, feedback, bug reports, or just want to say hi, we reply within 24 hours on business days.
+            Questions, feedback, a bug, or just want to say hi? We reply within 24 hours on business days.
           </p>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }} className="contact-grid">
@@ -44,10 +69,11 @@ export function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Name</label>
+                    <label htmlFor="contact-name" style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Name</label>
                     <input
                       type="text"
                       required
+                      id="contact-name"
                       value={form.name}
                       onChange={e => setForm({ ...form, name: e.target.value })}
                       style={{ width: "100%", padding: "12px 14px", border: "1px solid #E8E4D8", borderRadius: 10, fontSize: 14, color: "#1A1A1A", background: "#FFF", outline: "none", boxSizing: "border-box" }}
@@ -55,10 +81,11 @@ export function Contact() {
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Email</label>
+                    <label htmlFor="contact-email" style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Email</label>
                     <input
                       type="email"
                       required
+                      id="contact-email"
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
                       style={{ width: "100%", padding: "12px 14px", border: "1px solid #E8E4D8", borderRadius: 10, fontSize: 14, color: "#1A1A1A", background: "#FFF", outline: "none", boxSizing: "border-box" }}
@@ -66,8 +93,9 @@ export function Contact() {
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Subject</label>
+                    <label htmlFor="contact-subject" style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Subject</label>
                     <select
+                      id="contact-subject"
                       value={form.subject}
                       onChange={e => setForm({ ...form, subject: e.target.value })}
                       style={{ width: "100%", padding: "12px 14px", border: "1px solid #E8E4D8", borderRadius: 10, fontSize: 14, color: "#1A1A1A", background: "#FFF", outline: "none", boxSizing: "border-box" }}
@@ -81,34 +109,37 @@ export function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Message</label>
+                    <label htmlFor="contact-message" style={{ fontSize: 13, fontWeight: 700, color: "#444", display: "block", marginBottom: 6 }}>Message</label>
                     <textarea
                       required
+                      id="contact-message"
                       value={form.message}
                       onChange={e => setForm({ ...form, message: e.target.value })}
                       rows={5}
+                      maxLength={1800}
                       style={{ width: "100%", padding: "12px 14px", border: "1px solid #E8E4D8", borderRadius: 10, fontSize: 14, color: "#1A1A1A", background: "#FFF", outline: "none", resize: "vertical", boxSizing: "border-box" }}
                       placeholder="Your message..."
                     />
                   </div>
-                  <button type="submit" className="cu-btn-primary" style={{ alignSelf: "flex-start" }}>
-                    Send message →
+                  <button type="submit" disabled={sending} className="cu-btn-primary" style={{ alignSelf: "flex-start" }}>
+                    {sending ? "Sending..." : "Send message →"}
                   </button>
+                  {error && <p role="alert" style={{ fontSize: 14, color: "#A32D2D", margin: 0 }}>{error}</p>}
                 </form>
               )}
             </div>
             <div>
               <div className="cu-card-large" style={{ padding: 24, marginBottom: 16 }}>
                 <div className="cu-eyebrow mb-3">EMAIL</div>
-                <a href="mailto:rahul@classup.com.au" style={{ fontSize: 16, fontWeight: 700, color: "#7F77DD", textDecoration: "none" }}>rahul@classup.com.au</a>
-                <p style={{ fontSize: 13, color: "#888", marginTop: 4 }}>We reply within 24 hours on business days.</p>
+                <a href="mailto:rahul@classup.com.au" style={{ fontSize: 16, fontWeight: 700, color: "#534AB7", textDecoration: "none" }}>rahul@classup.com.au</a>
+                <p style={{ fontSize: 13, color: "#6B675C", marginTop: 4 }}>We reply within 24 hours on business days.</p>
               </div>
               <div className="cu-card-large" style={{ padding: 24, marginBottom: 16 }}>
                 <div className="cu-eyebrow mb-3">COMPANY</div>
                 <p style={{ fontSize: 14, color: "#444", lineHeight: 1.6, margin: 0 }}>
                   DIVTAB Holdings Pty Ltd<br />
                   Melbourne, Victoria, Australia<br />
-                  ABN: Available on request
+                  ABN 12 695 810 934
                 </p>
               </div>
               <div className="cu-card-large" style={{ padding: 24 }}>
@@ -136,7 +167,7 @@ export function Resources() {
     <PageLayout>
       <SEO
         title="Free NAPLAN resources for parents | ClassUp"
-        description="Free guides, checklists, and practice tools for Australian families preparing for NAPLAN Year 5 and Year 7."
+        description="Free plain-English NAPLAN guides for Australian families with a child preparing for Year 5 or Year 7."
         canonicalPath="/resources"
       />
       <section className="cu-section" style={{ paddingTop: 32 }}>
@@ -147,58 +178,58 @@ export function Resources() {
             <em className="cu-italic-accent">for Australian families.</em>
           </h1>
           <p className="cu-body-large mb-8" style={{ maxWidth: 680 }}>
-            No email required for most of these. Just useful things we've made for Australian parents and children preparing for NAPLAN.
+            Plain-English guides for Australian parents. Free to read, no email needed.
           </p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 48 }} className="resources-grid">
             {[
               {
-                title: "NAPLAN Parent Guide",
-                desc: "A plain-English guide to what NAPLAN tests, what the bands mean, and what to do if your child's result isn't where you hoped.",
-                type: "PDF Guide",
+                title: "How to prepare for NAPLAN, honestly",
+                desc: "What helps, what doesn't, and a light plan before the March tests.",
+                type: "Guide",
                 color: "#EEEDFE",
                 textColor: "#534AB7",
-                href: "/resources/naplan-parent-guide",
+                href: "/how-to-prepare-for-naplan",
               },
               {
-                title: "Year 5 Numeracy Checklist",
-                desc: "The 12 specific Numeracy skills most commonly missed by Year 5 students. Use it to identify gaps before the diagnostic.",
-                type: "Checklist",
+                title: "Free NAPLAN practice",
+                desc: "The free official resources worth using, what to skip, and why more questions isn't the answer.",
+                type: "Guide",
+                color: "#EEEDFE",
+                textColor: "#534AB7",
+                href: "/blog/free-naplan-practice",
+              },
+              {
+                title: "Year 5 numeracy",
+                desc: "The six strands, where Year 5 children lose marks, and how to help at home.",
+                type: "Year 5",
                 color: "#EAF3DE",
                 textColor: "#4A7515",
-                href: "/resources/year-5-numeracy-checklist",
+                href: "/naplan-year-5-numeracy",
               },
               {
-                title: "Year 7 Numeracy Checklist",
-                desc: "The 15 specific Numeracy skills most commonly missed by Year 7 students. Includes algebra, negative numbers, and proportional reasoning.",
-                type: "Checklist",
+                title: "Year 7 numeracy",
+                desc: "Algebra, ratio and the section without a calculator: what's tested and what trips students up.",
+                type: "Year 7",
                 color: "#EAF3DE",
                 textColor: "#4A7515",
-                href: "/resources/year-7-numeracy-checklist",
+                href: "/naplan-year-7-numeracy",
               },
               {
-                title: "Spelling Word List: Year 5",
-                desc: "The 50 spelling words most commonly tested in Year 5 NAPLAN Language Conventions, with etymology notes.",
-                type: "Word List",
+                title: "The NAPLAN spelling test",
+                desc: "How the audio spelling works, why it locks, and how to get your child used to it.",
+                type: "Spelling",
                 color: "#FAEEDA",
-                textColor: "#B36B0A",
-                href: "/resources/year-5-spelling-list",
+                textColor: "#8A4B00",
+                href: "/blog/naplan-spelling-test-audio-dictation",
               },
               {
-                title: "Spelling Word List: Year 7",
-                desc: "The 60 spelling words most commonly tested in Year 7 NAPLAN, including French and Latin-origin words.",
-                type: "Word List",
-                color: "#FAEEDA",
-                textColor: "#B36B0A",
-                href: "/resources/year-7-spelling-list",
-              },
-              {
-                title: "NAPLAN Prep Timeline",
-                desc: "A week-by-week prep timeline for families starting 8 weeks before NAPLAN. What to focus on, when.",
-                type: "Timeline",
-                color: "#F5F2EC",
+                title: "NAPLAN 2027 dates",
+                desc: "When the tests are, how long each one runs and when results arrive.",
+                type: "Dates",
+                color: "#FFFFFF",
                 textColor: "#444",
-                href: "/resources/prep-timeline",
+                href: "/blog/naplan-2027-dates",
               },
             ].map((resource) => (
               <Link key={resource.title} href={resource.href} style={{ textDecoration: "none" }}>
@@ -207,10 +238,10 @@ export function Resources() {
                   onMouseEnter={e => (e.currentTarget.style.transform = "translateY(-2px)")}
                   onMouseLeave={e => (e.currentTarget.style.transform = "none")}
                 >
-                  <span style={{ background: resource.textColor, color: "#FFF", fontSize: 10, fontWeight: 700, padding: "3px 8px", borderRadius: 999, textTransform: "uppercase", marginBottom: 12, display: "inline-block" }}>{resource.type}</span>
+                  <span style={{ background: resource.textColor, color: "#FFF", fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 999, textTransform: "uppercase", marginBottom: 12, display: "inline-block" }}>{resource.type}</span>
                   <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 16, fontWeight: 800, color: "#1A1A1A", marginBottom: 8, lineHeight: 1.3 }}>{resource.title}</h3>
                   <p style={{ fontSize: 13, color: resource.textColor, lineHeight: 1.6, margin: 0 }}>{resource.desc}</p>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: resource.textColor, marginTop: 12 }}>Download free →</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: resource.textColor, marginTop: 12 }}>Read the guide →</div>
                 </div>
               </Link>
             ))}

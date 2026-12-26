@@ -14,7 +14,7 @@ export function SampleQuestionCard({ sample }: { sample: SampleQuestion }) {
         FROM OUR QUESTION BANK · Year {sample.year} · {sample.domain}
       </div>
       {sample.acara && (
-        <div style={{ fontSize: 12, color: "#888", marginBottom: 8 }}>
+        <div style={{ fontSize: 12, color: "#6B675C", marginBottom: 8 }}>
           {sample.acara}
         </div>
       )}
@@ -28,7 +28,7 @@ export function SampleQuestionCard({ sample }: { sample: SampleQuestion }) {
             borderLeft: "3px solid #7F77DD",
           }}
         >
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#534AB7", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
             PASSAGE EXCERPT
           </div>
           {sample.passage.split("\n\n").map((para, i) => (
@@ -39,7 +39,7 @@ export function SampleQuestionCard({ sample }: { sample: SampleQuestion }) {
           {sample.passageNote && (
             <a
               href={DIAGNOSTIC_URL}
-              style={{ fontSize: 13, color: "#7F77DD", fontWeight: 600, marginTop: 8, display: "inline-block" }}
+              style={{ fontSize: 13, color: "#534AB7", fontWeight: 600, marginTop: 8, display: "inline-block" }}
             >
               {sample.passageNote} →
             </a>
@@ -61,7 +61,7 @@ export function SampleQuestionCard({ sample }: { sample: SampleQuestion }) {
               gap: 10,
               padding: "10px 14px",
               borderRadius: 10,
-              border: opt.letter === sample.correct ? "1.5px solid #639922" : "1px solid #E8E4D8",
+              border: opt.letter === sample.correct ? "1.5px solid #4A7515" : "1px solid #E8E4D8",
               background: opt.letter === sample.correct ? "#EAF3DE" : "#FAFAF8",
             }}
           >
@@ -70,8 +70,8 @@ export function SampleQuestionCard({ sample }: { sample: SampleQuestion }) {
                 width: 24,
                 height: 24,
                 borderRadius: "50%",
-                background: opt.letter === sample.correct ? "#639922" : "#E8E4D8",
-                color: opt.letter === sample.correct ? "#FFF" : "#888",
+                background: opt.letter === sample.correct ? "#4A7515" : "#E8E4D8",
+                color: opt.letter === sample.correct ? "#FFF" : "#6B675C",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -92,7 +92,7 @@ export function SampleQuestionCard({ sample }: { sample: SampleQuestion }) {
         ))}
       </div>
       <div className="cu-common-mistake">
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#B36B0A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "#8A4B00", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
           ⚠ THE COMMON MISTAKE
         </div>
         <p style={{ fontSize: 14, lineHeight: 1.65, color: "#444", margin: 0 }}>
@@ -206,74 +206,17 @@ export function TrustStrip() {
 // ============================================================
 // EMAIL CAPTURE
 // ============================================================
-export function EmailCapture({ sourcePage }: { sourcePage: string }) {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 800);
-  };
-
+export function EmailCapture(_: { sourcePage: string }) {
   return (
     <div className="cu-email-capture">
-      <div className="cu-eyebrow mb-2">FREE RESOURCE</div>
-      <h3 className="cu-h3 mb-2">Get the honest NAPLAN parent guide.</h3>
+      <div className="cu-eyebrow mb-2">FREE GUIDE</div>
+      <h3 className="cu-h3 mb-2">How to prepare for NAPLAN, honestly.</h3>
       <p style={{ fontSize: 15, color: "#444", marginBottom: 20 }}>
-        8-page PDF. Year 5 and Year 7 specifics. No spam. Unsubscribe with one click.
+        What helps, what doesn't, and a light plan before March. Free to read, no email needed.
       </p>
-      {submitted ? (
-        <div
-          style={{
-            background: "#EAF3DE",
-            borderRadius: 12,
-            padding: "16px 20px",
-            color: "#4A7515",
-            fontWeight: 600,
-            fontSize: 15,
-          }}
-        >
-          Sent. Check your inbox.
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            aria-label="Email address"
-            style={{
-              flex: "1 1 220px",
-              padding: "12px 16px",
-              borderRadius: 999,
-              border: "1px solid #D3D1C7",
-              fontSize: 14,
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              outline: "none",
-              background: "#FFF",
-            }}
-          />
-          <button
-            type="submit"
-            disabled={loading}
-            className="cu-btn-primary"
-            style={{ flexShrink: 0 }}
-          >
-            {loading ? "Sending..." : "Send me the guide"}
-          </button>
-        </form>
-      )}
-      <p style={{ fontSize: 12, color: "#888", marginTop: 10 }}>
-        We'll email it within a minute.
-      </p>
+      <Link href="/how-to-prepare-for-naplan" className="cu-btn-primary">
+        Read the guide →
+      </Link>
     </div>
   );
 }
@@ -313,7 +256,7 @@ export function StickyCTA() {
 // ============================================================
 type ChatMsg = { role: "user" | "assistant"; content: string; askTeam?: boolean };
 type TeamState = "sending" | "sent" | "failed";
-const FEEDBACK_URL = `${APP_API_URL}/api/public/feedback`;
+export const FEEDBACK_URL = `${APP_API_URL}/api/public/feedback`;
 const FEEDBACK_VOICE_URL = `${APP_API_URL}/api/public/feedback/transcribe`;
 
 const FEEDBACK_KINDS: Array<{ kind: "feedback" | "problem" | "question"; label: string }> = [
@@ -751,7 +694,7 @@ export function FAQAccordion({
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 14,
-                color: "#888",
+                color: "#6B675C",
                 transition: "transform 0.2s ease",
                 transform: openIndexes.has(i) ? "rotate(45deg)" : "none",
               }}
@@ -803,7 +746,7 @@ export function FinalCTABanner({
         <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
           {CTA_LABEL} →
         </a>
-        <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+        <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
           No credit card. 15 minutes a subject. Honest report.
         </p>
       </div>
@@ -863,14 +806,14 @@ export function Breadcrumb({
           padding: 0,
           margin: 0,
           fontSize: 12,
-          color: "#888",
+          color: "#6B675C",
         }}
       >
         {items.map((item, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 4 }}>
             {i > 0 && <span>/</span>}
             {item.href ? (
-              <Link href={item.href} style={{ color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+              <Link href={item.href} style={{ color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                 {item.label}
               </Link>
             ) : (
@@ -898,11 +841,11 @@ export function WritingPlaceholderCard() {
           display: "inline-block",
         }}
       >
-        <p style={{ fontSize: 15, fontWeight: 600, color: "#B36B0A", margin: 0 }}>
+        <p style={{ fontSize: 15, fontWeight: 600, color: "#8A4B00", margin: 0 }}>
           Writing samples coming soon.
         </p>
-        <p style={{ fontSize: 14, color: "#B36B0A", marginTop: 6, marginBottom: 0 }}>
-          Our Writing coaching is in v1.1 development.
+        <p style={{ fontSize: 14, color: "#8A4B00", marginTop: 6, marginBottom: 0 }}>
+          Writing support is on our roadmap.
         </p>
       </div>
     </div>

@@ -15,7 +15,7 @@ const PAGE_FAQ = [
   {
     question: "How is spelling tested in Year 7 NAPLAN?",
     answer:
-      "By audio. A word is read aloud and used in a sentence, and your child types it from memory, no multiple choice, no visual hint. At Year 7 the words are longer and less phonetic, so recall matters more.",
+      "Mostly by audio. A word is read aloud and used in a sentence, and your child types it from memory. Some questions also ask them to fix a spelling mistake in a sentence. At Year 7 the words are longer and less phonetic, so recall matters more.",
   },
   {
     question: "How long is the Year 7 language conventions test?",
@@ -25,7 +25,7 @@ const PAGE_FAQ = [
   {
     question: "What does Year 7 NAPLAN language conventions include?",
     answer:
-      "Two parts: spelling (delivered by audio) and grammar and punctuation, at Year 7 this means clause structure, tense consistency, agreement in complex sentences, apostrophes, commas in longer sentences, and direct and reported speech.",
+      "Two parts: spelling (mostly by audio) and grammar and punctuation. At Year 7 this means clause structure, tense consistency, agreement in complex sentences, apostrophes, commas in longer sentences, and direct and reported speech.",
   },
   {
     question: "What are the hardest parts of Year 7 language conventions?",
@@ -35,12 +35,12 @@ const PAGE_FAQ = [
   {
     question: "How is Year 7 language conventions different from Year 5?",
     answer:
-      "Same two parts and the same 45-minute format, but harder throughout, longer spelling words, more complex sentence grammar, and punctuation that assumes real control of a sentence.",
+      "Same two parts and the same 45-minute format, but harder throughout: longer spelling words, more complex sentence grammar, and punctuation that assumes real control of a sentence.",
   },
   {
     question: "Does ClassUp practise spelling the way NAPLAN tests it?",
     answer:
-      "Yes, spelling is practised by audio, the same format as the real test, not as a pick-the-right-word list.",
+      "Yes. Your child hears a word and types it, as in the real test, and also practises spotting spelling mistakes.",
   },
 ];
 
@@ -48,7 +48,7 @@ const PART_ROWS = [
   {
     part: "Spelling",
     detail:
-      "Delivered by audio: a word is read aloud and used in a sentence, and your child types it from memory. No multiple choice. Year 7 words are longer and less phonetic, so the memory demand steps up.",
+      "Delivered by audio: a word is read aloud and used in a sentence, and your child types it from memory. Later questions show a spelling mistake to fix. Year 7 words are longer and less phonetic, so the memory demand steps up.",
   },
   {
     part: "Grammar and punctuation",
@@ -140,11 +140,11 @@ export default function NaplanYear7LanguageConventions() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -165,15 +165,15 @@ export default function NaplanYear7LanguageConventions() {
             }}
           >
             Year 7 NAPLAN Language Conventions: what's tested, and how to prepare{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>honestly</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>honestly</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
-            By Year 7, language conventions moves past the basics, trickier spelling, more demanding grammar, and punctuation
+            By Year 7, language conventions moves past the basics: trickier spelling, more demanding grammar, and punctuation
             that assumes real control of a sentence. It's still the section where targeted practice pays off fastest. Here's
             what it covers, where students slip, and how to find the real gaps before March.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -255,7 +255,7 @@ export default function NaplanYear7LanguageConventions() {
           </div>
 
           <p style={P}>
-            The audio spelling format still surprises families, NAPLAN plays the word and expects it typed from scratch, not
+            The audio spelling format still surprises families. NAPLAN plays the word and expects it typed from scratch, not
             picked from a list. At Year 7 the words are harder, so practising the way the test actually works matters even more.
           </p>
           <p style={P}>
@@ -275,13 +275,13 @@ export default function NaplanYear7LanguageConventions() {
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
               "Harder audio spelling. Longer, less phonetic words (necessary, definitely, separate) that can't be sounded out reliably. They have to be known.",
-              "Complex-sentence punctuation. Commas in longer sentences, and where punctuation goes around clauses, easy to under- or over-punctuate.",
+              "Complex-sentence punctuation. Commas in longer sentences, and where punctuation goes around clauses. Easy to under- or over-punctuate.",
               "Tense consistency and agreement. Keeping tense steady across a longer sentence, and matching subject and verb when the subject is complex (\"the coach and my brother are…\").",
-              "Apostrophes under pressure. Possessive versus plural, and its/it's, still a reliable source of dropped marks at Year 7.",
+              "Apostrophes under pressure. Possessive versus plural, and its/it's. Still a reliable source of dropped marks at Year 7.",
               "Reported versus direct speech. Punctuating and converting between \"She said, '…'\" and \"She said that…\". A genuine Year 7 skill.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -299,13 +299,11 @@ export default function NaplanYear7LanguageConventions() {
           <div style={{ background: "#F5F2EC", border: "1px solid #E8E4D8", borderRadius: 20, padding: "40px 44px", maxWidth: 860 }}>
             <h2 style={{ ...H2, marginBottom: 16 }}>How ClassUp approaches Year 7 language conventions</h2>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Diagnose first.</strong> The free diagnostic covers both parts, audio
-              spelling and grammar and punctuation, pitched so your child feels capable rather than examined. You get an
+              <strong style={{ color: "#1A1A1A" }}>Diagnose first.</strong> The free diagnostic covers both parts (spelling, then grammar and punctuation), pitched so your child feels capable rather than examined. You get an
               honest report of which skills are solid and which are wobbly, in plain English.
             </p>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual
-              gaps, more clause-punctuation work if that's the wall, less of what's already strong. Spelling is practised the
+              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual gaps: more clause-punctuation work if that's the wall, less of what's already strong. Spelling is practised the
               way NAPLAN tests it: by audio. Every question comes with a clear explanation, so a wrong answer becomes a lesson.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -325,13 +323,13 @@ export default function NaplanYear7LanguageConventions() {
           <h2 style={H2}>How parents can help at home (without drilling)</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              "Practise spelling by ear. Read the word aloud, use it in a sentence, have your child type or write it. The NAPLAN format format. Focus on the longer, less phonetic words that trip Year 7.",
+              "Practise spelling by ear. Read the word aloud, use it in a sentence, have your child type or write it. That's the NAPLAN format. Focus on the longer, less phonetic words that trip Year 7.",
               "Notice punctuation in real writing. How commas and apostrophes work in an actual article or message teaches more than isolated rules.",
               "Read a range of writing. Longer, more complex texts quietly build a feel for grammar and sentence structure.",
               "Keep it calm. It's a snapshot in a big year of change. A relaxed child makes fewer careless slips.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -400,7 +398,7 @@ export default function NaplanYear7LanguageConventions() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -430,7 +428,7 @@ export default function NaplanYear7LanguageConventions() {
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
               An honest diagnostic across spelling, grammar and punctuation, and a report that tells you the truth. About 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

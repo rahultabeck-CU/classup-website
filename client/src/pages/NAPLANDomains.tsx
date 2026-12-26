@@ -40,7 +40,7 @@ function DomainSidebar({ current }: { current: string }) {
         </div>
       </div>
       <div style={{ background: "#EEEDFE", borderRadius: 20, padding: 24 }}>
-        <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>FREE DIAGNOSTIC</div>
+        <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>FREE DIAGNOSTIC</div>
         <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.6, marginBottom: 16 }}>
           Find your child's specific gaps. Free. No credit card.
         </p>
@@ -82,7 +82,7 @@ export function NAPLANReading() {
                 {[
                   { type: "Narrative", desc: "Stories, personal recounts, and literary texts. Questions focus on character motivation, plot, and language choices.", color: "#EAF3DE", textColor: "#4A7515" },
                   { type: "Informational", desc: "Reports, explanations, procedures, and descriptions. Questions focus on locating facts, understanding structure, and interpreting diagrams.", color: "#EEEDFE", textColor: "#534AB7" },
-                  { type: "Persuasive", desc: "Arguments, opinions, and editorials. Questions focus on identifying the author's position, evaluating evidence, and recognising persuasive techniques.", color: "#FAEEDA", textColor: "#B36B0A" },
+                  { type: "Persuasive", desc: "Arguments, opinions, and editorials. Questions focus on identifying the author's position, evaluating evidence, and recognising persuasive techniques.", color: "#FAEEDA", textColor: "#8A4B00" },
                 ].map((item) => (
                   <div key={item.type} style={{ background: item.color, borderRadius: 14, padding: "18px 20px" }}>
                     <div style={{ fontSize: 15, fontWeight: 800, color: "#1A1A1A", marginBottom: 6 }}>{item.type}</div>
@@ -102,7 +102,7 @@ export function NAPLANReading() {
                   { process: "Reflect and evaluate", desc: "Think beyond the text, consider the author's purpose, the effectiveness of language choices, or the quality of arguments." },
                 ].map((item) => (
                   <div key={item.process} style={{ display: "flex", gap: 12, padding: "12px 16px", background: "#F5F2EC", borderRadius: 12 }}>
-                    <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#639922", marginTop: 6, flexShrink: 0 }} />
+                    <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#4A7515", marginTop: 6, flexShrink: 0 }} />
                     <div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#1A1A1A", marginBottom: 2 }}>{item.process}</div>
                       <div style={{ fontSize: 13, color: "#666", lineHeight: 1.5 }}>{item.desc}</div>
@@ -174,7 +174,7 @@ export function NAPLANLanguageConventions() {
 
               <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32 }}>
                 {[
-                  { sub: "Spelling", desc: "Multiple choice and audio dictation. Year 5: common patterns, homophones, compound words. Year 7: etymology (French, Latin, Greek origin words), morphology.", color: "#FAEEDA", textColor: "#B36B0A" },
+                  { sub: "Spelling", desc: "Multiple choice and audio dictation. Year 5: common patterns, homophones, compound words. Year 7: etymology (French, Latin, Greek origin words), morphology.", color: "#FAEEDA", textColor: "#8A4B00" },
                   { sub: "Grammar", desc: "Sentence structure, verb tense, subject-verb agreement, pronoun usage, and parts of speech. Year 7 adds clauses and modifiers.", color: "#EEEDFE", textColor: "#534AB7" },
                   { sub: "Punctuation", desc: "Commas, apostrophes (possessive and contraction), colons, semicolons, and speech marks. Year 7 adds more complex sentence punctuation.", color: "#EAF3DE", textColor: "#4A7515" },
                 ].map((item) => (
@@ -186,7 +186,7 @@ export function NAPLANLanguageConventions() {
               </div>
 
               <div style={{ background: "#FAEEDA", borderRadius: 16, padding: "20px 24px", marginBottom: 32 }}>
-                <div className="cu-eyebrow mb-2" style={{ color: "#B36B0A" }}>AUDIO DICTATION</div>
+                <div className="cu-eyebrow mb-2" style={{ color: "#8A4B00" }}>AUDIO DICTATION</div>
                 <p style={{ fontSize: 14, color: "#7A4A00", lineHeight: 1.65, margin: 0 }}>
                   The online NAPLAN test includes an audio dictation component for spelling. A sentence is read aloud and students type the missing word. ClassUp's question bank includes audio dictation practice, your child hears the word, not just reads it.
                 </p>
@@ -254,19 +254,19 @@ export function NAPLANWriting() {
               </p>
 
               <div style={{ background: "#FAEEDA", borderRadius: 16, padding: "20px 24px", marginBottom: 32 }}>
-                <div className="cu-eyebrow mb-2" style={{ color: "#B36B0A" }}>CLASSUP WRITING STATUS</div>
+                <div className="cu-eyebrow mb-2" style={{ color: "#8A4B00" }}>CLASSUP WRITING STATUS</div>
                 <p style={{ fontSize: 14, color: "#7A4A00", lineHeight: 1.65, marginBottom: 12 }}>
-                  Writing coaching is in v1.1 development. We're building it carefully, writing feedback requires a different approach to multiple-choice coaching. We'll email you when it's ready.
+                  Writing support is on our roadmap. We're building it carefully, because feedback on writing needs a different approach to multiple-choice practice.
                 </p>
-                <a href={DIAGNOSTIC_URL} style={{ fontSize: 13, color: "#B36B0A", fontWeight: 700, textDecoration: "none" }}>
-                  Join the waitlist →
+                <a href="/contact" style={{ fontSize: 13, color: "#8A4B00", fontWeight: 700, textDecoration: "none" }}>
+                  Tell us you want it →
                 </a>
               </div>
 
               <h2 className="cu-h2-card mb-3">What NAPLAN Writing tests</h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32 }}>
                 {[
-                  { criterion: "Text type", desc: "Persuasive or narrative (alternates each year). Students must meet the requirements of the specified text type." },
+                  { criterion: "Text type", desc: "Persuasive or narrative (revealed on the day). Students must meet the requirements of the specified text type." },
                   { criterion: "Audience", desc: "Writing must be appropriate for the intended audience. Formal or informal register, depending on the prompt." },
                   { criterion: "Ideas", desc: "Quality and relevance of ideas. Persuasive: strength of argument. Narrative: originality and development of story." },
                   { criterion: "Structure and cohesion", desc: "Logical organisation, paragraphing, and flow between ideas." },

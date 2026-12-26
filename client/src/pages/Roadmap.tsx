@@ -119,8 +119,8 @@ const TIER_STYLES: Record<StageTier, {
     },
     title: { fontSize: 18, fontWeight: 800, color: "#2A2A2A", fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 8 },
     body: { fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 },
-    pill: { background: "#EEEDFE", color: "#7F77DD" },
-    eyebrow: { color: "#7F77DD" },
+    pill: { background: "#EEEDFE", color: "#534AB7" },
+    eyebrow: { color: "#534AB7" },
   },
   horizon: {
     card: {
@@ -133,9 +133,9 @@ const TIER_STYLES: Record<StageTier, {
       height: "100%",
     },
     title: { fontSize: 18, fontWeight: 700, color: "#555", fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 8 },
-    body: { fontSize: 14, color: "#888", lineHeight: 1.65, margin: 0 },
-    pill: { background: "transparent", color: "#A49FC4", border: "1px solid #D3CFE4" },
-    eyebrow: { color: "#A49FC4" },
+    body: { fontSize: 14, color: "#6B675C", lineHeight: 1.65, margin: 0 },
+    pill: { background: "transparent", color: "#6B675C", border: "1px solid #D3CFE4" },
+    eyebrow: { color: "#6B675C" },
   },
 };
 
@@ -204,7 +204,7 @@ function StageSection({ stage }: { stage: Stage }) {
               <div style={s.title}>{item.title}</div>
               <span
                 style={{
-                  fontSize: 10,
+                  fontSize: 11,
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: 0.5,
@@ -241,8 +241,8 @@ export default function Roadmap() {
         <div className="container" style={{ maxWidth: 1120 }}>
           <div className="roadmap-top-grid">
             {/* Commitment panel */}
-            <div style={{ background: "#1A1A1A", borderRadius: 24, padding: "44px 44px", display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 2, marginBottom: 20 }}>
+            <div style={{ background: "#1A1A1A", borderRadius: 24, padding: "clamp(28px, 7vw, 44px) clamp(22px, 7vw, 44px)", display: "flex", flexDirection: "column" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#B5AFF0", textTransform: "uppercase", letterSpacing: 2, marginBottom: 20 }}>
                 OUR COMMITMENT
               </div>
               <h1
@@ -256,12 +256,12 @@ export default function Roadmap() {
                 }}
               >
                 We keep making ClassUp better.{" "}
-                <em style={{ fontStyle: "italic", color: "#7F77DD" }}>We never charge you extra for it.</em>
+                <em style={{ fontStyle: "italic", color: "#9D96E8" }}>We never charge you extra for it.</em>
               </h1>
               <p style={{ fontSize: 18, color: "rgba(255,255,255,0.7)", lineHeight: 1.7, marginBottom: 28 }}>
                 Like your phone: new features just show up, same price, every time.
               </p>
-              <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px", background: "#7F77DD", alignSelf: "flex-start" }}>
+              <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px", background: "#6A61CF", alignSelf: "flex-start" }}>
                 {CTA_LABEL} &#8594;
               </a>
               <div style={{ marginTop: "auto", paddingTop: 32 }}>
@@ -329,7 +329,7 @@ export default function Roadmap() {
           {STAGES.map((stage) => (
             <StageSection key={stage.tier} stage={stage} />
           ))}
-          <p style={{ fontSize: 13, color: "#999", lineHeight: 1.7, textAlign: "center", maxWidth: 620, margin: "8px auto 0" }}>
+          <p style={{ fontSize: 13, color: "#6B675C", lineHeight: 1.7, textAlign: "center", maxWidth: 620, margin: "8px auto 0" }}>
             These are our current targets, not fixed promises. We'd rather ship things right than rush them to hit a
             date, but we're always building.
           </p>
@@ -339,7 +339,7 @@ export default function Roadmap() {
       {/* ── WHY ── */}
       <section style={{ background: "#1A1A1A", padding: "72px 0" }}>
         <div className="container" style={{ maxWidth: 760 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 2, marginBottom: 18 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#B5AFF0", textTransform: "uppercase", letterSpacing: 2, marginBottom: 18 }}>
             WHY WE'RE TELLING YOU ALL THIS
           </div>
           <h2
@@ -375,7 +375,7 @@ export default function Roadmap() {
               View pricing &#8594;
             </Link>
           </div>
-          <p style={{ fontSize: 14, color: "#888", margin: 0 }}>
+          <p style={{ fontSize: 14, color: "#6B675C", margin: 0 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -395,7 +395,7 @@ export default function Roadmap() {
           align-items: stretch;
         }
         @media (max-width: 860px) {
-          .roadmap-top-grid { grid-template-columns: 1fr; }
+          .roadmap-top-grid { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 900px) {
           .roadmap-card-grid { grid-template-columns: 1fr 1fr; }

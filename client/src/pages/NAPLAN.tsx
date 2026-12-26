@@ -14,10 +14,10 @@ const NAPLAN_DOMAINS = [
   {
     title: "Numeracy",
     href: "/naplan-year-5-numeracy",
-    desc: "Number, algebra, measurement, space, statistics, and probability. The largest domain by question count. No calculator at Year 5; Years 7 and 9 open with a short non-calculator section before an on-screen calculator unlocks.",
+    desc: "Number, algebra, measurement, space, statistics, and probability. No calculator at Year 5; Years 7 and 9 open with a short non-calculator section before an on-screen calculator unlocks.",
     color: "#EEEDFE",
     textColor: "#534AB7",
-    pill: "#7F77DD",
+    pill: "#5D54C2",
   },
   {
     title: "Reading",
@@ -25,23 +25,23 @@ const NAPLAN_DOMAINS = [
     desc: "Locating, integrating, and analysing information across narrative and informational texts. Includes persuasive texts from Year 5.",
     color: "#EAF3DE",
     textColor: "#4A7515",
-    pill: "#639922",
+    pill: "#4A7515",
   },
   {
     title: "Language Conventions",
     href: "/naplan-year-5-language-conventions",
     desc: "Spelling, grammar, and punctuation. Includes audio dictation in the online test. Spelling is the most commonly underestimated section.",
     color: "#FAEEDA",
-    textColor: "#B36B0A",
-    pill: "#EF9F27",
+    textColor: "#8A4B00",
+    pill: "#9A5700",
   },
   {
     title: "Writing",
     href: "/naplan/writing",
-    desc: "One extended writing piece, persuasive or narrative. Rotates each year. 42 minutes. No word limit. Marked on 10 criteria.",
-    color: "#F5F2EC",
+    desc: "One extended writing piece, persuasive or narrative. The type is revealed on the day. 42 minutes. No word limit. Marked on 10 criteria.",
+    color: "#FFFFFF",
     textColor: "#444",
-    pill: "#888",
+    pill: "#6B675C",
   },
 ];
 
@@ -60,11 +60,11 @@ const NAPLAN_FAQ = [
   },
   {
     question: "Can my child be exempt from NAPLAN?",
-    answer: "Yes. Students with significant cognitive disabilities or who have been in Australia for less than a year may be exempt. Students with disability may also be eligible for adjustments (extra time, assistive technology). Contact your school for details.",
+    answer: "Yes. A student with significant disability, or from a language background other than English who has been in Australia for less than a year, may be exempt. Students with disability may also be eligible for adjustments (extra time, assistive technology). Contact your school for details.",
   },
   {
     question: "What is the adaptive online format?",
-    answer: "Since 2023, NAPLAN has been conducted online using an adaptive format. This means the questions get harder or easier based on your child's responses. Two children in the same class may see very different questions. The adaptive format is more accurate than a fixed paper test: it can measure a wider range of ability levels.",
+    answer: "NAPLAN is sat online, and the reading, numeracy and conventions of language tests are adaptive: the questions get harder or easier based on your child's responses. Writing is one set task. Two children in the same class may see very different questions. The adaptive format is more accurate than a fixed paper test: it can measure a wider range of ability levels.",
   },
   {
     question: "What are the proficiency levels?",
@@ -158,8 +158,7 @@ export default function NAPLAN() {
           </h1>
           <p className="cu-body-large mb-6" style={{ maxWidth: 680 }}>
             NAPLAN is Australia's national literacy and numeracy assessment. It's sat by students in Years 3,
-            5, 7, and 9. ClassUp covers Year 5 and Year 7 in depth. Here is what you need to know:
-            including what NAPLAN is not.
+            5, 7, and 9. ClassUp covers Year 5 and Year 7 in depth. Here is what you need to know, including what NAPLAN is not.
           </p>
 
           {/* What NAPLAN is not */}
@@ -167,9 +166,9 @@ export default function NAPLAN() {
             <div className="cu-eyebrow mb-4">WHAT NAPLAN IS NOT</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }} className="not-grid">
               {[
-                { title: "Not an IQ test", body: "NAPLAN tests specific literacy and numeracy skills. It does not measure intelligence, creativity, or potential. A child can score below the national average in NAPLAN and be exceptionally capable in other ways.", color: "#FAEEDA", textColor: "#B36B0A" },
+                { title: "Not an IQ test", body: "NAPLAN tests specific literacy and numeracy skills. It does not measure intelligence, creativity, or potential. A child can score below the national average in NAPLAN and be exceptionally capable in other ways.", color: "#FAEEDA", textColor: "#8A4B00" },
                 { title: "Not a school report", body: "NAPLAN is a national standardised test. It measures your child's skills against the expected level for their year, not relative to their class. A child in a high-performing school might reach the Strong or Exceeding level and still sit below their class average.", color: "#EEEDFE", textColor: "#534AB7" },
-                { title: "Not a verdict", body: "NAPLAN is a snapshot. It measures where your child is on a specific set of skills on a specific day. It does not predict their future academic performance. It does not determine their worth. It is useful data, not a judgment.", color: "#EAF3DE", textColor: "#4A7515" },
+                { title: "Not a verdict", body: "NAPLAN is a snapshot. It measures where your child is on a specific set of skills on a specific day. It does not predict their future academic performance. It does not determine their worth. It is useful data, not a judgement.", color: "#EAF3DE", textColor: "#4A7515" },
               ].map((item) => (
                 <div key={item.title} style={{ background: item.color, borderRadius: 14, padding: "18px 20px" }}>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#1A1A1A", marginBottom: 8 }}>{item.title}</div>
@@ -218,7 +217,7 @@ export default function NAPLAN() {
           <div className="cu-eyebrow mb-4">THE FOUR DOMAINS</div>
           <p className="cu-body-card mb-6" style={{ maxWidth: 680 }}>
             NAPLAN tests four domains. ClassUp covers three of them in depth: Numeracy, Reading, and Language
-            Conventions. Writing is on our roadmap for v1.1.
+            Conventions. Writing is on our roadmap.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16, marginBottom: 48 }} className="domains-grid">
             {NAPLAN_DOMAINS.map((domain) => (
@@ -229,7 +228,7 @@ export default function NAPLAN() {
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                     <div style={{ fontSize: 18, fontWeight: 800, color: "#1A1A1A", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{domain.title}</div>
-                    <span style={{ background: domain.pill, color: "#FFF", fontSize: 10, fontWeight: 700, padding: "3px 8px", borderRadius: 999, textTransform: "uppercase" }}>
+                    <span style={{ background: domain.pill, color: "#FFF", fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 999, textTransform: "uppercase" }}>
                       Domain
                     </span>
                   </div>
@@ -245,15 +244,15 @@ export default function NAPLAN() {
             <div className="cu-eyebrow mb-4">KEY FACTS</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }} className="facts-grid">
               {[
-                { label: "When is NAPLAN?", value: "March each year", sub: "Typically the second or third week of March. Online, adaptive format since 2023." },
-                { label: "How long is it?", value: "4 sessions", sub: "Writing, Reading, Language Conventions, Numeracy. Each 42-50 minutes." },
+                { label: "When is NAPLAN?", value: "March each year", sub: "Typically the second or third week of March. Online for Years 5, 7 and 9." },
+                { label: "How long is it?", value: "4 tests", sub: "Writing, Reading, Language Conventions, Numeracy. Each runs 42 to 50 minutes in Year 5, and 42 to 65 in Year 7." },
                 { label: "How are results reported?", value: "Four levels", sub: "Since 2023, results come as one of four proficiency levels: Exceeding, Strong, Developing, or Needs additional support." },
                 { label: "Is it pass/fail?", value: "No", sub: "NAPLAN is not pass or fail. It reports where your child sits relative to the national average and expected level." },
                 { label: "Does it count?", value: "Depends on school", sub: "NAPLAN results can affect support programs and subject selection at some schools. Check with your school." },
                 { label: "Can you prepare?", value: "Yes, specifically", sub: "Generic practice helps. Targeted practice on your child's specific gaps helps more. That's what ClassUp does." },
               ].map((fact) => (
                 <div key={fact.label} style={{ background: "#F5F2EC", borderRadius: 12, padding: "16px 18px" }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{fact.label}</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{fact.label}</div>
                   <div style={{ fontSize: 18, fontWeight: 800, color: "#1A1A1A", marginBottom: 4 }}>{fact.value}</div>
                   <div style={{ fontSize: 13, color: "#666", lineHeight: 1.5 }}>{fact.sub}</div>
                 </div>

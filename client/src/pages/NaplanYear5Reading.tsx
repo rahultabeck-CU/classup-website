@@ -20,7 +20,7 @@ const PAGE_FAQ = [
   {
     question: "What kinds of texts are in Year 5 NAPLAN reading?",
     answer:
-      "A mix of imaginative texts (stories), informative texts (factual articles), and persuasive texts (opinion pieces and arguments). The variety is deliberate, different text types demand different reading skills.",
+      "A mix of imaginative texts (stories), informative texts (factual articles), and persuasive texts (opinion pieces and arguments). The variety is deliberate: different text types demand different reading skills.",
   },
   {
     question: "What reading skills does Year 5 NAPLAN test?",
@@ -35,7 +35,7 @@ const PAGE_FAQ = [
   {
     question: "How can I help my child prepare for Year 5 reading?",
     answer:
-      "Read with them and talk about it, asking \"why\" and \"how do you know\" builds inference better than any worksheet. Then find their specific gaps and practise those. ClassUp's free diagnostic maps all three reading skills and gives you an honest starting picture.",
+      "Read with them and talk about it. Asking \"why\" and \"how do you know\" builds inference better than any worksheet. Then find their specific gaps and practise those. ClassUp's free diagnostic maps all three reading skills and gives you an honest starting picture.",
   },
   {
     question: "Does ClassUp use real passages like the actual test?",
@@ -145,11 +145,11 @@ export default function NaplanYear5Reading() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -170,7 +170,7 @@ export default function NaplanYear5Reading() {
             }}
           >
             Year 5 NAPLAN Reading: what's tested, and how to prepare{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>honestly</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>honestly</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
             By Year 5, reading questions stop asking "what happened?" and start asking "what does it mean?" Here's what the
@@ -178,7 +178,7 @@ export default function NaplanYear5Reading() {
             March.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -189,8 +189,7 @@ export default function NaplanYear5Reading() {
         <div className="container" style={{ maxWidth: 1000 }}>
           <h2 style={H2}>What Year 5 NAPLAN reading actually tests</h2>
           <p style={P}>
-            The test is online, adaptive, and runs for 50 minutes. Your child reads a series of passages, stories, factual
-            articles, and persuasive pieces, and answers questions about each one.
+            The test is online, adaptive, and runs for 50 minutes. Your child reads a series of passages (stories, factual articles and persuasive pieces) and answers questions about each one.
           </p>
           <p style={P}>Underneath, every question is testing one of three reading skills:</p>
 
@@ -281,14 +280,14 @@ export default function NaplanYear5Reading() {
           <p style={{ ...P, marginBottom: 14 }}>Teachers and tutors see the same patterns every year:</p>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              "Inference questions. The answer isn't written anywhere, it has to be worked out. Children who read fluently but literally pick the option that copies words from the text, which is usually the trap.",
+              "Inference questions. The answer isn't written anywhere. It has to be worked out. Children who read fluently but literally pick the option that copies words from the text, which is usually the trap.",
               "Vocabulary in context. \"What does 'reluctant' mean in this sentence?\" Guessing from the word alone instead of the sentence around it.",
               "Connecting across a text. Questions that need paragraph two and paragraph five held together. Children answer from whichever paragraph they read last.",
               "Author's purpose and technique. \"Why did the author include this?\" is a new kind of question at Year 5, and it catches children who've only ever been asked \"what happened?\"",
               "Rushing the passage. Skimming, then answering from memory of the skim. The wrong options are written for exactly this reader.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -311,8 +310,7 @@ export default function NaplanYear5Reading() {
               You get an honest report in plain English.
             </p>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual
-              gaps, more inference work if inference is the wall, less of what's already strong. Every question comes with a
+              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual gaps: more inference work if inference is the wall, less of what's already strong. Every question comes with a
               clear explanation of the reasoning and the trap, so a wrong answer becomes a lesson.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -332,13 +330,13 @@ export default function NaplanYear5Reading() {
           <h2 style={H2}>How parents can help at home (without drilling)</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              "Read together, then talk. The single best reading practice is conversation: \"Why do you think she did that?\" \"How do you know?\". That's inference training in disguise.",
+              "Read together, then talk. The single best reading practice is conversation: \"Why do you think she did that?\" \"How do you know?\" That's inference training in disguise.",
               "Ask for evidence. When your child answers a question about a book or show, ask \"what makes you say that?\" Pointing to evidence is exactly what NAPLAN rewards.",
               "Mix the diet. Stories build one muscle; news articles, instructions and opinion pieces build others. Year 5 tests all of them.",
               "Keep it calm. A child who knows the test is a snapshot, not a verdict, reads more carefully than an anxious one.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -412,7 +410,7 @@ export default function NaplanYear5Reading() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -442,7 +440,7 @@ export default function NaplanYear5Reading() {
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
               An honest diagnostic across all three reading skills, and a report that tells you the truth. About 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

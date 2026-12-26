@@ -30,14 +30,14 @@ export function Footer() {
                   flexShrink: 0,
                 }}
               >
-                <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 14, fontWeight: 800, color: "#7F77DD" }}>C</span>
+                <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 14, fontWeight: 800, color: "#534AB7" }}>C</span>
               </div>
               <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 15, fontWeight: 800, color: "#1A1A1A" }}>ClassUp</span>
             </div>
             <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, marginBottom: 8 }}>
               NAPLAN prep that tells you the truth.
             </p>
-            <p style={{ fontSize: 12, color: "#888", margin: 0 }}>
+            <p style={{ fontSize: 12, color: "#6B675C", margin: 0 }}>
               Built in Melbourne by Australian parents.
             </p>
             <span
@@ -114,13 +114,13 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="footer-bottom">
-          <p style={{ fontSize: 12, color: "#888", margin: 0 }}>
+          <p style={{ fontSize: 12, color: "#6B675C", margin: 0 }}>
             © {new Date().getFullYear()} DIVTAB Holdings Pty Ltd · Melbourne, Victoria, Australia
           </p>
           <div style={{ display: "flex", gap: 16, flexShrink: 0 }}>
-            <Link href="/privacy" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Privacy</Link>
-            <Link href="/holiday-terms" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Holiday Terms</Link>
-            <Link href="/contact" style={{ fontSize: 12, color: "#888", textDecoration: "none" }}>Contact</Link>
+            <Link href="/privacy" style={{ fontSize: 12, color: "#6B675C", textDecoration: "none" }}>Privacy</Link>
+            <Link href="/holiday-terms" style={{ fontSize: 12, color: "#6B675C", textDecoration: "none" }}>Holiday Terms</Link>
+            <Link href="/contact" style={{ fontSize: 12, color: "#6B675C", textDecoration: "none" }}>Contact</Link>
           </div>
         </div>
       </div>

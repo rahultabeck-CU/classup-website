@@ -145,11 +145,11 @@ export default function NaplanYear7Reading() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -170,15 +170,15 @@ export default function NaplanYear7Reading() {
             }}
           >
             Year 7 NAPLAN Reading: what's tested, and how to prepare{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>honestly</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>honestly</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
-            Year 7 reading is the first NAPLAN of high school, longer passages, denser texts, and questions that ask your child
+            Year 7 reading is the first NAPLAN of high school: longer passages, denser texts, and questions that ask your child
             to analyse, not just understand. Here's what the reading test actually measures, where students lose marks, and how to
             find your child's real gaps before March.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -263,7 +263,7 @@ export default function NaplanYear7Reading() {
           </div>
 
           <p style={P}>
-            The step up from Year 5 is analysis. It's no longer enough to understand what a text says, Year 7 asks your child to
+            The step up from Year 5 is analysis. It's no longer enough to understand what a text says. Year 7 asks your child to
             weigh how it's written and why, especially with persuasive and analytical texts.
           </p>
           <p style={P}>
@@ -290,7 +290,7 @@ export default function NaplanYear7Reading() {
               "Reading stamina. 65 minutes of dense text is tiring. Concentration slips in the back half, and accuracy slips with it.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -312,8 +312,7 @@ export default function NaplanYear7Reading() {
               three skills are solid and which are wobbly. You get an honest report in plain English.
             </p>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual
-              gaps, more evaluating work if analysing an author's craft is the wall, less of what's already strong. Every question
+              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual gaps: more evaluating work if analysing an author's craft is the wall, less of what's already strong. Every question
               comes with a clear explanation of the reasoning and the trap, so a wrong answer becomes a lesson.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -333,13 +332,13 @@ export default function NaplanYear7Reading() {
           <h2 style={H2}>How parents can help at home (without drilling)</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              "Read widely, including non-fiction. Year 7 tests persuasive and informative texts heavily, news articles, opinion pieces and reports build exactly those muscles, not just novels.",
-              "Ask \"what is the author trying to do?\" Not just what happened, why did they write it this way? That's evaluating, the skill Year 7 leans on hardest.",
+              "Read widely, including non-fiction. Year 7 tests persuasive and informative texts heavily. News articles, opinion pieces and reports build exactly those muscles, not just novels.",
+              "Ask \"what is the author trying to do?\" Not just what happened, but why they wrote it this way. That's evaluating, the skill Year 7 leans on hardest.",
               "Build stamina gently. Longer reads in one sitting help with the 65-minute test. Let your child choose material they enjoy so it doesn't feel like a chore.",
               "Keep it calm. A child adjusting to high school doesn't need test pressure on top. NAPLAN is a snapshot, not a verdict.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -413,7 +412,7 @@ export default function NaplanYear7Reading() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -443,7 +442,7 @@ export default function NaplanYear7Reading() {
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
               An honest diagnostic across all three reading skills, and a report that tells you the truth. About 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>
