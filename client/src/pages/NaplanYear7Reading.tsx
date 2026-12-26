@@ -4,6 +4,7 @@ import { PageLayout } from "@/components/PageLayout";
 import { FAQAccordion } from "@/components/ClassUpUI";
 import { DIAGNOSTIC_URL, CTA_LABEL } from "@/lib/classup";
 import { SEO } from "@/components/SEO";
+import { PracticeTestBox } from "@/components/practice/PracticeTestBox";
 
 // ============================================================
 // /naplan-year-7-reading — Year 7 NAPLAN Reading domain landing
@@ -323,6 +324,12 @@ export default function NaplanYear7Reading() {
             </p>
             <PrimaryCTA />
           </div>
+        </div>
+      </section>
+
+      <section className="cu-section" style={{ paddingTop: 0 }}>
+        <div className="container" style={{ maxWidth: 1000 }}>
+          <PracticeTestBox subject="reading" year={7} />
         </div>
       </section>
 

@@ -800,7 +800,7 @@ export default function Pricing() {
                     >
                       <path d="M2 8.5l4 4 8-9" />
                     </svg>
-                    Up to 4 practice tests a week in each subject
+                    Up to 12 practice tests a week, 4 in each subject
                   </li>
                   <li
                     style={{ padding: "4px 0 4px 26px", position: "relative" }}
@@ -842,7 +842,7 @@ export default function Pricing() {
                     >
                       <path d="M2 8.5l4 4 8-9" />
                     </svg>
-                    A result for you after each one
+                    A result after each one, with every mistake explained
                   </li>
                   <li
                     style={{ padding: "4px 0 4px 26px", position: "relative" }}
@@ -1340,6 +1340,84 @@ export default function Pricing() {
                       }}
                     >
                       Full
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      style={{
+                        background: "#FFFFFF",
+                        color: "#1A1A1A",
+                        fontWeight: "700",
+                        padding: "15px 16px",
+                        borderBottom: "1px solid #E3DFD2",
+                        textAlign: "left",
+                        verticalAlign: "top",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                      }}
+                    >
+                      Every mistake explained
+                    </th>
+                    <td
+                      style={{
+                        background: "#EEEDFE",
+                        color: "#1A1A1A",
+                        fontWeight: "700",
+                        padding: "15px 16px",
+                        borderBottom: "1px solid #E3DFD2",
+                        textAlign: "left",
+                        verticalAlign: "top",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                      }}
+                    >
+                      Yes
+                    </td>
+                    <td
+                      style={{
+                        background: "#FFFFFF",
+                        color: "#1A1A1A",
+                        fontWeight: "700",
+                        padding: "15px 16px",
+                        borderBottom: "1px solid #E3DFD2",
+                        textAlign: "left",
+                        verticalAlign: "top",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                      }}
+                    >
+                      Yes
+                    </td>
+                    <td
+                      style={{
+                        background: "#FFFFFF",
+                        color: "#1A1A1A",
+                        fontWeight: "700",
+                        padding: "15px 16px",
+                        borderBottom: "1px solid #E3DFD2",
+                        textAlign: "left",
+                        verticalAlign: "top",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                      }}
+                    >
+                      Yes
+                    </td>
+                    <td
+                      style={{
+                        background: "#FFFFFF",
+                        color: "#1A1A1A",
+                        fontWeight: "700",
+                        padding: "15px 16px",
+                        borderBottom: "1px solid #E3DFD2",
+                        textAlign: "left",
+                        verticalAlign: "top",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                      }}
+                    >
+                      Yes
                     </td>
                   </tr>
                   <tr>
