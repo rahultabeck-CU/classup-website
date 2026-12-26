@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { InPostCTA, Breadcrumb } from "@/components/ClassUpUI";
+import { PracticeTestBox } from "@/components/practice/PracticeTestBox";
 import { DIAGNOSTIC_URL, CTA_LABEL } from "@/lib/classup";
 import { BLOG_POSTS } from "./Blog";
 import { SEO } from "@/components/SEO";
@@ -586,7 +587,7 @@ export function BlogPostNaplan2027Dates() {
           March. For year-level context, see our <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN</Link> and{" "}
           <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN</Link> guides.
         </p>
-        <InPostCTA />
+        <PracticeTestBox />
 
         <h2>Frequently asked questions</h2>
         {BLOG_NAPLAN_2027_FAQ.map((item) => (
@@ -813,7 +814,7 @@ export function BlogPostFreeNaplanPractice() {
           No score promises, no green-tick theatre. If your child is struggling with something, the report says so, which is the
           whole point of it.
         </p>
-        <InPostCTA />
+        <PracticeTestBox />
 
         <h2>Frequently asked questions</h2>
         {BLOG_FREE_PRACTICE_FAQ.map((item) => (
@@ -1663,7 +1664,7 @@ export function BlogPostNaplanAdaptive() {
           ClassUp's free diagnostic is not NAPLAN and doesn't try to copy its scoring. It's a way to find where your child's skills
           are strong and where they wobble, so any practice you do goes to the right place.
         </p>
-        <InPostCTA />
+        <PracticeTestBox />
 
         <h2>Frequently asked questions</h2>
         {BLOG_ADAPTIVE_FAQ.map((item) => (
@@ -1801,7 +1802,7 @@ export function BlogPostNaplanResultsTiming() {
           For the official free resources, see{" "}
           <Link href="/blog/free-naplan-practice" style={BLOG_LINK}>our guide to free NAPLAN practice</Link>.
         </p>
-        <InPostCTA />
+        <PracticeTestBox />
 
         <h2>Frequently asked questions</h2>
         {BLOG_RESULTS_TIMING_FAQ.map((item) => (
@@ -2256,7 +2257,7 @@ export function BlogPostNaplanTestDay() {
           ACARA says students aren't expected to study for NAPLAN, and does not recommend excessive preparation. Our{" "}
           <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>guide to preparing for NAPLAN</Link> keeps it low-key.
         </p>
-        <InPostCTA />
+        <PracticeTestBox />
 
         <h2>Frequently asked questions</h2>
         {BLOG_TESTDAY_FAQ.map((item) => (
@@ -2397,7 +2398,7 @@ export function BlogPostNaplanSpelling() {
             <Link href="/naplan-year-7-language-conventions" style={BLOG_LINK}>Year 7</Link> language conventions.
           </li>
         </ul>
-        <InPostCTA />
+        <PracticeTestBox subject="conventions" />
 
         <h2>Frequently asked questions</h2>
         {BLOG_SPELLING_FAQ.map((item) => (
@@ -2676,7 +2677,7 @@ export function BlogPostNaplanY5vY7() {
           Year guides: <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN</Link> and{" "}
           <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN</Link>.
         </p>
-        <InPostCTA />
+        <PracticeTestBox />
 
         <h2>Frequently asked questions</h2>
         {BLOG_Y5Y7_FAQ.map((item) => (
@@ -2816,7 +2817,7 @@ export function BlogPostNaplanReading() {
             <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>our honest guide to preparing</Link>.
           </li>
         </ul>
-        <InPostCTA />
+        <PracticeTestBox subject="reading" />
 
         <h2>Frequently asked questions</h2>
         {BLOG_READING_FAQ.map((item) => (
@@ -2964,7 +2965,7 @@ export function BlogPostNaplanNumeracy() {
             <Link href="/how-to-prepare-for-naplan" style={BLOG_LINK}>our honest guide to preparing</Link>.
           </li>
         </ul>
-        <InPostCTA />
+        <PracticeTestBox subject="numeracy" />
 
         <h2>Frequently asked questions</h2>
         {BLOG_NUMERACY_FAQ.map((item) => (

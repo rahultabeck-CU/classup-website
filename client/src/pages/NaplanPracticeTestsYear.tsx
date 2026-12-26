@@ -1,337 +1,363 @@
 import React from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
-import { FAQAccordion } from "@/components/ClassUpUI";
-import { DIAGNOSTIC_URL, CTA_LABEL } from "@/lib/classup";
 import { SEO } from "@/components/SEO";
+import {
+  FREE_TEST_URL,
+  FaqItem,
+  FaqList,
+  SampleResult,
+  WaysToGetTests,
+  faqSchema,
+} from "@/components/practice/PracticeTestParts";
+import { TryQuestion } from "@/components/practice/TryQuestion";
+import { tidy } from "@/lib/tidyText";
 
-// /naplan-year-5-practice-tests and /naplan-year-7-practice-tests
-// Facts sourced from nap.edu.au (public demonstration site, tailored tests, key dates) and ACARA past papers page,
-// checked 12 December 2026. No question counts or timings are stated because they were not verified.
+// /naplan-year-5-practice-tests and /naplan-year-7-practice-tests: ClassUp's tests for one year first,
+// then the free official options. Test shapes match lib/mock/blueprint.ts in the app and
+// /naplan-practice-tests. Facts about NAPLAN are from nap.edu.au and ACARA, checked 12 December 2026.
 
 const DEMO_URL = "https://www.nap.edu.au/naplan/public-demonstration-site";
 const PAST_PAPERS_URL = "https://www.acara.edu.au/assessment/naplan/naplan-2012-2016-test-papers";
 const DATES_URL = "https://nap.edu.au/naplan/key-dates";
 
-const H2: React.CSSProperties = {
-  fontFamily: "'Plus Jakarta Sans', sans-serif",
-  fontSize: "clamp(26px, 3.6vw, 40px)",
-  fontWeight: 800,
-  color: "#1A1A1A",
-  lineHeight: 1.2,
-  marginBottom: 16,
-  maxWidth: 760,
-};
-const P: React.CSSProperties = { fontSize: 17, color: "#444", lineHeight: 1.75, maxWidth: 720, marginBottom: 18 };
-const LINK: React.CSSProperties = { color: "#534AB7", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 };
-const TH: React.CSSProperties = { textAlign: "left", padding: "14px 18px", color: "#534AB7", borderBottom: "2px solid #7F77DD" };
-const TD: React.CSSProperties = { padding: "14px 18px", color: "#444", borderBottom: "1px solid #E8E4D8", verticalAlign: "top" };
+const WRAP: React.CSSProperties = { maxWidth: "1140px", margin: "0 auto" };
+const PAD: React.CSSProperties = { padding: "clamp(40px, 6cqi, 84px) clamp(20px, 5cqi, 70px)" };
+const LEAD: React.CSSProperties = { margin: "0 0 34px", fontSize: "18px", color: "#444444", maxWidth: "38em" };
+const LINK: React.CSSProperties = { color: "#534AB7", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 };
 
+type Test = { name: string; img: string; alt: string; full: string; short: string; note: string };
 
 type Cfg = {
   year: 5 | 7;
   path: string;
   title: string;
   description: string;
-  h1: string;
-  lead: string;
-  yearFacts: { what: string; detail: string }[];
-  faq: { question: string; answer: string }[];
-  otherYear: { label: string; href: string };
-  hub: { label: string; href: string };
+  tests: Test[];
+  calculator: FaqItem;
+  resultNote: string;
+  other: 5 | 7;
 };
 
-const COMMON_FAQ_Q = (y: number) => ({
-  free: {
-    question: `Is there free Year ${y} NAPLAN practice?`,
-    answer:
-      "Yes. The NAP public demonstration site lets your child try the real online test interface for free, and ACARA publishes its 2012 to 2016 past papers with answers. The past papers are paper-based and pre-date the current online, tailored test, so they suit content review more than a test-day simulation.",
-  },
-  study: {
-    question: `Do Year ${y} students need to study for NAPLAN?`,
-    answer:
-      "ACARA says students are not expected to study for NAPLAN. A calm look at the demonstration site and a check for genuine skill gaps are plenty.",
-  },
-  when: {
-    question: "When is NAPLAN 2027?",
-    answer: "The 2027 test window is 10 to 22 March. Your school chooses the exact days within that window and will share its timetable.",
-  },
-});
+const conventions: Test = {
+  name: "Language Conventions",
+  img: "/images/practice-tests/spelling-phone.webp",
+  alt: "A ClassUp spelling question: play the word, then type it",
+  full: "52 questions, 45 minutes",
+  short: "26 questions, 23 minutes",
+  note: "Starts with 16 words your child hears and types. Then spelling mistakes, grammar and punctuation.",
+};
 
 const CONFIGS: Record<5 | 7, Cfg> = {
   5: {
     year: 5,
     path: "/naplan-year-5-practice-tests",
-    title: "Year 5 NAPLAN Practice Tests: Free Official Options and What to Look For | ClassUp",
+    title: "Year 5 NAPLAN Practice Tests: First Full Test Free | ClassUp",
     description:
-      "Year 5 NAPLAN practice tests: the free official options (demonstration site and ACARA past papers), what each is good for, and how to check any practice test is worth your child's time.",
-    h1: "Year 5 NAPLAN practice tests: what's free, what's useful",
-    lead:
-      "There are two genuinely free official options for Year 5, and a lot of material that looks like practice but isn't much help. Here is what each one is good for, and what to ask of any practice test before your child spends time on it.",
-    yearFacts: [
-      { what: "Format", detail: "Online and tailored (adaptive): the questions adjust to how your child is answering." },
-      { what: "Numeracy tools", detail: "Year 5 numeracy has no calculator." },
-      { what: "Test areas", detail: "Reading, writing, conventions of language (spelling, grammar, punctuation) and numeracy." },
-      { what: "2027 window", detail: "10 to 22 March. The school chooses the days." },
-    ],
-    faq: [
-      COMMON_FAQ_Q(5).free,
-      COMMON_FAQ_Q(5).study,
+      "Timed Year 5 NAPLAN-style practice tests online in numeracy, reading and language conventions. First full test free, with every mistake explained. Then $29 once.",
+    tests: [
       {
-        question: "Is a calculator allowed in Year 5 NAPLAN numeracy?",
-        answer: "No. Year 5 numeracy has no calculator.",
+        name: "Numeracy",
+        img: "/images/practice-tests/numeracy-phone.webp",
+        alt: "A ClassUp Year 5 numeracy question with a clock and four answers",
+        full: "42 questions, 50 minutes",
+        short: "21 questions, 25 minutes",
+        note: "Multiple choice and typed answers. No calculator, the same as NAPLAN in Year 5.",
       },
-      COMMON_FAQ_Q(5).when,
       {
-        question: "Does ClassUp have Year 5 practice tests?",
-        answer:
-          "Yes. ClassUp has its own timed Year 5 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. Families in the free holiday program get 1 a week in each subject, and every other child's first full test is free. There is no writing test yet.",
+        name: "Reading",
+        img: "/images/practice-tests/reading-phone-top.webp",
+        alt: "A ClassUp reading test with a story to read and a clock",
+        full: "Up to 39 questions, 50 minutes",
+        short: "Up to 20 questions, 25 minutes",
+        note: "Stories, articles, poems and arguments, with the text beside the questions on a laptop or iPad.",
       },
+      conventions,
     ],
-    otherYear: { label: "Year 7 NAPLAN practice tests", href: "/naplan-year-7-practice-tests" },
-    hub: { label: "Year 5 NAPLAN guide", href: "/naplan-year-5" },
+    calculator: {
+      q: "Is a calculator allowed in Year 5 NAPLAN numeracy?",
+      a: "No. Year 5 numeracy has no calculator, and neither do our Year 5 tests.",
+    },
+    resultNote: "Sample result from a Year 5 reading test.",
+    other: 7,
   },
   7: {
     year: 7,
     path: "/naplan-year-7-practice-tests",
-    title: "Year 7 NAPLAN Practice Tests: Free Official Options and What to Look For | ClassUp",
+    title: "Year 7 NAPLAN Practice Tests: First Full Test Free | ClassUp",
     description:
-      "Year 7 NAPLAN practice tests: the free official options (demonstration site and ACARA past papers), the non-calculator then calculator numeracy sections, and how to judge any practice test.",
-    h1: "Year 7 NAPLAN practice tests: what's free, what's useful",
-    lead:
-      "Year 7 families often start in a new school and feel the pressure a little more. The free official options are the same as for other years, and there is one Year 7 detail worth knowing about the numeracy test. Here is what to use, and how to judge anything else.",
-    yearFacts: [
-      { what: "Format", detail: "Online and tailored (adaptive): the questions adjust to how your child is answering." },
+      "Timed Year 7 NAPLAN-style practice tests online in numeracy, reading and language conventions. First full test free, with every mistake explained. Then $29 once.",
+    tests: [
       {
-        what: "Numeracy tools",
-        detail: "Year 7 numeracy has two sections: non-calculator first, then an on-screen calculator becomes available.",
+        name: "Numeracy",
+        img: "/images/practice-tests/calculator-phone.webp",
+        alt: "A ClassUp Year 7 numeracy question with the on-screen calculator open",
+        full: "48 questions, 65 minutes",
+        short: "24 questions, 33 minutes",
+        note: "The first 8 questions are done without a calculator. Then one appears on screen.",
       },
-      { what: "Test areas", detail: "Reading, writing, conventions of language (spelling, grammar, punctuation) and numeracy." },
-      { what: "2027 window", detail: "10 to 22 March. The school chooses the days." },
+      {
+        name: "Reading",
+        img: "/images/practice-tests/reading-phone-top.webp",
+        alt: "A ClassUp reading test with a story to read and a clock",
+        full: "Up to 48 questions, 65 minutes",
+        short: "Up to 24 questions, 33 minutes",
+        note: "Stories, articles, poems and arguments, with the text beside the questions on a laptop or iPad.",
+      },
+      conventions,
     ],
-    faq: [
-      COMMON_FAQ_Q(7).free,
-      COMMON_FAQ_Q(7).study,
-      {
-        question: "Is a calculator allowed in Year 7 NAPLAN numeracy?",
-        answer:
-          "Partly. Year 7 numeracy has a non-calculator section and a calculator section. The online calculator becomes available after the non-calculator section is finished.",
-      },
-      COMMON_FAQ_Q(7).when,
-      {
-        question: "Does ClassUp have Year 7 practice tests?",
-        answer:
-          "Yes. ClassUp has its own timed Year 7 practice tests in numeracy, reading and language conventions. They are not official NAPLAN tests and they don't adjust as your child answers. Families in the free holiday program get 1 a week in each subject, and every other child's first full test is free. There is no writing test yet.",
-      },
-    ],
-    otherYear: { label: "Year 5 NAPLAN practice tests", href: "/naplan-year-5-practice-tests" },
-    hub: { label: "Year 7 NAPLAN guide", href: "/naplan-year-7" },
+    calculator: {
+      q: "Is a calculator allowed in Year 7 NAPLAN numeracy?",
+      a: "Partly. Year 7 numeracy starts with a section done without a calculator. An online calculator is available after that. Our Year 7 tests work the same way.",
+    },
+    resultNote: "Sample result from a Year 5 reading test. Year 7 results look the same.",
+    other: 5,
   },
 };
 
-const OPTIONS: { name: string; link: string; good: string; limit: string }[] = [
+const faqFor = (c: Cfg): FaqItem[] => [
   {
-    name: "NAP public demonstration site",
-    link: DEMO_URL,
-    good: "The real online interface and question types, free, no login. Best for familiarity with the screen and the tools.",
-    limit: "It doesn't mark your child or tell you where the gaps are. It is a walk-through, not an assessment.",
+    q: `Is there a free Year ${c.year} NAPLAN practice test?`,
+    a: `Yes. Your child's first full ClassUp test is free, in the subject they choose, with no card. The official free options are the public demonstration site at nap.edu.au and ACARA's 2012 to 2016 past papers.`,
   },
   {
-    name: "ACARA 2012 to 2016 past papers",
-    link: PAST_PAPERS_URL,
-    good: "Full tests with answers, free to download. Useful for reviewing content and spotting weak areas.",
-    limit: "Paper-based and older than the current tailored online test. ACARA doesn't release later tests.",
+    q: "What does the $29 Practice Test Pass include?",
+    a: "Up to 12 practice tests a week, 4 in each subject, for one child until 22 March 2027. You get a result after each test, with every mistake explained. It is paid once and does not renew. It is opening soon: email rahul@classup.com.au if you want it now.",
+  },
+  {
+    q: "Can we get a refund?",
+    a: "Yes. Ask within 30 days of buying the pass, and before NAPLAN starts on 10 March 2027, and we refund the $29.",
+  },
+  c.calculator,
+  {
+    q: `Do Year ${c.year} students need to study for NAPLAN?`,
+    a: "ACARA says students are not expected to study for NAPLAN. A practice test makes the clock and the screen familiar, and shows you what to work on. One calm test at a time is plenty.",
+  },
+  {
+    q: "When is NAPLAN 2027?",
+    a: "From 10 to 22 March 2027. Your school chooses the days and will share its timetable.",
   },
 ];
 
-const CHECKS = [
-  "Does every question explain the method, and why the wrong options are wrong?",
-  "Does it show which skills are weak, rather than only a score?",
-  "Is it pitched at your child's year level?",
-  "What does it ask for in return: an email, or a card number?",
-  "Does it promise a score or level? An honest provider can't.",
+const checksFor = (c: Cfg): [string, string][] => [
+  [
+    "Does it explain every mistake?",
+    "Yes. You see your child's answer, the right one, how to work it out and where children often slip.",
+  ],
+  [
+    "Does it show which skills need work, not only a score?",
+    "Yes. Each result names up to three skills to work on next.",
+  ],
+  [`Is it made for Year ${c.year}?`, `Yes. The questions are matched to Year ${c.year} in the Australian Curriculum.`],
+  [
+    "What does it ask for before you can start?",
+    "Your email, and your child's first name or nickname and year. No card for the free test.",
+  ],
+  ["Does it promise a better NAPLAN result?", "No, and we would be wary of anyone who does."],
+  [
+    "Is it just like the real test?",
+    "Not fully. Ours are timed and set out for the screen, but the questions don't adjust to your child's answers, there are no pictures or diagrams, and there is no writing test yet.",
+  ],
 ];
 
-function makeSchema(c: Cfg) {
+function schemaFor(c: Cfg) {
   return [
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.classup.com.au/" },
-        { "@type": "ListItem", position: 2, name: "NAPLAN", item: "https://www.classup.com.au/naplan" },
-        { "@type": "ListItem", position: 3, name: c.h1, item: `https://www.classup.com.au${c.path}` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "NAPLAN practice tests",
+          item: "https://www.classup.com.au/naplan-practice-tests",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: `Year ${c.year} NAPLAN practice tests`,
+          item: `https://www.classup.com.au${c.path}`,
+        },
       ],
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: c.faq.map((q) => ({
-        "@type": "Question",
-        name: q.question,
-        acceptedAnswer: { "@type": "Answer", text: q.answer },
-      })),
-    },
+    faqSchema(faqFor(c)),
   ];
 }
 
-function PracticeTestsPage({ c }: { c: Cfg }) {
-  return (
-    <PageLayout>
-      <SEO title={c.title} description={c.description} canonicalPath={c.path} schemaMarkup={makeSchema(c)} />
-
-      <section style={{ background: "linear-gradient(135deg, #F5F2EC 0%, #EEEDFE 100%)", padding: "64px 0 56px" }}>
-        <div className="container" style={{ maxWidth: 1000 }}>
-          <div className="cu-eyebrow mb-4">YEAR {c.year} NAPLAN</div>
-          <h1
-            style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: "clamp(34px, 5vw, 54px)",
-              fontWeight: 800,
-              color: "#1A1A1A",
-              lineHeight: 1.1,
-              marginBottom: 20,
-              maxWidth: 840,
-            }}
-          >
-            {c.h1}
-          </h1>
-          <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 12 }}>{c.lead}</p>
-          <p style={{ fontSize: 14, color: "#6B675C", marginBottom: 24 }}>Checked against the official pages on 12 December 2026.</p>
-          <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
-            {CTA_LABEL} &#8594;
-          </a>
-        </div>
-      </section>
-
-      <section className="cu-section">
-        <div className="container" style={{ maxWidth: 1000 }}>
-          <h2 style={H2}>Year {c.year} NAPLAN at a glance</h2>
-          <div style={{ overflowX: "auto", margin: "0 0 24px", maxWidth: 860 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, lineHeight: 1.6, background: "#FFF", border: "1px solid #E8E4D8" }}>
-              <thead>
-                <tr style={{ background: "#EEEDFE" }}>
-                  <th scope="col" style={{ ...TH, width: "30%" }}>Topic</th>
-                  <th scope="col" style={TH}>Year {c.year}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.yearFacts.map((row) => (
-                  <tr key={row.what}>
-                    <td style={{ ...TD, fontWeight: 700, color: "#1A1A1A" }}>{row.what}</td>
-                    <td style={TD}>{row.detail}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+function YearPage({ c }: { c: Cfg }) {
+  const guide = `/naplan-year-${c.year}`;
+  return tidy(
+    <PageLayout showStickyCTA={false} cta={{ href: FREE_TEST_URL, label: "Take a free test" }}>
+      <SEO title={c.title} description={c.description} canonicalPath={c.path} schemaMarkup={schemaFor(c)} />
+      <div className="pt-page">
+        <section style={{ padding: "clamp(28px, 4.4cqi, 64px) clamp(20px, 5cqi, 70px) clamp(44px, 6cqi, 84px)" }}>
+          <div className="py-hero">
+            <div>
+              <h1>
+                Year {c.year} NAPLAN practice tests. <em>First full test free.</em>
+              </h1>
+              <p style={{ margin: "20px 0 26px", fontSize: "19px", color: "#444444", maxWidth: "31em" }}>
+                NAPLAN starts on 10 March. Your child sits a timed test at home, and you see where they stand as soon as
+                they hand it in.
+              </p>
+              <a href={FREE_TEST_URL} className="py-btn">
+                Take a free test
+              </a>
+              <p style={{ margin: "16px 0 0", fontSize: "15px", color: "#555555", maxWidth: "34em" }}>
+                No card. After that, the $29 pass (opening soon) gives up to 12 tests a week until 22 March 2027. Refund
+                if you ask within 30 days and before 10 March.
+              </p>
+            </div>
+            <TryQuestion year={c.year} />
           </div>
-          <p style={P}>
-            For how the tailored test works, see our guide to{" "}
-            <Link href="/blog/how-naplan-online-adaptive-testing-works" style={LINK}>NAPLAN online adaptive testing</Link>.
-          </p>
-        </div>
-      </section>
+        </section>
 
-      <section className="cu-section" style={{ paddingTop: 0 }}>
-        <div className="container" style={{ maxWidth: 1000 }}>
-          <h2 style={H2}>The two free official options</h2>
-          <div style={{ overflowX: "auto", margin: "0 0 24px", maxWidth: 860 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, lineHeight: 1.6, background: "#FFF", border: "1px solid #E8E4D8" }}>
-              <thead>
-                <tr style={{ background: "#EEEDFE" }}>
-                  <th scope="col" style={{ ...TH, width: "26%" }}>Resource</th>
-                  <th scope="col" style={TH}>Good for</th>
-                  <th scope="col" style={TH}>Limit</th>
-                </tr>
-              </thead>
-              <tbody>
-                {OPTIONS.map((o) => (
-                  <tr key={o.name}>
-                    <td style={{ ...TD, fontWeight: 700, color: "#1A1A1A" }}>
-                      <a href={o.link} style={LINK} target="_blank" rel="noopener noreferrer">{o.name}</a>
-                    </td>
-                    <td style={TD}>{o.good}</td>
-                    <td style={TD}>{o.limit}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p style={P}>
-            ACARA says students are not expected to study for NAPLAN, so treat practice as familiarity and gap-finding, not cramming.
-            More in our guide to{" "}
-            <Link href="/how-to-prepare-for-naplan" style={LINK}>how to prepare for NAPLAN, honestly</Link> and our{" "}
-            <Link href="/blog/free-naplan-practice" style={LINK}>free NAPLAN practice guide</Link>.
-          </p>
-        </div>
-      </section>
-
-      <section className="cu-section" style={{ paddingTop: 0 }}>
-        <div className="container" style={{ maxWidth: 1000 }}>
-          <h2 style={H2}>Five checks for any other practice test</h2>
-          <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
-            {CHECKS.map((item) => (
-              <li key={item} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
-                <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="cu-section" style={{ paddingTop: 0 }}>
-        <div className="container" style={{ maxWidth: 1000 }}>
-          <div style={{ background: "#F5F2EC", border: "1px solid #E8E4D8", borderRadius: 20, padding: "40px 44px", maxWidth: 860 }}>
-            <h2 style={{ ...H2, marginBottom: 16 }}>Where ClassUp fits</h2>
-            <p style={{ ...P, marginBottom: 16 }}>
-              ClassUp's free diagnostic is for the "find the real gaps" step. It covers Year {c.year} numeracy, reading and language
-              conventions and gives you a plain-English report of strengths and gaps. It is not an official NAPLAN test and
-              doesn't copy the real tailored test. It doesn't cover writing yet, and we don't promise scores or levels.
+        <section style={{ ...PAD, background: "#FFFFFF" }}>
+          <div style={WRAP}>
+            <h2 className="py-h2">What's in a Year {c.year} test</h2>
+            <p style={LEAD}>
+              Three subjects. Sit a full test for the whole experience, or a short one on a busy night. Pause any time.
             </p>
-            <p style={{ ...P, marginBottom: 24 }}>
-              See the <Link href={c.hub.href} style={LINK}>{c.hub.label}</Link>, the{" "}
-              <Link href={c.otherYear.href} style={LINK}>{c.otherYear.label}</Link>, or the{" "}
-              <a href={DATES_URL} style={LINK} rel="noopener">official key dates</a>.
-            </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
-              {CTA_LABEL} &#8594;
-            </a>
-            <Link href="/naplan-practice-tests" style={{ display: "block", margin: "28px 0 0", maxWidth: 620 }}>
-              <img
-                src="/images/practice-tests/reading-laptop.webp"
-                width={1600}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                alt="ClassUp Reading practice test screen with a clock, a story and a question beside it"
-                style={{ display: "block", width: "100%", height: "auto", borderRadius: 14, border: "1px solid #D9D4C5" }}
-              />
-            </Link>
-            <p style={{ ...P, margin: "16px 0 0" }}>
-              Want your child to try the clock? See{" "}
-              <Link href="/naplan-practice-tests" style={LINK}>what a ClassUp practice test looks like</Link>.
+            <div className="py-tests">
+              {c.tests.map(t => (
+                <article key={t.name} className="py-test">
+                  <img src={t.img} alt={t.alt} width={560} height={919} loading="lazy" decoding="async" />
+                  <div>
+                    <h3 style={{ margin: "0 0 6px", fontSize: "21px", fontWeight: 800 }}>{t.name}</h3>
+                    <p style={{ margin: 0, fontWeight: 700 }}>{t.full}</p>
+                    <p style={{ margin: "2px 0 12px", color: "#555555", fontSize: "15px" }}>Short test: {t.short}</p>
+                    <p style={{ margin: 0, color: "#333333" }}>{t.note}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p style={{ margin: "22px 0 0", fontSize: "15px", color: "#555555" }}>
+              ClassUp's own test screens, with sample questions. Best on a laptop or iPad.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="cu-section" style={{ paddingTop: 0 }}>
-        <div className="container" style={{ maxWidth: 860 }}>
-          <h2 style={H2}>Frequently asked questions</h2>
-          <div style={{ marginTop: 24 }}>
-            <FAQAccordion items={c.faq} defaultOpenIndexes={[0]} />
+        <section style={PAD}>
+          <div style={WRAP} className="py-result">
+            <div>
+              <h2 className="py-h2">Then you see where they stand.</h2>
+              <p style={{ margin: "0 0 16px", fontSize: "18px", color: "#444444" }}>
+                Where they were strong, where marks slipped away, how they used the time, and what to work on next. On
+                your screen straight away, and in your inbox.
+              </p>
+              <p style={{ margin: "0 0 26px", fontSize: "18px", color: "#444444" }}>
+                Your child never sees a level. They see what they got right and what to practise. The level is for you.
+              </p>
+              <a href={FREE_TEST_URL} className="py-btn">
+                Take a free test
+              </a>
+            </div>
+            <div>
+              <SampleResult />
+              <p style={{ margin: "14px 4px 0", fontSize: "14px", color: "#555555" }}>{c.resultNote}</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section style={{ ...PAD, background: "#ECE8DC" }}>
+          <div style={WRAP}>
+            <h2 className="py-h2" style={{ marginBottom: "28px" }}>
+              Start free. Pay once if you want more.
+            </h2>
+            <WaysToGetTests />
+          </div>
+        </section>
+
+        <section style={PAD}>
+          <div style={{ ...WRAP, maxWidth: "980px" }}>
+            <h2 className="py-h2">Six questions to ask of any practice test</h2>
+            <p style={LEAD}>Ask them of ours too. Here are our answers.</p>
+            <dl className="py-checks">
+              {checksFor(c).map(([q, a]) => (
+                <div key={q}>
+                  <dt>{q}</dt>
+                  <dd>{a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section style={{ ...PAD, background: "#FFFFFF" }}>
+          <div style={{ ...WRAP, maxWidth: "980px" }}>
+            <h2 className="py-h2">The free official options</h2>
+            <p style={LEAD}>Both are worth using, and they do different jobs.</p>
+            <dl className="py-checks">
+              <div>
+                <dt>
+                  <a href={DEMO_URL} style={LINK} target="_blank" rel="noopener noreferrer">
+                    NAPLAN public demonstration site
+                  </a>
+                </dt>
+                <dd>
+                  The real online screen and question types, free, with no login. It doesn't mark your child or show you
+                  the gaps. See{" "}
+                  <Link href="/naplan-practice-test-demonstration-site" style={LINK}>
+                    our guide to using it
+                  </Link>
+                  .
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <a href={PAST_PAPERS_URL} style={LINK} target="_blank" rel="noopener noreferrer">
+                    ACARA past papers, 2012 to 2016
+                  </a>
+                </dt>
+                <dd>
+                  Full tests with answers, free to download. They are on paper and older than today's online test, which
+                  adjusts to your child's answers. ACARA hasn't released later tests.
+                </dd>
+              </div>
+            </dl>
+            <p style={{ margin: "26px 0 0", color: "#333333" }}>
+              More for Year {c.year} families:{" "}
+              <Link href={guide} style={LINK}>
+                Year {c.year} NAPLAN guide
+              </Link>
+              ,{" "}
+              <Link href="/how-to-prepare-for-naplan" style={LINK}>
+                how to prepare
+              </Link>
+              ,{" "}
+              <a href={DATES_URL} style={LINK} rel="noopener">
+                official dates
+              </a>{" "}
+              and{" "}
+              <Link href={`/naplan-year-${c.other}-practice-tests`} style={LINK}>
+                Year {c.other} practice tests
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section style={PAD}>
+          <div style={{ ...WRAP, maxWidth: "860px" }}>
+            <h2 className="py-h2" style={{ marginBottom: "24px" }}>
+              Questions parents ask
+            </h2>
+            <FaqList items={faqFor(c)} />
+            <p style={{ margin: "26px 0 0", fontSize: "15px", color: "#555555" }}>
+              ClassUp's tests are our own. They are not official NAPLAN tests, and ClassUp is not affiliated with ACARA.
+            </p>
+          </div>
+        </section>
+      </div>
     </PageLayout>
-  );
+  ) as React.ReactElement;
 }
 
 export function NaplanYear5PracticeTests() {
-  return <PracticeTestsPage c={CONFIGS[5]} />;
+  return <YearPage c={CONFIGS[5]} />;
 }
 
 export function NaplanYear7PracticeTests() {
-  return <PracticeTestsPage c={CONFIGS[7]} />;
+  return <YearPage c={CONFIGS[7]} />;
 }
