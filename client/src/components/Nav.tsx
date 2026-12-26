@@ -74,9 +74,12 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
 // ============================================================
 // TOP NAV
 // ============================================================
+// Order set by Rahul, 26 Dec 2026: the coach and the practice tests sit between NAPLAN and Pricing.
 const NAV_LINKS = [
   { label: "How it works", href: "/how-it-works" },
   { label: "NAPLAN", href: "/naplan" },
+  { label: "Try the coach", href: "/try-the-coach", spotlight: true },
+  { label: "Practice tests", href: "/naplan-practice-tests", spotlight: true },
   { label: "Pricing", href: "/pricing" },
 ];
 
@@ -146,9 +149,10 @@ export function TopNav({ cta }: { cta?: PageCta }) {
           </Link>
 
           {/* Desktop nav links — hidden on mobile via CSS */}
-          <SpotlightLinks />
           <div className="nav-desktop-links">
-            {NAV_LINKS.map(link => (
+            {NAV_LINKS.map(link => link.spotlight ? (
+              link.href === "/try-the-coach" && <SpotlightLinks key={link.href} />
+            ) : (
               <Link
                 key={link.href}
                 href={link.href}
@@ -280,7 +284,6 @@ export function TopNav({ cta }: { cta?: PageCta }) {
                 ×
               </button>
             </div>
-            <SpotlightCards always />
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {NAV_LINKS.map(link => (
                 <Link

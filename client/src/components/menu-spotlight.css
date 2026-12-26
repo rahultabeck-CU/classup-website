@@ -1,10 +1,8 @@
 .ms-links {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-.ms-item {
-  position: relative;
+  gap: 8px;
+  margin: 0 7px;
 }
 .ms-pill,
 .ms-card {
@@ -14,13 +12,15 @@
   text-decoration: none;
   color: #1a1a1a;
   border-radius: 999px;
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
+  transition: background 0.15s ease;
 }
 .ms-pill {
-  padding: 6px 18px 6px 7px;
-  min-height: 50px;
+  gap: 8px;
+  padding: 5px 15px 5px 6px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .ms-coach {
   background: #e6e3fc;
@@ -30,10 +30,16 @@
   background: #ffedc2;
   box-shadow: inset 0 0 0 1.5px #f5cf78;
 }
-.ms-pill:hover,
-.ms-pill:focus-visible,
-.ms-item:focus-within .ms-pill {
-  transform: translateY(-1px);
+.ms-coach:hover {
+  background: #dad5fa;
+}
+.ms-tests:hover {
+  background: #ffe3a3;
+}
+.ms-pill .ms-faces img,
+.ms-pill .ms-clock {
+  width: 30px;
+  height: 30px;
 }
 .ms-pill:focus-visible,
 .ms-card:focus-visible {
@@ -76,29 +82,6 @@
 .ms-faces img + img {
   margin-left: -11px;
 }
-.ms-faces::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #7f77dd;
-  opacity: 0;
-  animation: ms-voice 1.7s ease-out 1.2s 3;
-}
-@keyframes ms-voice {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(1.65);
-    opacity: 0;
-  }
-}
-
 .ms-clock {
   width: 36px;
   height: 36px;
@@ -132,156 +115,8 @@
   stroke-linejoin: round;
 }
 
-.ms-panel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 348px;
-  margin-top: 12px;
-  padding: 18px;
-  z-index: 80;
-  background: #fff;
-  border-radius: 24px;
-  border: 1px solid #ddd8ca;
-  box-shadow: 0 24px 60px rgba(40, 32, 100, 0.2);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease,
-    visibility 0.18s;
-}
-.ms-panel::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -14px;
-  height: 14px;
-}
-.ms-item:hover .ms-panel,
-.ms-item:focus-within .ms-panel {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-.ms-panel-art {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.ms-panel-art img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 16px;
-}
-.ms-panel-h {
-  margin: 14px 0 0;
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: #1a1a1a;
-  text-wrap: balance;
-}
-.ms-panel-p {
-  margin: 10px 0 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #444;
-  text-wrap: pretty;
-}
-.ms-chat {
-  display: grid;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.4;
-}
-.ms-chat span {
-  padding: 9px 13px;
-  border-radius: 16px;
-  max-width: 88%;
-  text-wrap: pretty;
-}
-.ms-you {
-  justify-self: end;
-  background: #1a1a1a;
-  color: #fff;
-  border-bottom-right-radius: 4px !important;
-}
-.ms-luna {
-  background: #e6e3fc;
-  color: #2b2468;
-  border-bottom-left-radius: 4px !important;
-}
-.ms-panel-links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 16px;
-}
-.ms-go {
-  background: #1a1a1a;
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 700;
-  padding: 13px 20px;
-  border-radius: 999px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ms-more {
-  color: #463d9f;
-  font-size: 14.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.ms-ticket {
-  display: grid;
-  gap: 12px;
-  background: #ffedc2;
-  border-radius: 16px;
-  padding: 14px 16px 16px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: #1a1a1a;
-}
-.ms-ticket-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.ms-ticket-a {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.ms-ticket-a i {
-  font-style: normal;
-  font-weight: 700;
-  background: #fff;
-  border-radius: 10px;
-  padding: 9px 14px;
-  box-shadow: inset 0 0 0 1.5px #ecd59c;
-}
-.ms-ticket-a .on {
-  box-shadow: inset 0 0 0 2px #e08a0b;
-}
-
 .ms-cards {
   display: none;
-}
-.ms-cards-menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
 }
 @media (max-width: 1099px) {
   .ms-links {
@@ -312,12 +147,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ms-faces::before,
   .ms-clock-left {
     animation: none;
   }
   .ms-pill,
-  .ms-panel {
+  .ms-card {
     transition: none;
   }
 }
