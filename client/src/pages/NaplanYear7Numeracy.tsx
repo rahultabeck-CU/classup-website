@@ -25,7 +25,7 @@ const PAGE_FAQ = [
   {
     question: "What maths should a Year 7 child know for NAPLAN?",
     answer:
-      "The six curriculum strands, number (fractions, decimals, percentages, ratio), beginning algebra, measurement, space, statistics and probability. The big shifts from Year 5 are algebra and ratio appearing properly, and multi-step reasoning becoming the default.",
+      "The six curriculum strands: number (fractions, decimals, percentages, ratio), beginning algebra, measurement, space, statistics and probability. The big shifts from Year 5 are algebra and ratio appearing properly, and multi-step reasoning becoming the default.",
   },
   {
     question: "What are the hardest Year 7 NAPLAN numeracy topics?",
@@ -51,7 +51,7 @@ const STRAND_ROWS = [
   },
   {
     strand: "Algebra",
-    detail: "Proper algebra begins, variables, expressions, solving simple equations, linear patterns and graphs",
+    detail: "Proper algebra begins: variables, expressions, solving simple equations, linear patterns and graphs",
   },
   {
     strand: "Measurement",
@@ -154,11 +154,11 @@ export default function NaplanYear7Numeracy() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -179,15 +179,15 @@ export default function NaplanYear7Numeracy() {
             }}
           >
             Year 7 NAPLAN Numeracy: what's tested, and how to prepare{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>honestly</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>honestly</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
-            Year 7 numeracy is the first NAPLAN maths test of high school, longer, harder, and with a format change most
+            Year 7 numeracy is the first NAPLAN maths test of high school. It's longer, harder, and has a format change most
             parents don't know about: part of it is done without a calculator. Here's what it covers, where students lose marks,
             and how to find your child's real gaps before March.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -199,7 +199,7 @@ export default function NaplanYear7Numeracy() {
           <h2 style={H2}>What Year 7 NAPLAN numeracy actually tests</h2>
           <p style={P}>
             The test is online, adaptive, and runs for 65 minutes, noticeably longer than Year 5's. And it comes in two sections:
-            a short non-calculator section first, where your child works everything by hand, then an on-screen calculator unlocks
+            first a short non-calculator section, where your child works everything by hand, then an on-screen calculator unlocks
             for the rest. Once it unlocks, they can't go back, so those first questions have to stand on mental arithmetic alone.
           </p>
           <p style={P}>The questions draw on six strands of the Australian curriculum:</p>
@@ -292,13 +292,13 @@ export default function NaplanYear7Numeracy() {
           <p style={{ ...P, marginBottom: 14 }}>Teachers and tutors see the same patterns every year:</p>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              "The non-calculator section. Students who've grown reliant on a calculator lose easy marks on arithmetic they'd normally sail through, fractions, decimals and percentages by hand.",
+              "The non-calculator section. Students who've grown reliant on a calculator lose easy marks on arithmetic they'd normally sail through: fractions, decimals and percentages by hand.",
               "Algebra basics. It's new territory. Translating a worded situation into an expression, or solving for an unknown, trips students who've only just met the idea.",
-              "Ratio and rate. \"Best buy\" comparisons, speed and scale problems, conceptually new at Year 7 and heavily tested.",
+              "Ratio and rate. \"Best buy\" comparisons, speed and scale problems. These ideas are new at Year 7.",
               "Multi-step problems. The single most common pattern: solving step one correctly and choosing the answer that matches it, when the question asked for step two.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -321,8 +321,7 @@ export default function NaplanYear7Numeracy() {
               You get an honest report of where they stand, in plain English.
             </p>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual
-              gaps, more of what's wobbly, less of what's already solid. Every question comes with a clear explanation of the
+              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual gaps: more of what's wobbly, less of what's already solid. Every question comes with a clear explanation of the
               method and the trap, so a wrong answer becomes a lesson rather than a red mark.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -342,13 +341,13 @@ export default function NaplanYear7Numeracy() {
           <h2 style={H2}>How parents can help at home (without drilling)</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              "Rebuild the by-hand muscle. A few minutes of mental arithmetic, fractions, percentages, times tables, pays off directly in the non-calculator section.",
+              "Rebuild the by-hand muscle. A few minutes of mental arithmetic (fractions, percentages, times tables) pays off directly in the non-calculator section.",
               "Ask \"how did you work it out?\" Explaining the method out loud is where reasoning gets built, especially with new algebra ideas.",
               "Use real life. Discounts and percentages while shopping, ratios in cooking, speed and time on trips. Year 7 maths is everywhere.",
-              "Keep the test small. It's a snapshot in a year full of new things, new school, new teachers, new subjects. A calm child performs closer to their real ability.",
+              "Keep the test small. It's a snapshot in a year full of new things: new school, new teachers, new subjects. A calm child performs closer to their real ability.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -422,7 +421,7 @@ export default function NaplanYear7Numeracy() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -452,7 +451,7 @@ export default function NaplanYear7Numeracy() {
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
               An honest diagnostic across all six numeracy strands, and a report that tells you the truth. About 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

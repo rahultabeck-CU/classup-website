@@ -27,7 +27,7 @@ function HeroSection() {
           {/* Left, copy */}
           <div>
             <div className="cu-eyebrow mb-4" style={{ fontSize: 14, letterSpacing: 2, textWrap: "balance" }}>FOR YEAR 5 AND YEAR 7 AUSTRALIAN FAMILIES</div>
-            <h1 className="cu-h1 mb-5">
+            <h1 className="cu-h1 mb-5" style={{ textWrap: "wrap" }}>
               NAPLAN prep that tells you{" "}
               <em className="cu-italic-accent" style={{ whiteSpace: "nowrap" }}>the truth.</em>
             </h1>
@@ -43,7 +43,7 @@ function HeroSection() {
                 Try the coach first →
               </Link>
             </div>
-            <p style={{ fontSize: 13, color: "#888", marginBottom: 24 }}>
+            <p style={{ fontSize: 13, color: "#6B675C", marginBottom: 24 }}>
               First 100 families this summer · Free until 28 January 2027 · No credit card
             </p>
             {/* Rahul bridge pill */}
@@ -61,7 +61,7 @@ function HeroSection() {
               <FounderAvatar initial="R" size={32} />
               <span style={{ fontSize: 13, color: "#444" }}>
                 Hi, I'm Rahul. I built this for my daughter Kavya.{" "}
-                <Link href="/about#founder" style={{ color: "#7F77DD", fontWeight: 600, textDecoration: "none" }}>
+                <Link href="/about#founder" style={{ color: "#534AB7", fontWeight: 600, textDecoration: "none" }}>
                   Read the story →
                 </Link>
               </span>
@@ -81,14 +81,14 @@ function HeroSection() {
               <div style={{ fontSize: 18, fontWeight: 800, color: "#1A1A1A", marginBottom: 4 }}>
                 Mia's Year 5 Report
               </div>
-              <div style={{ fontSize: 13, color: "#888", marginBottom: 20 }}>
+              <div style={{ fontSize: 13, color: "#6B675C", marginBottom: 20 }}>
                 Completed 12 April 2026 · 3 domains
               </div>
 
               {[
-                { label: "Numeracy", status: "NEEDS SUPPORT", bg: "#FAEEDA", pill: "#EF9F27", text: "#B36B0A", note: "Place value, fractions" },
-                { label: "Reading", status: "ON TRACK", bg: "#EEEDFE", pill: "#7F77DD", text: "#534AB7", note: "Inferential comprehension" },
-                { label: "Language Conventions", status: "STRONG FOUNDATION", bg: "#EAF3DE", pill: "#639922", text: "#4A7515", note: "Spelling, grammar" },
+                { label: "Numeracy", status: "NEEDS SUPPORT", bg: "#FAEEDA", pill: "#9A5700", text: "#8A4B00", note: "Place value, fractions" },
+                { label: "Reading", status: "ON TRACK", bg: "#EEEDFE", pill: "#5D54C2", text: "#534AB7", note: "Inferential comprehension" },
+                { label: "Language Conventions", status: "STRONG FOUNDATION", bg: "#EAF3DE", pill: "#4A7515", text: "#4A7515", note: "Spelling, grammar" },
               ].map((row) => (
                 <div
                   key={row.label}
@@ -112,7 +112,7 @@ function HeroSection() {
                     style={{
                       background: row.pill,
                       color: "#FFF",
-                      fontSize: 9,
+                      fontSize: 10,
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: 1,
@@ -146,8 +146,8 @@ function HeroSection() {
                   top: 12,
                   right: 12,
                   background: "#FAEEDA",
-                  color: "#B36B0A",
-                  fontSize: 9,
+                  color: "#8A4B00",
+                  fontSize: 10,
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: 1,
@@ -197,7 +197,7 @@ function DemoLoopSection() {
       desc: "Not the same question again. A different question, same skill. Until it clicks.",
       color: "#EAF3DE",
       icon: "→",
-      iconColor: "#639922",
+      iconColor: "#4A7515",
     },
     {
       step: "04",
@@ -251,7 +251,7 @@ function DemoLoopSection() {
               >
                 {frame.icon}
               </div>
-              <div style={{ fontSize: 10, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>
                 STEP {frame.step}
               </div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 8 }}>
@@ -499,7 +499,7 @@ function CoachesSection() {
               <CoachAvatar coach="luna" size={80} />
               <div>
                 <div style={{ fontSize: 20, fontWeight: 800, color: "#1A1A1A", marginBottom: 4 }}>Luna</div>
-                <div style={{ fontSize: 13, color: "#7F77DD", fontWeight: 600 }}>Year 5 & Year 7 Coach</div>
+                <div style={{ fontSize: 13, color: "#534AB7", fontWeight: 600 }}>Year 5 & Year 7 Coach</div>
               </div>
             </div>
             <p className="cu-body-card mb-4">
@@ -530,7 +530,7 @@ function CoachesSection() {
               <CoachAvatar coach="leo" size={80} />
               <div>
                 <div style={{ fontSize: 20, fontWeight: 800, color: "#1A1A1A", marginBottom: 4 }}>Leo</div>
-                <div style={{ fontSize: 13, color: "#7F77DD", fontWeight: 600 }}>Year 5 & Year 7 Coach</div>
+                <div style={{ fontSize: 13, color: "#534AB7", fontWeight: 600 }}>Year 5 & Year 7 Coach</div>
               </div>
             </div>
             <p className="cu-body-card mb-4">
@@ -542,7 +542,7 @@ function CoachesSection() {
                   key={tag}
                   style={{
                     background: "#FAEEDA",
-                    color: "#B36B0A",
+                    color: "#8A4B00",
                     fontSize: 12,
                     fontWeight: 600,
                     padding: "4px 10px",
@@ -575,9 +575,9 @@ function CoachesSection() {
           <TalkToLunaButton />
         </div>
 
-        <p style={{ textAlign: "center", fontSize: 13, color: "#888", marginTop: 16 }}>
-          Your child chooses at subscription. They can swap later.{" "}
-          <Link href="/coaches" style={{ color: "#7F77DD", fontWeight: 600, textDecoration: "none" }}>
+        <p style={{ textAlign: "center", fontSize: 13, color: "#6B675C", marginTop: 16 }}>
+          Your child chooses when you set up their profile. They can swap later.{" "}
+          <Link href="/coaches" style={{ color: "#534AB7", fontWeight: 600, textDecoration: "none" }}>
             Meet Luna and Leo in depth →
           </Link>
         </p>
@@ -659,9 +659,9 @@ function FounderSection() {
               <p style={{ fontSize: 14, color: "#444", fontStyle: "italic", borderLeft: "3px solid #7F77DD", paddingLeft: 16, marginBottom: 16 }}>
                 "If it isn't good enough for Kavya, it doesn't ship."
               </p>
-              <p style={{ fontSize: 14, color: "#888" }}> - Rahul Tabeck, CEO · DIVTAB Holdings Pty Ltd · Melbourne
+              <p style={{ fontSize: 14, color: "#6B675C" }}> - Rahul Tabeck, CEO · DIVTAB Holdings Pty Ltd · Melbourne
               </p>
-              <Link href="/about#founder" style={{ fontSize: 14, color: "#7F77DD", fontWeight: 600, textDecoration: "none" }}>
+              <Link href="/about#founder" style={{ fontSize: 14, color: "#534AB7", fontWeight: 600, textDecoration: "none" }}>
                 Read the full story →
               </Link>
             </div>
@@ -697,7 +697,7 @@ function HowItWorksSection() {
       body: "Every next question is chosen based on what your child got wrong yesterday, not a generic curriculum sequence. Plus a parent dashboard you can check anytime.",
       tagline: "Adapts after every question.",
       color: "#FAEEDA",
-      textColor: "#B36B0A",
+      textColor: "#8A4B00",
     },
     {
       num: "03",
@@ -759,15 +759,8 @@ function HowItWorksSection() {
           ))}
         </div>
 
-        <div style={{ marginTop: 40, borderRadius: 20, overflow: "hidden", boxShadow: "0 4px 24px rgba(0,0,0,0.08)", border: "1px solid #E8E4D8" }}>
-          <img
-            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663609833835/REXxUTrQVxgfiFBcKDxW3x/classup-diagnostic-preview-A8fZH9eedosrdcuGzrbHRx.webp"
-            alt="ClassUp diagnostic question interface"
-            style={{ width: "100%", display: "block" }}
-          />
-        </div>
         <div style={{ textAlign: "center", marginTop: 24 }}>
-          <Link href="/how-it-works" style={{ fontSize: 14, color: "#7F77DD", fontWeight: 600, textDecoration: "none" }}>
+          <Link href="/how-it-works" style={{ fontSize: 14, color: "#534AB7", fontWeight: 600, textDecoration: "none" }}>
             See the full experience →
           </Link>
         </div>
@@ -809,7 +802,7 @@ function FeedbackCardSection() {
             className="feedback-grid"
           >
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
                 QUESTION ATTEMPT
               </div>
               <div
@@ -819,7 +812,7 @@ function FeedbackCardSection() {
                   padding: 20,
                 }}
               >
-                <div style={{ fontSize: 12, color: "#7F77DD", fontWeight: 700, marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: "#534AB7", fontWeight: 700, marginBottom: 8 }}>
                   Year 7 · Language Conventions
                 </div>
                 <p style={{ fontSize: 14, fontWeight: 600, color: "#1A1A1A", marginBottom: 12 }}>
@@ -833,9 +826,9 @@ function FeedbackCardSection() {
                         padding: "8px 12px",
                         borderRadius: 8,
                         background: i === 0 ? "#FAEEDA" : i === 2 ? "#EAF3DE" : "#FFF",
-                        border: i === 0 ? "1px solid #EF9F27" : i === 2 ? "1px solid #639922" : "1px solid #E8E4D8",
+                        border: i === 0 ? "1px solid #EF9F27" : i === 2 ? "1px solid #4A7515" : "1px solid #E8E4D8",
                         fontSize: 13,
-                        color: i === 0 ? "#B36B0A" : i === 2 ? "#4A7515" : "#444",
+                        color: i === 0 ? "#8A4B00" : i === 2 ? "#4A7515" : "#444",
                         fontWeight: i === 0 || i === 2 ? 600 : 400,
                         display: "flex",
                         justifyContent: "space-between",
@@ -851,7 +844,7 @@ function FeedbackCardSection() {
             </div>
 
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>
                 COACH FEEDBACK
               </div>
               <div
@@ -890,7 +883,7 @@ function FeedbackCardSection() {
                     borderRadius: 10,
                     padding: "10px 14px",
                     fontSize: 12,
-                    color: "#B36B0A",
+                    color: "#8A4B00",
                     fontWeight: 600,
                   }}
                 >
@@ -953,7 +946,7 @@ function NAPLANBasicsSection() {
                   { label: "Numeracy", desc: "Number, algebra, measurement, space, statistics, probability" },
                   { label: "Reading", desc: "Locating, integrating, and analysing information in texts" },
                   { label: "Language Conventions", desc: "Spelling, grammar, and punctuation, including audio dictation" },
-                  { label: "Writing", desc: "One piece, persuasive or narrative (rotates yearly). Not covered by ClassUp yet." },
+                  { label: "Writing", desc: "One piece, persuasive or narrative. Not covered by ClassUp yet." },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -971,7 +964,7 @@ function NAPLANBasicsSection() {
                         width: 8,
                         height: 8,
                         borderRadius: "50%",
-                        background: "#7F77DD",
+                        background: "#6A61CF",
                         marginTop: 6,
                         flexShrink: 0,
                       }}
@@ -993,19 +986,12 @@ function NAPLANBasicsSection() {
                   marginBottom: 20,
                 }}
               >
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>
                   ACARA ALIGNMENT
                 </div>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.65, margin: 0 }}>
                   Every question is mapped to ACARA codes, the Australian Curriculum framework NAPLAN itself is built on. No imported content. No generic year-level filler.
                 </p>
-              </div>
-              <div style={{ borderRadius: 12, overflow: "hidden", marginBottom: 16, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663609833835/REXxUTrQVxgfiFBcKDxW3x/classup-parent-report-C7AasRmmzP6i37gJhAnRhK.webp"
-                  alt="ClassUp parent progress report"
-                  style={{ width: "100%", display: "block" }}
-                />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <Link href="/naplan-year-5" style={naplanLinkStyle}>Year 5 NAPLAN guide →</Link>
@@ -1066,7 +1052,7 @@ function ComparisonSection() {
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {items.map((item) => (
               <div key={item.title} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#639922", fontSize: 16, fontWeight: 700, lineHeight: 1.4 }}>✓</span>
+                <span style={{ color: "#4A7515", fontSize: 16, fontWeight: 700, lineHeight: 1.4 }}>✓</span>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 2 }}>{item.title}</div>
                   <div style={{ fontSize: 14, color: "#555", lineHeight: 1.6 }}>{item.body}</div>
@@ -1128,13 +1114,13 @@ function PricingSection() {
               <span style={{ fontSize: 42, fontWeight: 800, color: "#26215C", lineHeight: 1 }}>Free</span>
               <span style={{ fontSize: 14, color: "#534AB7" }}>until 28 January 2027</span>
             </div>
-            <div style={{ fontSize: 12, color: "#7F77DD", marginBottom: 20 }}>
+            <div style={{ fontSize: 12, color: "#534AB7", marginBottom: 20 }}>
               Regular price after the program: $59/month (incl. GST). Nothing is charged during the program. From 29 January 2027, new families start with a 7-day free trial.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
               {["Free diagnostic, 15 min a subject", "Year 5 or Year 7 coaching", "Adapts to your child's gaps", "1 practice test a week in each subject", "Two emails a week to you from the coach", "No credit card"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#26215C" }}>
-                  <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
+                  <span style={{ color: "#4A7515", fontWeight: 700 }}>✓</span>
                   {feat}
                 </div>
               ))}
@@ -1146,20 +1132,20 @@ function PricingSection() {
 
           {/* Standard */}
           <div className="cu-card-large" style={{ padding: 32 }}>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#888", marginBottom: 8 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "#6B675C", marginBottom: 8 }}>
               ClassUp Coach Plan, each extra child
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
               <span style={{ fontSize: 42, fontWeight: 800, color: "#1A1A1A", lineHeight: 1 }}>Free</span>
-              <span style={{ fontSize: 14, color: "#888" }}>until 28 January 2027</span>
+              <span style={{ fontSize: 14, color: "#6B675C" }}>until 28 January 2027</span>
             </div>
-            <div style={{ fontSize: 12, color: "#888", marginBottom: 20 }}>
+            <div style={{ fontSize: 12, color: "#6B675C", marginBottom: 20 }}>
               Regular price after the program: $49/month per additional child (incl. GST).
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
               {["Everything the first child gets", "Separate coach selection", "Separate parent report", "Shared parent dashboard"].map((feat) => (
                 <div key={feat} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, color: "#444" }}>
-                  <span style={{ color: "#639922", fontWeight: 700 }}>✓</span>
+                  <span style={{ color: "#4A7515", fontWeight: 700 }}>✓</span>
                   {feat}
                 </div>
               ))}
@@ -1268,11 +1254,11 @@ function TrustStripSection() {
 const HOME_FAQ = [
   {
     question: "Who writes and checks the questions?",
-    answer: "Every question is developed using our proprietary methodology to precisely match ACARA codes and NAPLAN formatting. All content undergoes strict internal review before publication. No generic filler. No imported content. Questions are written specifically for Australian Year 5 and Year 7 students.",
+    answer: "Our team in Melbourne. Every question is written for Australian Year 5 or Year 7 students, matched to the Australian Curriculum, and checked for one correct answer and clear wording before your child sees it. No generic filler. No imported content.",
   },
   {
     question: "How long does the free diagnostic take?",
-    answer: "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes about 15 minutes. You can pause and resume across up to three sittings, your child doesn't have to do it all at once. Most families complete it across two evenings.",
+    answer: "The diagnostic covers three domains: Numeracy, Reading, and Language Conventions. Each domain takes about 15 minutes. You can pause and resume across up to three sittings, so your child doesn't have to do it all at once. Most families complete it across two evenings.",
   },
   {
     question: "Does my child have to do the diagnostic first?",
@@ -1284,11 +1270,11 @@ const HOME_FAQ = [
   },
   {
     question: "Will my child actually want to do this?",
-    answer: "That's the real question, isn't it. We can't promise every child will love it, but we've designed it to feel like practice, not a test. The coach names what went wrong in plain English, not just 'incorrect'. Sessions are 30 minutes. Your child chooses their coach. That combination tends to keep children coming back.",
+    answer: "That's the real question, isn't it? We can't promise every child will love it, but we've designed it to feel like practice, not a test. The coach names what went wrong in plain English, not just 'incorrect'. Sessions are 30 minutes. Your child chooses their coach. That combination tends to keep children coming back.",
   },
   {
     question: "What year levels does ClassUp cover?",
-    answer: "ClassUp currently covers Year 5 and Year 7 in depth, the two NAPLAN years where adaptive coaching has the most impact. Year 3 and Year 9 are on our roadmap. If you have a Year 3 or Year 9 child, you can join the waitlist and we'll let you know when we're ready.",
+    answer: "ClassUp currently covers Year 5 and Year 7 in depth, the two NAPLAN years where adaptive coaching has the most impact. Year 3 and Year 9 are on our roadmap. If you have a Year 3 or Year 9 child, email rahul@classup.com.au and we'll let you know when we're ready.",
   },
   {
     question: "Does it cost anything?",
@@ -1296,7 +1282,7 @@ const HOME_FAQ = [
   },
   {
     question: "Is this a year-long commitment?",
-    answer: "No. There is no commitment during the summer program, and regular pricing will be month-to-month. That said, the coaching is designed to be most useful from your first session through every term ahead, the adaptive model gets better the more your child practises. But you're never locked in.",
+    answer: "No. There is no commitment during the summer program, and regular pricing will be month-to-month. That said, the coaching is useful from the first session, and it gets sharper the more your child practises. But you're never locked in.",
   },
   {
     question: "How is this different from past NAPLAN papers?",
@@ -1421,7 +1407,7 @@ const HOME_SCHEMA = [
         "name": "Who writes and checks the questions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Every question is developed using our proprietary methodology to precisely match ACARA codes and NAPLAN formatting. All content undergoes strict internal review before publication. No generic filler. No imported content. Questions are written specifically for Australian Year 5 and Year 7 students."
+          "text": "Our team in Melbourne. Every question is written for Australian Year 5 or Year 7 students, matched to the Australian Curriculum, and checked for one correct answer and clear wording before your child sees it. No generic filler. No imported content."
         }
       },
       {

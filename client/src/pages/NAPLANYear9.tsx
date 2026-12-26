@@ -140,7 +140,7 @@ export default function NAPLANYear9() {
 
               {/* FOUNDER NOTE */}
               <div className="cu-card-large" style={{ padding: "24px 28px", marginBottom: 32, borderLeft: "3px solid #7F77DD" }}>
-                <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>FOUNDER NOTE</div>
+                <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>FOUNDER NOTE</div>
                 <p style={{ fontSize: 15, fontStyle: "italic", color: "#2A2A2A", lineHeight: 1.8, marginBottom: 16 }}>
                   "Year 9 is different. It's the last one. Parents start asking: 'Is my child on track for senior secondary?' Teachers are thinking about streaming and subject selection. Students feel the weight of it. This is the final checkpoint before things get real.
                 </p>
@@ -154,7 +154,7 @@ export default function NAPLANYear9() {
                   <div style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", flexShrink: 0, background: "#E8E4F8" }}>
                     <img src="https://d36hbw14aib5lz.cloudfront.net/310519663609833835/REXxUTrQVxgfiFBcKDxW3x/rahul-photo_ae6ad241.png" alt="Rahul" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center", display: "block" }} />
                   </div>
-                  <div style={{ fontSize: 13, color: "#888" }}>Rahul, Founder & CEO</div>
+                  <div style={{ fontSize: 13, color: "#6B675C" }}>Rahul, Founder & CEO</div>
                 </div>
               </div>
 
@@ -166,7 +166,7 @@ export default function NAPLANYear9() {
                 {[
                   { domain: "Numeracy", content: "Advanced algebra (solving equations, expanding brackets), trigonometry (sine, cosine, tangent), probability, combinatorics, and data analysis. Year 9 focus: algebraic reasoning, trigonometric problem-solving, and statistical interpretation. Split test: non-calculator (40 min) + calculator (40 min).", color: "#EEEDFE", textColor: "#534AB7" },
                   { domain: "Reading", content: "Longer, more sophisticated texts. Complex inferential and analytical questions. Year 9 focus: identifying implicit meaning in complex texts, analysing author's choices and intent, evaluating arguments in persuasive and analytical texts, and synthesising information across multiple sources.", color: "#EAF3DE", textColor: "#4A7515" },
-                  { domain: "Language Conventions", content: "Complex spelling patterns (etymology, morphology, Latin and Greek roots), advanced grammar (complex clauses, modifiers, voice), and punctuation in sophisticated sentences. Year 9 focus: French and Latin-origin words, complex sentence structures, and stylistic choices.", color: "#FAEEDA", textColor: "#B36B0A" },
+                  { domain: "Language Conventions", content: "Complex spelling patterns (etymology, morphology, Latin and Greek roots), advanced grammar (complex clauses, modifiers, voice), and punctuation in sophisticated sentences. Year 9 focus: French and Latin-origin words, complex sentence structures, and stylistic choices.", color: "#FAEEDA", textColor: "#8A4B00" },
                   { domain: "Writing", content: "Same format as Year 5 and Year 7, but marking criteria are stricter. Year 9 focus: sophisticated vocabulary, complex sentence structures, clear argument development, and mature tone in 42 minutes.", color: "#F5F2EC", textColor: "#444" },
                 ].map((item) => (
                   <div key={item.domain} style={{ padding: "20px 24px", borderRadius: 12, backgroundColor: item.color }}>

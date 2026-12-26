@@ -67,7 +67,7 @@ const STRAND_ROWS = [
   },
   {
     strand: "Probability",
-    detail: "Chance in everyday language, certain, likely, impossible, and simple experiments",
+    detail: "Chance in everyday language (certain, likely, impossible) and simple experiments",
   },
 ];
 
@@ -154,11 +154,11 @@ export default function NaplanYear5Numeracy() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -179,7 +179,7 @@ export default function NaplanYear5Numeracy() {
             }}
           >
             Year 5 NAPLAN Numeracy: what's tested, and how to prepare{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>honestly</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>honestly</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
             By Year 5, maths quietly shifts from counting to reasoning: fractions, decimals, and word problems that take more
@@ -187,7 +187,7 @@ export default function NaplanYear5Numeracy() {
             your child's real gaps before March.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -300,13 +300,13 @@ export default function NaplanYear5Numeracy() {
               "Misreading graphs and tables. Reading the wrong row, missing the scale, or answering from the picture instead of the data.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
           </ul>
           <p style={P}>
-            Test writers know these patterns too. The wrong options in NAPLAN aren't random, they're built from exactly these
+            Test writers know these patterns too. The wrong options in NAPLAN aren't random. They're built from exactly these
             mistakes. That's why practising blind is inefficient: a pile of worksheets tells you your child got 6 out of 10, but
             not which of these walls they're hitting.
           </p>
@@ -320,12 +320,10 @@ export default function NaplanYear5Numeracy() {
             <h2 style={{ ...H2, marginBottom: 16 }}>How ClassUp approaches Year 5 numeracy</h2>
             <p style={{ ...P, marginBottom: 16 }}>
               <strong style={{ color: "#1A1A1A" }}>Diagnose first.</strong> The free diagnostic samples questions across all
-              six strands, pitched so your child feels capable rather than examined. You get an honest report of where they
-              stand, strengths and gaps, in plain English.
+              six strands, pitched so your child feels capable rather than examined. You get an honest report of where they stand: strengths and gaps, in plain English.
             </p>
             <p style={{ ...P, marginBottom: 16 }}>
-              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual
-              gaps, more of what's wobbly, less of what's already solid. Every question comes with a clear explanation of the
+              <strong style={{ color: "#1A1A1A" }}>Then practise what matters.</strong> Practice adapts to your child's actual gaps: more of what's wobbly, less of what's already solid. Every question comes with a clear explanation of the
               method and the trap, so a wrong answer becomes a lesson rather than a red mark.
             </p>
             <p style={{ ...P, marginBottom: 24 }}>
@@ -351,7 +349,7 @@ export default function NaplanYear5Numeracy() {
               "Keep the test small. NAPLAN is a snapshot, not a verdict. A calm child who knows what to expect performs closer to their real ability.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -420,7 +418,7 @@ export default function NaplanYear5Numeracy() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -450,7 +448,7 @@ export default function NaplanYear5Numeracy() {
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
               An honest diagnostic across all six numeracy strands, and a report that tells you the truth. About 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

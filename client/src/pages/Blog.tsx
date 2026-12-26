@@ -156,7 +156,7 @@ export const BLOG_POSTS = [
     readTime: "3–4 min read",
     category: "Methodology",
     categoryColor: "#FAEEDA",
-    categoryTextColor: "#B36B0A",
+    categoryTextColor: "#8A4B00",
     excerpt: "Most NAPLAN prep products give children more questions. ClassUp gives children the right questions. Here's why that distinction matters more than you might think.",
   },
   {
@@ -290,14 +290,14 @@ export default function Blog() {
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
                     <span style={{ background: post.categoryColor, color: post.categoryTextColor, fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999 }}>{post.category}</span>
-                    <span style={{ fontSize: 12, color: "#888" }}>{post.date}</span>
-                    <span style={{ fontSize: 12, color: "#888" }}>·</span>
-                    <span style={{ fontSize: 12, color: "#888" }}>{post.readTime}</span>
+                    <span style={{ fontSize: 12, color: "#6B675C" }}>{post.date}</span>
+                    <span style={{ fontSize: 12, color: "#6B675C" }}>·</span>
+                    <span style={{ fontSize: 12, color: "#6B675C" }}>{post.readTime}</span>
                   </div>
                   <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 20, fontWeight: 800, color: "#1A1A1A", marginBottom: 8, lineHeight: 1.3 }}>{post.title}</h2>
-                  <p style={{ fontSize: 13, color: "#888", marginBottom: 12, fontStyle: "italic" }}>{post.subtitle}</p>
+                  <p style={{ fontSize: 13, color: "#6B675C", marginBottom: 12, fontStyle: "italic" }}>{post.subtitle}</p>
                   <p style={{ fontSize: 14, color: "#444", lineHeight: 1.65, margin: 0 }}>{post.excerpt}</p>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: "#7F77DD", marginTop: 16 }}>Read →</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "#534AB7", marginTop: 16 }}>Read →</div>
                 </div>
               </Link>
             ))}

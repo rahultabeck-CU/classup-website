@@ -38,11 +38,11 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
           <span
             className="founders-eyebrow"
             style={{
-              fontSize: 10,
+              fontSize: 11,
               fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: 2,
-              color: "#7F77DD",
+              color: "#B5AFF0",
             }}
           >
             SUMMER PROGRAM
@@ -59,7 +59,7 @@ export function FoundersBanner({ cta }: { cta?: PageCta }) {
           style={{
             fontSize: 12,
             fontWeight: 600,
-            color: "#7F77DD",
+            color: "#B5AFF0",
             textDecoration: "none",
             whiteSpace: "nowrap",
           }}
@@ -129,7 +129,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
                   fontSize: 16,
                   fontWeight: 800,
-                  color: "#7F77DD",
+                  color: "#9D96E8",
                 }}
               >
                 C
@@ -242,7 +242,7 @@ export function TopNav({ cta }: { cta?: PageCta }) {
             style={{
               position: "fixed",
               inset: 0,
-              background: "#7F77DD",
+              background: "#6A61CF",
               zIndex: 200,
               display: "flex",
               flexDirection: "column",

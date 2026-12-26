@@ -17,11 +17,11 @@ const LEO_FAQ = [
   },
   {
     question: "Can my child switch from Leo to Luna?",
-    answer: "Yes. Your child can switch coaches at any time from the session screen. The coaching data carries over: Leo's notes on your child's gaps are visible to Luna, and vice versa. The switch doesn't reset anything.",
+    answer: "Yes. You can switch coaches at any time from the parent dashboard. The coaching data carries over: Leo's notes on your child's gaps are visible to Luna, and vice versa. The switch doesn't reset anything.",
   },
   {
     question: "Does Leo cover all four NAPLAN domains?",
-    answer: "Leo covers Numeracy, Reading, and Language Conventions. Writing is a separate module that both Leo and Luna support, but it works differently: the coach reviews a writing sample and gives structured feedback rather than question-by-question practice.",
+    answer: "Not all four. Leo covers Numeracy, Reading and Language Conventions. Writing is on our roadmap, and neither coach covers it yet.",
   },
   {
     question: "How does Leo explain a mistake?",
@@ -58,7 +58,7 @@ export default function CoachLeo() {
                   { label: "Best for", value: "Children who prefer to move fast and circle back" },
                 ].map((item) => (
                   <div key={item.label} style={{ background: "#F5F2EC", borderRadius: 10, padding: "10px 14px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1 }}>{item.label}</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1 }}>{item.label}</div>
                     <div style={{ fontSize: 14, color: "#1A1A1A", fontWeight: 600 }} dangerouslySetInnerHTML={{ __html: item.value }} />
                   </div>
                 ))}
@@ -106,21 +106,21 @@ export default function CoachLeo() {
                   making it. That's what the next question is for."
                 </p>
                 <p style={{ fontSize: 13, color: "#4A7515", marginTop: 8, fontStyle: "italic" }}>
-                  - Leo's coaching system prompt
+                  - How Leo thinks about mistakes
                 </p>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }} className="leo-stats-grid">
                 {[
                   { num: "3", label: "Domains covered", sub: "Numeracy, Reading, Language Conventions" },
-                  { num: "15min", label: "Typical session length", sub: "Fast-paced, never drags" },
+                  { num: "30 min", label: "Typical session length", sub: "Fast-paced, never drags" },
                   { num: "Y5 + Y7", label: "Year levels", sub: "Deep ACARA alignment for both" },
                   { num: "Always", label: "Adapts to gaps", sub: "Every next question is personalised" },
                 ].map((stat) => (
                   <div key={stat.label} style={{ background: "#F5F2EC", borderRadius: 12, padding: "16px 18px" }}>
                     <div style={{ fontSize: 22, fontWeight: 800, color: "#1A1A1A", marginBottom: 2 }}>{stat.num}</div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#444", marginBottom: 2 }}>{stat.label}</div>
-                    <div style={{ fontSize: 12, color: "#888" }}>{stat.sub}</div>
+                    <div style={{ fontSize: 12, color: "#6B675C" }}>{stat.sub}</div>
                   </div>
                 ))}
               </div>

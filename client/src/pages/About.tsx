@@ -79,7 +79,7 @@ export default function About() {
                 <p style={{ fontSize: 14, color: "#444", fontStyle: "italic", borderLeft: "3px solid #7F77DD", paddingLeft: 16, marginBottom: 16 }}>
                   "If it isn't good enough for Kavya, it doesn't ship. That's the only product principle that matters."
                 </p>
-                <p style={{ fontSize: 14, color: "#888" }}> - Rahul Tabeck, CEO · Melbourne, 2026
+                <p style={{ fontSize: 14, color: "#6B675C" }}> - Rahul Tabeck, CEO · Melbourne, 2026
                 </p>
               </div>
             </div>
@@ -97,8 +97,8 @@ export default function About() {
             <p className="cu-body-card">
               We're a small team, and we care about getting the content right. Every question is checked for
               accuracy and curriculum alignment before it reaches your child. If you're an educator, tutor or
-              parent and you spot something that could be better, we want to hear about it, email us at{" "}
-              <a href="mailto:rahul@classup.com.au" style={{ color: "#7F77DD" }}>rahul@classup.com.au</a>.
+              parent and you spot something that could be better, we want to hear about it. Email us at{" "}
+              <a href="mailto:rahul@classup.com.au" style={{ color: "#534AB7" }}>rahul@classup.com.au</a>.
               We read every message.
             </p>
           </div>
@@ -111,10 +111,10 @@ export default function About() {
               { label: "Entity", value: "DIVTAB Holdings Pty Ltd", sub: "Australian company, ABN registered" },
               { label: "Records stored", value: "Australia", sub: "AI coaching and voice processed by Anthropic and Microsoft in the United States" },
               { label: "Year levels", value: "Year 5 + Year 7", sub: "Year 3 and Year 9 on roadmap" },
-              { label: "Domains", value: "3 of 4", sub: "Numeracy, Reading, Language Conventions. Writing in v1.1." },
+              { label: "Domains", value: "3 of 4", sub: "Numeracy, Reading, Language Conventions. Writing on the roadmap." },
             ].map((fact) => (
               <div key={fact.label} style={{ background: "#FFF", border: "1px solid #E8E4D8", borderRadius: 16, padding: "20px 24px" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{fact.label}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{fact.label}</div>
                 <div style={{ fontSize: 18, fontWeight: 800, color: "#1A1A1A", marginBottom: 2 }}>{fact.value}</div>
                 <div style={{ fontSize: 13, color: "#666" }}>{fact.sub}</div>
               </div>
@@ -150,7 +150,7 @@ export default function About() {
             {[
               { version: "Here now", items: ["Numeracy, Reading, Language Conventions", "Year 5 and Year 7", "Luna and Leo", "Voice coaching", "Parents can talk to the coach too", "Start your way", "Free diagnostic", "Honest parent reports"], status: "live", color: "#EAF3DE", textColor: "#4A7515" },
               { version: "Building next", items: ["Writing support", "Be the Teacher"], status: "target: 3–4 months", color: "#EEEDFE", textColor: "#534AB7" },
-              { version: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years"], status: "target: 4–6 months", color: "#FAEEDA", textColor: "#B36B0A" },
+              { version: "On the horizon", items: ["Years 3 and 9", "Deeper personalisation", "Progress across the years"], status: "target: 4–6 months", color: "#FAEEDA", textColor: "#8A4B00" },
             ].map((item) => (
               <div key={item.version} style={{ background: item.color, borderRadius: 16, padding: "20px 24px" }}>
                 <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>

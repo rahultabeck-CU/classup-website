@@ -41,15 +41,15 @@ function CoachIdentity({
 const COACHES_FAQ = [
   {
     question: "Can my child switch coaches?",
-    answer: "Yes, at any time. You choose Luna or Leo at the start of your first session. If your child tries one and wants to switch, you can do that from the parent dashboard. Some children try both in the first week before settling. That's fine. The coaching quality is identical: the difference is pace and tone, not rigour.",
+    answer: "Yes, at any time. Your child picks Luna or Leo when you set up their profile. If they try one and want to switch, you can change it from the parent dashboard. Some children try both in the first week before settling. That's fine. The coaching quality is identical: the difference is pace and tone, not rigour.",
   },
   {
     question: "Are Luna and Leo real teachers?",
-    answer: "No. Luna and Leo are AI coaches. The questions, the trap analysis, and the explanations are reviewed by Australian educators on our content team. The coaching itself (the question selection, the mistake identification, the next-question logic) is AI. We say this clearly because we think parents deserve to know exactly what they're paying for.",
+    answer: "No. Luna and Leo are AI coaches. Our team in Melbourne checks the questions and explanations for accuracy, year level and curriculum fit. The coaching itself (the question selection, the mistake identification, the next-question logic) is AI. We say this clearly because we think parents deserve to know exactly what they're paying for.",
   },
   {
     question: "What if my child doesn't like either coach?",
-    answer: "That's useful information. Tell us. We're in beta with a small group of families and we take feedback seriously. If neither coach is landing, we want to know why. Email us at rahul@classup.com.au. We read every message.",
+    answer: "That's useful information. Tell us. We're a small team and we take feedback seriously. If neither coach is landing, we want to know why. Email us at rahul@classup.com.au. We read every message.",
   },
   {
     question: "How long is a coaching session?",
@@ -79,7 +79,7 @@ export default function Coaches() {
           </h1>
           <p className="cu-body-large" style={{ maxWidth: 680, marginBottom: 0 }}>
             Luna is calm and methodical. Leo is direct and fast. Both are honest. Both are rigorous.
-            Neither has a face. Here is why that matters, and how I chose them.
+            Here is how I chose them, and why there are two.
           </p>
         </div>
       </section>
@@ -92,7 +92,7 @@ export default function Coaches() {
             <div style={{ fontSize: 17, lineHeight: 1.8, color: "#2A2A2A", fontStyle: "italic", borderLeft: "3px solid #7F77DD", paddingLeft: 24, marginBottom: 32 }}>
               <p style={{ marginBottom: 16 }}>
                 Kavya was nine. She had been doing maths worksheets with me on Sunday afternoons for three weeks,
-                and she had started saying quietly, not dramatically: "I don't want to do this with you."
+                and she had started saying, quietly: "I don't want to do this with you."
                 Not because she didn't want to do maths. Because she didn't want to do it with me watching.
               </p>
               <p style={{ marginBottom: 16 }}>
@@ -111,7 +111,7 @@ export default function Coaches() {
               <FounderAvatar initial="R" size={44} colour="#1A1A1A" />
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#1A1A1A" }}>Rahul</div>
-                <div style={{ fontSize: 12, color: "#888" }}>Co-founder, ClassUp, Kavya's dad</div>
+                <div style={{ fontSize: 12, color: "#6B675C" }}>Co-founder, ClassUp, Kavya's dad</div>
               </div>
             </div>
           </div>
@@ -121,8 +121,8 @@ export default function Coaches() {
       {/* MEET LUNA */}
       <section className="cu-section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: 900 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 32, alignItems: "start", marginBottom: 48 }} className="coach-grid">
-            <CoachIdentity coach="luna" name="Luna" traits="Calm · Methodical" href="/coaches/luna" accent="#7F77DD" />
+          <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 32, alignItems: "start", marginBottom: 48 }} className="coach-grid">
+            <CoachIdentity coach="luna" name="Luna" traits="Calm · Methodical" href="/coaches/luna" accent="#534AB7" />
             <div>
               <div className="cu-eyebrow mb-3">MEET LUNA</div>
               <p className="cu-body-card mb-4">
@@ -142,15 +142,15 @@ export default function Coaches() {
                   "Kavya picked Luna without hesitation. I asked her why. She said: 'Luna doesn't make me feel
                   stupid when I get it wrong. She just tells me what I missed.' That's the whole product, right there."
                 </p>
-                <div style={{ fontSize: 12, color: "#7F77DD", fontWeight: 600, marginTop: 8 }}> - Rahul, founder note
+                <div style={{ fontSize: 12, color: "#534AB7", fontWeight: 600, marginTop: 8 }}> - Rahul, founder note
                 </div>
               </div>
             </div>
           </div>
 
           {/* MEET LEO */}
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 32, alignItems: "start" }} className="coach-grid">
-            <CoachIdentity coach="leo" name="Leo" traits="Direct · Fast" href="/coaches/leo" accent="#639922" />
+          <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 32, alignItems: "start" }} className="coach-grid">
+            <CoachIdentity coach="leo" name="Leo" traits="Direct · Fast" href="/coaches/leo" accent="#4A7515" />
             <div>
               <div className="cu-eyebrow mb-3">MEET LEO</div>
               <p className="cu-body-card mb-4">
@@ -165,12 +165,12 @@ export default function Coaches() {
                 who like a bit of competition and quick feedback tend to choose Leo. He makes progress feel
                 like winning.
               </p>
-              <div style={{ background: "#EAF3DE", borderRadius: 14, padding: "16px 20px", borderLeft: "3px solid #639922" }}>
+              <div style={{ background: "#EAF3DE", borderRadius: 14, padding: "16px 20px", borderLeft: "3px solid #4A7515" }}>
                 <p style={{ fontSize: 14, fontStyle: "italic", color: "#2A3A1A", lineHeight: 1.7, margin: 0 }}>
                   "Leo doesn't repeat himself. If one explanation doesn't land, he tries a different way in.
                   Some children want that pace and directness, so we built a coach who gives it to them."
                 </p>
-                <div style={{ fontSize: 12, color: "#639922", fontWeight: 600, marginTop: 8 }}> - Rahul, founder note
+                <div style={{ fontSize: 12, color: "#4A7515", fontWeight: 600, marginTop: 8 }}> - Rahul, founder note
                 </div>
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function Coaches() {
               Not at the question. At herself. She read the explanation again. Then she clicked Next.
             </p>
             <p style={{ marginBottom: 20 }}>
-              The next question was different, different number, same trap. "What is the value of
+              The next question was different: a new number, but the same trap. "What is the value of
               7 in 3742?" She paused. I could see her lips moving slightly. She was running through the
               positions. She picked B: 7 hundreds. Correct.
             </p>
@@ -220,7 +220,7 @@ export default function Coaches() {
                 "That lean-forward moment is what we're building for. Not the correct answer. The lean-forward.
                 The moment a child stops performing and starts thinking."
               </p>
-              <div style={{ fontSize: 13, color: "#7F77DD", fontWeight: 700, marginTop: 12 }}> - Rahul, founder
+              <div style={{ fontSize: 13, color: "#534AB7", fontWeight: 700, marginTop: 12 }}> - Rahul, founder
               </div>
             </div>
             <p style={{ marginBottom: 0 }}>
@@ -260,7 +260,7 @@ export default function Coaches() {
                 difference is not quality. It is relationship.
               </p>
               <p className="cu-body-card">
-                We are planning a third coach for v1.2. We will announce when it is ready. For now: try both.
+                Not sure which one suits your child? Try both.
                 Most children know within two sessions which one they want to come back to.
               </p>
             </div>
@@ -325,7 +325,7 @@ export default function Coaches() {
                 title: "No video calls",
                 body: "Luna and Leo coach by text and by voice inside practice. There are no video sessions and no scheduled appointments. We wanted something that works in 30 minutes after school, not something that requires booking.",
                 color: "#FAEEDA",
-                textColor: "#B36B0A",
+                textColor: "#8A4B00",
               },
               {
                 title: "No voice without a parent",
@@ -342,7 +342,7 @@ export default function Coaches() {
               {
                 title: "For the in-between hours",
                 body: "30 minutes after school. A weekend session. The night before the test. That is what ClassUp is for. Not the 6 hours of school. Not the homework. The gap in between, where practice either happens or doesn't.",
-                color: "#F5F2EC",
+                color: "#FFFFFF",
                 textColor: "#444",
               },
             ].map((item) => (
@@ -368,20 +368,20 @@ export default function Coaches() {
       {/* CTA */}
       <section className="cu-section" style={{ background: "#1A1A1A", paddingTop: 56, paddingBottom: 56 }}>
         <div className="container" style={{ maxWidth: 700, textAlign: "center" }}>
-          <div className="cu-eyebrow mb-4" style={{ color: "#7F77DD" }}>READY TO START</div>
+          <div className="cu-eyebrow mb-4" style={{ color: "#B5AFF0" }}>READY TO START</div>
           <h2 style={{ fontSize: 32, fontWeight: 800, color: "#FFF", lineHeight: 1.2, marginBottom: 16 }}>
             See which coach your child{" "}
-            <em style={{ color: "#7F77DD", fontStyle: "italic" }}>actually picks.</em>
+            <em style={{ color: "#9D96E8", fontStyle: "italic" }}>actually picks.</em>
           </h2>
           <p style={{ fontSize: 15, color: "#AAA", lineHeight: 1.7, marginBottom: 28 }}>
             The free diagnostic takes about 15 minutes a subject. At the end, your child meets Luna and Leo and
             chooses. Most children know immediately. Some take a session with each. Either way, you will
             know by the end of week one.
           </p>
-          <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px", display: "inline-flex" }}>
+          <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 36px", display: "inline-flex", background: "#FFF", color: "#1A1A1A" }}>
             {CTA_LABEL} →
           </a>
-          <p style={{ fontSize: 13, color: "#666", marginTop: 16 }}>
+          <p style={{ fontSize: 13, color: "#AAA", marginTop: 16 }}>
             Free · No credit card · Pause and finish across 3 short sittings
           </p>
         </div>

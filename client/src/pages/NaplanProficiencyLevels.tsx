@@ -31,7 +31,7 @@ const PAGE_FAQ = [
   {
     question: "Is \"Strong\" only an average result?",
     answer:
-      "No, \"Strong\" means your child has met the challenging-but-reasonable standard for their year level. It's a genuinely good result and the level most parents can aim for.",
+      "No. \"Strong\" means your child has met the challenging-but-reasonable standard for their year level. It's a genuinely good result and the level most parents can aim for.",
   },
   {
     question: "Can I compare my child's result to an older sibling's NAPLAN band?",
@@ -41,7 +41,7 @@ const PAGE_FAQ = [
   {
     question: "What does the shaded box on the report mean?",
     answer:
-      "It shows the typical range of results for your child's year level. The black dot is your child's own result, inside the box is typical, above is above typical, below flags an area that may need support.",
+      "It shows the typical range of results for your child's year level. The black dot is your child's own result. Inside the box is typical, above it is above typical, and below it flags an area that may need support.",
   },
 ];
 
@@ -156,11 +156,11 @@ export default function NaplanProficiencyLevels() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -180,7 +180,7 @@ export default function NaplanProficiencyLevels() {
               maxWidth: 820,
             }}
           >
-            NAPLAN <em style={{ fontStyle: "italic", color: "#7F77DD" }}>proficiency levels</em> explained
+            NAPLAN <em style={{ fontStyle: "italic", color: "#534AB7" }}>proficiency levels</em> explained
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
             If you're looking for "NAPLAN bands", here's the first thing to know: they're gone. Since 2023, NAPLAN no longer uses
@@ -188,7 +188,7 @@ export default function NaplanProficiencyLevels() {
             what each one actually means, and what's worth doing next.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -288,7 +288,7 @@ export default function NaplanProficiencyLevels() {
           </div>
 
           <p style={P}>
-            Two things parents most often misread. First, "Strong" is not second prize, it means your child is exactly where
+            Two things parents most often misread. First, "Strong" is not second prize. It means your child is exactly where
             they should be. The proficiency standard was set by panels of teachers at a "challenging but reasonable" level, so
             Strong is a genuinely good result. Second, "Developing" is not failing. It's an early, useful signal that there are
             specific, workable gaps to close, with most of the school year ahead to close them.
@@ -406,11 +406,11 @@ export default function NaplanProficiencyLevels() {
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
               "Exceeding or Strong: solid foundations. The focus is extension, consistency and confidence, keeping your child stretched and engaged, not catching up.",
-              "Developing: this is where targeted help pays off most. Find the specific gaps and work on those, in short sessions, well before next March. Avoid the panic-buy of generic worksheet packs, practising everything is practising nothing.",
-              "Needs additional support: talk to your child's teacher first, the school may already have support in motion, then build a simple, specific plan around the actual gaps. Progress here comes from precision and consistency, not volume.",
+              "Developing: this is where targeted help pays off most. Find the specific gaps and work on those, in short sessions, well before next March. Avoid the panic-buy of generic worksheet packs: practising everything is practising nothing.",
+              "Needs additional support: talk to your child's teacher first, as the school may already have support in motion. Then build a simple, specific plan around the actual gaps. Progress here comes from precision and consistency, not volume.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}
@@ -480,7 +480,7 @@ export default function NaplanProficiencyLevels() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -511,7 +511,7 @@ export default function NaplanProficiencyLevels() {
               An honest, skill-by-skill diagnostic across numeracy, reading and language conventions. About 15 minutes a subject, and the
               report tells you the truth.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 14 }}>

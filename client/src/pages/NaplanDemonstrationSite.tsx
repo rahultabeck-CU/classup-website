@@ -122,14 +122,14 @@ export default function NaplanDemonstrationSite() {
               maxWidth: 840,
             }}
           >
-            The official NAPLAN demonstration site: what it is, and what it <em style={{ fontStyle: "italic", color: "#7F77DD" }}>can't tell you</em>
+            The official NAPLAN demonstration site: what it is, and what it <em style={{ fontStyle: "italic", color: "#534AB7" }}>can't tell you</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 12 }}>
             <strong>Short answer:</strong> the NAPLAN public demonstration site is the free, official site that shows the types of
             questions students will answer and the tools they will use in NAPLAN online. It's the best way to make the format
             familiar. It doesn't mark answers, so it can't show you where your child needs help.
           </p>
-          <p style={{ fontSize: 14, color: "#888", marginBottom: 24 }}>
+          <p style={{ fontSize: 14, color: "#6B675C", marginBottom: 24 }}>
             Details checked against the <a href={OFFICIAL_URL} style={LINK} rel="noopener">National Assessment Program page</a> on 8 December 2026.
           </p>
           <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
@@ -177,7 +177,7 @@ export default function NaplanDemonstrationSite() {
               "Don't repeat the same demonstration to \"improve\". It won't change. Move on to finding what your child actually finds hard.",
             ].map((item) => (
               <li key={item.slice(0, 24)} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}

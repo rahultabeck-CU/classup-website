@@ -33,7 +33,7 @@ const HOW_FAQ = [
   },
   {
     question: "Can I see what questions my child is getting?",
-    answer: "Yes. The parent dashboard shows the full session history: every question, every answer, every explanation. You can see exactly what your child got wrong and what the coach said. This is intentional: we want parents to understand what's happening, not just receive a summary.",
+    answer: "Yes. The parent dashboard shows recent sessions. Open one to see each question, the answer your child gave and the right one. This is intentional: we want parents to understand what's happening, not just receive a summary.",
   },
   {
     question: "What if my child gets stuck and won't continue?",
@@ -41,7 +41,7 @@ const HOW_FAQ = [
   },
   {
     question: "How do I know if it's working?",
-    answer: "The parent report tells you. If a skill that was red two weeks ago is now green, it's working. If a skill has been red for three weeks without movement, something isn't connecting and you should email us. We want to know. We're in beta and we take every stuck case seriously.",
+    answer: "The parent report tells you. If a skill that was red two weeks ago is now green, it's working. If a skill has been red for three weeks without movement, something isn't connecting and you should email us. We want to know, and we take every stuck case seriously.",
   },
 ];
 
@@ -81,10 +81,7 @@ export default function HowItWorks() {
                   three sittings. Most families do it over two evenings.
                 </p>
                 <p className="cu-body-card mb-4">
-                  The diagnostic is designed to feel like practice, not a test. Your child won't know they
-                  are being assessed, they will just be answering questions. The adaptive format means
-                  the questions get harder or easier based on their responses. This is the same adaptive
-                  format as the real NAPLAN test.
+                  The diagnostic is designed to feel like practice, not a test. Each subject is a short set of questions, pitched so your child feels capable rather than examined. It is a starting check, not a copy of the real NAPLAN test.
                 </p>
                 <p className="cu-body-card mb-4">
                   At the end of the diagnostic, you receive a report. The report shows exactly which skills
@@ -97,7 +94,7 @@ export default function HowItWorks() {
                   and the diagnostic stays open any time.
                 </p>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  {["Free", "No credit card", "Pause and resume", "3 domains", "15 min a subject", "Adaptive format"].map((tag) => (
+                  {["Free", "No credit card", "Pause and resume", "3 domains", "15 min a subject", "Short and calm"].map((tag) => (
                     <span key={tag} style={{ background: "#EAF3DE", color: "#4A7515", fontSize: 12, fontWeight: 600, padding: "4px 10px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
@@ -109,17 +106,14 @@ export default function HowItWorks() {
           <div className="cu-card-large" style={{ padding: "40px", marginBottom: 24 }}>
             <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 32, alignItems: "start" }} className="step-grid">
               <div style={{ textAlign: "center" }}>
-                <div style={{ width: 64, height: 64, borderRadius: 20, background: "#FAEEDA", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, fontWeight: 800, color: "#B36B0A", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                <div style={{ width: 64, height: 64, borderRadius: 20, background: "#FAEEDA", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, fontWeight: 800, color: "#8A4B00", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                   02
                 </div>
               </div>
               <div>
                 <h2 className="cu-h2-card mb-3">Personalised practice</h2>
                 <p className="cu-body-card mb-4">
-                  After the diagnostic, your child starts coaching. They choose their coach. Luna or
-                  Leo, and the first session begins. The coach picks up exactly where the diagnostic
-                  identified the gaps. Not from the beginning of the curriculum. From the specific skill
-                  that needs work.
+                  After the diagnostic, your child starts coaching. They choose their coach, Luna or Leo, and the first session begins. The coach picks up where the diagnostic found the gaps: not at the beginning of the curriculum, but at the specific skill that needs work.
                 </p>
                 <p className="cu-body-card mb-4">
                   Every next question is chosen based on what your child got wrong. Not a generic curriculum
@@ -134,7 +128,7 @@ export default function HowItWorks() {
                 </p>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                   {["Adaptive", "30-minute sessions", "Luna or Leo", "Specific feedback", "Parent dashboard", "No reset"].map((tag) => (
-                    <span key={tag} style={{ background: "#FAEEDA", color: "#B36B0A", fontSize: 12, fontWeight: 600, padding: "4px 10px", borderRadius: 999 }}>{tag}</span>
+                    <span key={tag} style={{ background: "#FAEEDA", color: "#8A4B00", fontSize: 12, fontWeight: 600, padding: "4px 10px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
               </div>
@@ -161,20 +155,19 @@ export default function HowItWorks() {
                   says so. If they have closed the gap on place value, the report says that too.
                 </p>
                 <p className="cu-body-card mb-4">
-                  You also have access to a parent dashboard that shows the same information in more detail
-                  Skill-by-skill progress, session history, and upcoming focus areas. You can see
-                  every question your child answered, every mistake, and every explanation the coach gave.
+                  You also have access to a parent dashboard that shows the same information in more detail: skill-by-skill progress, session history, and upcoming focus areas. You can see
+                  every question your child answered, their answer, and the right one.
                 </p>
                 <div style={{ background: "#EEEDFE", borderRadius: 12, padding: "16px 20px", marginBottom: 20 }}>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>EXAMPLE PARENT REPORT</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>EXAMPLE PARENT REPORT</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {[
                       { label: "Improved this week", value: "Place value (4-digit numbers): 8 correct in a row", color: "#4A7515" },
-                      { label: "Still hard", value: "Algebraic order of operations: 3 sessions, 40% accuracy", color: "#B36B0A" },
+                      { label: "Still hard", value: "Algebraic order of operations: 3 sessions, 40% accuracy", color: "#8A4B00" },
                       { label: "Working on next week", value: "Order of operations (different question types) + fraction comparison", color: "#534AB7" },
                     ].map((item) => (
-                      <div key={item.label} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#7F77DD", minWidth: 130, paddingTop: 2 }}>{item.label}</div>
+                      <div key={item.label} className="hiw-row" style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "#534AB7", minWidth: 130, paddingTop: 2 }}>{item.label}</div>
                         <div style={{ fontSize: 13, color: item.color, lineHeight: 1.5 }} dangerouslySetInnerHTML={{ __html: item.value }} />
                       </div>
                     ))}
@@ -209,7 +202,7 @@ export default function HowItWorks() {
                 task: "Practice session",
                 detail: "Different domain. Continues from Monday's gaps.",
                 color: "#FAEEDA",
-                textColor: "#B36B0A",
+                textColor: "#8A4B00",
               },
               {
                 day: "Wednesday",
@@ -232,13 +225,13 @@ export default function HowItWorks() {
                 day: "Thursday",
                 task: "Practice session",
                 detail: "Final session of the week. Light review + new questions on the next gap.",
-                color: "#F5F2EC",
+                color: "#FFFFFF",
                 textColor: "#444",
               },
               {
                 day: "Friday",
                 task: "Parent report",
-                detail: "Session optional on Friday. Check the parent report in your dashboard. Three things: improved, still hard, next week.",
+                detail: "Your Friday letter arrives by email: what improved, what's still hard and what's next. A practice session is optional.",
                 color: "#EEEDFE",
                 textColor: "#534AB7",
               },
@@ -246,8 +239,8 @@ export default function HowItWorks() {
                 day: "Weekend",
                 task: "Optional",
                 detail: "One extra session if time allows. Not required.",
-                color: "#F5F2EC",
-                textColor: "#888",
+                color: "#FFFFFF",
+                textColor: "#6B675C",
               },
             ].map((item) => (
               <div key={item.day} style={{ background: item.color, borderRadius: 16, padding: "20px" }}>
@@ -278,11 +271,11 @@ export default function HowItWorks() {
                 title: "Not a replacement for school",
                 body: "ClassUp is a practice and coaching layer. It works best alongside a good classroom teacher. If your child's school is struggling, ClassUp will help at the margins, but it won't fix a structural problem.",
                 color: "#FAEEDA",
-                textColor: "#B36B0A",
+                textColor: "#8A4B00",
               },
               {
                 title: "Not a homework helper",
-                body: "Luna and Leo are NAPLAN coaches. They don't help with school assignments, general maths homework, or other subjects. They are focused on the four NAPLAN domains. That focus is a feature, not a limitation.",
+                body: "Luna and Leo are NAPLAN coaches. They don't help with school assignments, general maths homework, or other subjects. They focus on three NAPLAN domains: Numeracy, Reading and Language Conventions. That focus is a feature, not a limitation.",
                 color: "#EEEDFE",
                 textColor: "#534AB7",
               },
@@ -295,7 +288,7 @@ export default function HowItWorks() {
               {
                 title: "Not a one-week fix",
                 body: "The coaching works over weeks, not days. A child who starts one week before NAPLAN will not see the same results as a child who starts 8 weeks before. The earlier you start, the more gaps you can close. Last-minute cramming is not what we're designed for.",
-                color: "#F5F2EC",
+                color: "#FFFFFF",
                 textColor: "#444",
               },
             ].map((item) => (
@@ -331,7 +324,8 @@ export default function HowItWorks() {
       <style>{`
         @media (max-width: 767px) {
           .step-grid { grid-template-columns: 1fr !important; }
-          .week-grid { grid-template-columns: 1fr 1fr !important; }
+          .week-grid { grid-template-columns: 1fr !important; gap: 12px !important; margin-bottom: 12px !important; }
+          .hiw-row { flex-direction: column; gap: 2px !important; }
           .limits-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>

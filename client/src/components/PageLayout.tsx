@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
+import { keepTogether } from "@/lib/keepTogether";
 import { FoundersBanner, TopNav } from "./Nav";
 import { Footer } from "./Footer";
 import { AskLunaButton, StickyCTA } from "./ClassUpUI";
@@ -17,8 +18,11 @@ export function PageLayout({
   showAskLuna = true,
   cta,
 }: PageLayoutProps) {
+  const page = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => (page.current ? keepTogether(page.current) : undefined), []);
+
   return (
-    <div style={{ minHeight: "100vh", background: "#F5F2EC" }}>
+    <div ref={page} style={{ minHeight: "100vh", background: "#F5F2EC" }}>
       <FoundersBanner cta={cta} />
       <TopNav cta={cta} />
       <main>{children}</main>
