@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { SpotlightCards, SpotlightLinks } from "./MenuSpotlight";
 import {
   APP_URL,
   DIAGNOSTIC_URL,
@@ -10,7 +11,9 @@ import {
 // ============================================================
 // FOUNDERS BANNER
 // ============================================================
-export function FoundersBanner() {
+type PageCta = { href: string; label: string };
+
+export function FoundersBanner({ cta }: { cta?: PageCta }) {
   return (
     <div className="cu-founders-banner">
       <div
@@ -33,6 +36,7 @@ export function FoundersBanner() {
           }}
         >
           <span
+            className="founders-eyebrow"
             style={{
               fontSize: 10,
               fontWeight: 700,
@@ -43,13 +47,14 @@ export function FoundersBanner() {
           >
             SUMMER PROGRAM
           </span>
-          <span style={{ fontSize: 13, color: "#CCC" }}>
-            The free holiday program runs until {HOLIDAY_PROGRAM_END}. The first
-            100 families get a place; after that you join the queue.
+          <span style={{ fontSize: 13, color: "#CCC", textWrap: "pretty" }}>
+            Free until{" "}
+            <span style={{ whiteSpace: "nowrap" }}>{HOLIDAY_PROGRAM_END}</span>{" "}
+            for the first 100 families.
           </span>
         </div>
         <a
-          href={DIAGNOSTIC_URL}
+          href={cta?.href ?? DIAGNOSTIC_URL}
           className="founders-cta-link"
           style={{
             fontSize: 12,
@@ -59,7 +64,7 @@ export function FoundersBanner() {
             whiteSpace: "nowrap",
           }}
         >
-          Start free diagnostic →
+          {cta?.label ?? "Start free diagnostic"} →
         </a>
       </div>
     </div>
@@ -69,17 +74,16 @@ export function FoundersBanner() {
 // ============================================================
 // TOP NAV
 // ============================================================
+// Order set by Rahul, 26 Dec 2026: the coach and the practice tests sit between NAPLAN and Pricing.
 const NAV_LINKS = [
-  { label: "NAPLAN", href: "/naplan" },
-  { label: "Practice tests", href: "/naplan-practice-tests" },
-  { label: "Coaches", href: "/coaches" },
-  { label: "Try the coach", href: "/try-the-coach" },
   { label: "How it works", href: "/how-it-works" },
+  { label: "NAPLAN", href: "/naplan" },
+  { label: "Try the coach", href: "/try-the-coach", spotlight: true },
+  { label: "Practice tests", href: "/naplan-practice-tests", spotlight: true },
   { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
 ];
 
-export function TopNav() {
+export function TopNav({ cta }: { cta?: PageCta }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [location] = useLocation();
 
@@ -146,7 +150,9 @@ export function TopNav() {
 
           {/* Desktop nav links — hidden on mobile via CSS */}
           <div className="nav-desktop-links">
-            {NAV_LINKS.map(link => (
+            {NAV_LINKS.map(link => link.spotlight ? (
+              link.href === "/try-the-coach" && <SpotlightLinks key={link.href} />
+            ) : (
               <Link
                 key={link.href}
                 href={link.href}
@@ -155,7 +161,7 @@ export function TopNav() {
                   fontWeight: 600,
                   color: location === link.href ? "#1A1A1A" : "#666",
                   textDecoration: "none",
-                  padding: "6px 12px",
+                  padding: "6px 9px",
                   borderRadius: 999,
                   background:
                     location === link.href ? "#F5F2EC" : "transparent",
@@ -185,11 +191,11 @@ export function TopNav() {
             </a>
             {/* CTA — desktop only */}
             <a
-              href={DIAGNOSTIC_URL}
+              href={cta?.href ?? DIAGNOSTIC_URL}
               className="cu-btn-primary nav-cta-desktop"
               style={{ fontSize: 13, padding: "10px 18px" }}
             >
-              {CTA_LABEL} →
+              {cta?.label ?? "Free diagnostic"} →
             </a>
             {/* Hamburger — mobile only */}
             <button
@@ -228,6 +234,8 @@ export function TopNav() {
           </div>
         </nav>
 
+        <SpotlightCards />
+
         {/* Mobile menu overlay */}
         {menuOpen && (
           <div
@@ -247,7 +255,7 @@ export function TopNav() {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                marginBottom: 40,
+                marginBottom: 24,
               }}
             >
               <span
@@ -295,6 +303,20 @@ export function TopNav() {
                 </Link>
               ))}
               <Link
+                href="/blog"
+                style={{
+                  fontSize: 24,
+                  fontWeight: 800,
+                  color: "#FFF",
+                  textDecoration: "none",
+                  padding: "14px 0",
+                  borderBottom: "1px solid rgba(255,255,255,0.2)",
+                  display: "block",
+                }}
+              >
+                Blog
+              </Link>
+              <Link
                 href="/about"
                 style={{
                   fontSize: 24,
@@ -319,7 +341,7 @@ export function TopNav() {
               }}
             >
               <a
-                href={DIAGNOSTIC_URL}
+                href={cta?.href ?? DIAGNOSTIC_URL}
                 className="cu-btn-primary"
                 style={{
                   background: "#FFF",
@@ -331,7 +353,7 @@ export function TopNav() {
                   fontSize: 16,
                 }}
               >
-                {CTA_LABEL} →
+                {cta?.label ?? CTA_LABEL} →
               </a>
               <a
                 href={`${APP_URL}/sign-in`}
@@ -384,8 +406,18 @@ export function TopNav() {
           }
           }
         @media (max-width: 767px) {
-          .founders-cta-link {
-            display: none;
+          .founders-cta-link,
+          .founders-eyebrow {
+            display: none !important;
+          }
+          .cu-founders-banner {
+            padding: 9px 12px !important;
+            text-align: center;
+          }
+          .cu-founders-banner .container,
+          .cu-founders-banner .container > div {
+            justify-content: center !important;
+            padding: 0;
           }
         }
       `}</style>

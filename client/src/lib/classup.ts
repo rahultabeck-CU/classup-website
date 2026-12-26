@@ -1,7 +1,10 @@
 // ClassUp shared constants and data
 // VERBATIM sample questions -- do NOT modify any text, options, answers, or explanations
 
+/** Where links to the app go. The staging branch points this at the staging app (vite.config.ts). */
 export const APP_URL = import.meta.env.VITE_APP_URL ?? "https://app.classup.com.au";
+/** Background calls (voice demo, feedback) always use the live app. */
+export const APP_API_URL = "https://app.classup.com.au";
 export const DIAGNOSTIC_URL = `${APP_URL}/auth/sign-up?intent=diagnostic`;
 // Free holiday program, open to all families: first 100 get a place, then a queue. The app grants access until this date.
 export const HOLIDAY_PROGRAM_END = "28 January 2027";

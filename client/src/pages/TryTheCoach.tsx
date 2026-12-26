@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Link } from "wouter";
+import { FREE_TEST_URL } from "@/components/practice/PracticeTestParts";
 import { PageLayout } from "@/components/PageLayout";
 import { CoachAvatar } from "@/components/ClassUpUI";
 import { VoiceDemo } from "@/components/VoiceDemo";
@@ -251,6 +253,34 @@ export default function TryTheCoach() {
               <li>Please leave out your child's name and other details while you talk.</li>
               <li>You'll need a microphone and permission from your browser. Headphones avoid echo.</li>
             </ul>
+          </div>
+        </div>
+      </section>
+      <section id="meet" style={{ padding: "44px 0 56px" }}>
+        <div className="container" style={{ maxWidth: 860 }}>
+          <h2 style={{ fontSize: "clamp(26px,4vw,36px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, margin: "0 0 18px" }}>
+            Meet Luna and Leo
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 16 }}>
+            {([
+              ["luna-wave", "Luna", "Calm, one step at a time. She slows down at the hard part and asks the question from another angle.", "/coaches/luna", "#E6E3FC"],
+              ["leo-wink", "Leo", "Direct and full of energy. He names the slip, shows the way through in a sentence or two, and moves on.", "/coaches/leo", "#EAF3DE"],
+            ] as const).map(([img, who, text, href, bg]) => (
+              <Link key={who} href={href} style={{ display: "grid", gridTemplateColumns: "112px 1fr", gap: 16, alignItems: "center", background: bg, borderRadius: 22, padding: 14, textDecoration: "none", color: "#1A1A1A" }}>
+                <img src={`/images/menu/${img}.webp`} alt="" width={112} height={132} loading="lazy" style={{ width: 112, height: 132, objectFit: "cover", objectPosition: "top", borderRadius: 14 }} />
+                <span>
+                  <strong style={{ fontSize: 20, fontWeight: 800 }}>{who}</strong>
+                  <span style={{ display: "block", fontSize: 15, lineHeight: 1.45, margin: "4px 0 8px", textWrap: "pretty" }}>{text}</span>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: "#463D9F" }}>More about {who}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div style={{ marginTop: 20, background: "#FFEDC2", borderRadius: 22, padding: "22px 24px", display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
+            <p style={{ margin: 0, fontSize: 19, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.25, flex: "1 1 300px", textWrap: "balance" }}>
+              Now see what your child would need help with. Their first full practice test is free.
+            </p>
+            <a href={FREE_TEST_URL} className="cu-btn-primary" style={{ fontSize: 15, padding: "15px 26px" }}>Take a free test</a>
           </div>
         </div>
       </section>

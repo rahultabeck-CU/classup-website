@@ -1,14 +1,130 @@
+import { APP_URL } from "@/lib/classup";
+
 import React from "react";
 import "./practice-tests.css";
+import { tidy } from "@/lib/tidyText";
 
 // Shared pieces of the practice tests page, the pricing page and the home page section.
 // Prices, limits and dates match the app (lib/mock/pass-copy.ts, lib/billing/offer-copy.ts and the
 // knowledge base): change them together. The screenshots are ClassUp's own test screens with sample
 // questions that are not in the question bank.
 
+/** Sign-up page about practice tests; after sign-up the parent lands on the tests, not the diagnostic. */
+export const FREE_TEST_URL =
+  `${APP_URL}/auth/sign-up?goal=tests&utm_source=website&utm_medium=cta&utm_campaign=practice-tests`;
+
+const MISTAKE_OPTIONS = [
+  {
+    l: "A",
+    t: "$8",
+    tag: "Right answer",
+    bg: "#F0FDF4",
+    line: "#22C55E",
+    ink: "#166534",
+  },
+  { l: "B", t: "$36", tag: "", bg: "#FFFFFF", line: "#E3DFD2", ink: "" },
+  {
+    l: "C",
+    t: "$42",
+    tag: "Ruby's answer",
+    bg: "#FFFBEB",
+    line: "#F59E0B",
+    ink: "#92400E",
+  },
+  { l: "D", t: "$92", tag: "", bg: "#FFFFFF", line: "#E3DFD2", ink: "" },
+];
+
+/** One explained question, laid out like the app's page. A sample question that is not in the bank. */
+export function SampleMistake() {
+  const label = { margin: "18px 0 4px", fontSize: "15px", fontWeight: "800" };
+  return tidy(
+    <article
+      style={{
+        background: "#FFFFFF",
+        color: "#1A1A1A",
+        borderRadius: "24px",
+        border: "1px solid #DDD8CA",
+        boxShadow: "0 22px 54px rgba(60, 50, 130, 0.14)",
+        overflow: "hidden",
+        fontSize: "16px",
+        lineHeight: "1.5",
+      }}
+    >
+      <div
+        style={{
+          background: "#1A1A1A",
+          color: "#FFFFFF",
+          padding: "12px 24px",
+          display: "flex",
+          justifyContent: "space-between",
+          gap: "12px",
+          fontSize: "14px",
+          fontWeight: "600",
+        }}
+      >
+        <span>Question 17, Numeracy</span>
+        <span style={{ color: "#C9C4FF" }}>Sample question</span>
+      </div>
+      <div style={{ padding: "clamp(20px, 5cqi, 30px)" }}>
+        <p style={{ margin: "0 0 16px", fontSize: "19px" }}>
+          Movie tickets cost $14 each. A family buys 3 tickets and pays with a
+          $50 note. How much change do they get?
+        </p>
+        <ul
+          style={{
+            margin: "0",
+            padding: "0",
+            listStyle: "none",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "10px",
+          }}
+        >
+          {MISTAKE_OPTIONS.map(o => (
+            <li
+              key={o.l}
+              style={{
+                background: o.bg,
+                border: `1.5px solid ${o.line}`,
+                borderRadius: "12px",
+                padding: "11px 14px",
+              }}
+            >
+              <strong>{o.l}</strong>&nbsp; {o.t}
+              {o.tag && (
+                <span
+                  style={{
+                    display: "block",
+                    fontSize: "13px",
+                    fontWeight: "700",
+                    color: o.ink,
+                  }}
+                >
+                  {o.tag}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <h3 style={label}>How to work it out</h3>
+        <p style={{ margin: "0" }}>
+          3 tickets cost 3 × $14 = $42.
+          <br />
+          The change is $50 − $42 = $8.
+        </p>
+        <h3 style={label}>Where children often slip</h3>
+        <p style={{ margin: "0" }}>
+          They stop after the first step. $42 is what the tickets cost, not the
+          change. Go back and read what the question asked for.
+        </p>
+      </div>
+    </article>
+  ) as React.ReactElement;
+}
+
 /** An example of the parent's result. Ruby is not a real child. */
 export function SampleResult() {
-  return (
+  return tidy(
     <article
       style={{
         containerType: "inline-size",
@@ -266,7 +382,7 @@ export function SampleResult() {
         </p>
       </div>
     </article>
-  );
+  ) as React.ReactElement;
 }
 
 const WHITE = {
@@ -287,7 +403,7 @@ const WAYS = [
     per: "until 28 January 2027, no card",
     tests: "1 test a week in each subject",
     more: "Plus the diagnostic, daily practice, Luna or Leo as a coach, and weekly parent emails. First 100 families, then a waiting list.",
-    foot: "Claim your free place",
+    foot: "Take a free test",
     isLink: true,
     isText: false,
     bg: "#534AB7",
@@ -307,7 +423,7 @@ const WAYS = [
     price: "$29",
     per: "paid once, for one child",
     tests: "Shows where your child stands",
-    more: "Tests only, no coach. Up to 4 a week in each subject until 22 March 2027. Does not renew. Get $29 off your first month if you move to the Coach Plan.",
+    more: "Up to 12 tests a week, 4 in each subject, until 22 March 2027. Tests only, no coach. Does not renew. Not for you? Ask within 30 days of buying, and before 10 March 2027, and we refund the $29. Move to the Coach Plan and it comes off your first month.",
     foot: "Want it now? Email rahul@classup.com.au and we will set it up.",
   },
   {
@@ -325,7 +441,7 @@ const WAYS = [
 ];
 
 export function WaysToGetTests() {
-  return (
+  return tidy(
     <div
       style={{
         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -421,7 +537,7 @@ export function WaysToGetTests() {
                 {w.isLink && (
                   <>
                     <a
-                      href="/holiday"
+                      href={FREE_TEST_URL}
                       style={{
                         display: "block",
                         textAlign: "center",
@@ -465,12 +581,12 @@ export function WaysToGetTests() {
         Prices include GST.
       </p>
     </div>
-  );
+  ) as React.ReactElement;
 }
 
 /** Home page section. */
 export function PracticeTestsHomeSection() {
-  return (
+  return tidy(
     <div className="pt-page">
       <section
         style={{
@@ -803,7 +919,7 @@ export function PracticeTestsHomeSection() {
         </div>
       </section>
     </div>
-  );
+  ) as React.ReactElement;
 }
 
 export type FaqItem = { q: string; a: string };
@@ -811,7 +927,7 @@ export type FaqItem = { q: string; a: string };
 /** Answers stay in the page when closed, so search engines and find-in-page can read them. */
 export function FaqList({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = React.useState<Record<number, boolean>>({ 0: true });
-  return (
+  return tidy(
     <div>
       {items.map((f, i) => (
         <div key={f.q} style={{ borderTop: "1px solid #D9D4C5" }}>
@@ -867,7 +983,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
         </div>
       ))}
     </div>
-  );
+  ) as React.ReactElement;
 }
 
 export function faqSchema(items: FaqItem[]) {
