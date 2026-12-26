@@ -57,7 +57,8 @@ function BlogLayout({ post, children }: { post: typeof BLOG_POSTS[0]; children: 
       </section>
       <style>{`
         @media (max-width: 767px) {
-          .blog-post-grid { grid-template-columns: 1fr !important; }
+          .blog-post-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .blog-body th, .blog-body td { padding: 10px 8px !important; font-size: 13px !important; }
         }
         .blog-body p { font-size: 15px; color: #333; line-height: 1.8; margin-bottom: 20px; }
         .blog-body h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #1A1A1A; margin: 36px 0 12px; }
@@ -2183,7 +2184,7 @@ export function BlogPostNaplanTestDay() {
 
         <h2>The four tests, in order</h2>
         <div style={{ overflowX: "auto" }}>
-        <table>
+        <div style={{ overflowX: "auto" }}><table>
           <thead>
             <tr>
               <th>Test</th>
@@ -2195,30 +2196,30 @@ export function BlogPostNaplanTestDay() {
           <tbody>
             <tr>
               <td>1. Writing</td>
-              <td>42 minutes</td>
-              <td>42 minutes</td>
+              <td>42&nbsp;min</td>
+              <td>42&nbsp;min</td>
               <td>One writing task, sat online</td>
             </tr>
             <tr>
               <td>2. Reading</td>
-              <td>50 minutes</td>
-              <td>65 minutes</td>
+              <td>50&nbsp;min</td>
+              <td>65&nbsp;min</td>
               <td>Informative, imaginative and persuasive texts, then related questions</td>
             </tr>
             <tr>
               <td>3. Conventions of language</td>
-              <td>45 minutes</td>
-              <td>45 minutes</td>
+              <td>45&nbsp;min</td>
+              <td>45&nbsp;min</td>
               <td>Spelling, grammar and punctuation</td>
             </tr>
             <tr>
               <td>4. Numeracy</td>
-              <td>50 minutes</td>
-              <td>65 minutes</td>
+              <td>50&nbsp;min</td>
+              <td>65&nbsp;min</td>
               <td>Number, algebra, measurement, space, statistics and probability</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         </div>
         <p>
           Times are the allocations under normal test conditions. Years 5 and 7 writing tests start on day 1, and conventions of
@@ -2634,10 +2635,10 @@ export function BlogPostNaplanY5vY7() {
               <tr><th>Test</th><th>Year 5</th><th>Year 7</th></tr>
             </thead>
             <tbody>
-              <tr><td>Writing</td><td>42 minutes</td><td>42 minutes</td></tr>
-              <tr><td>Reading</td><td>50 minutes</td><td>65 minutes</td></tr>
-              <tr><td>Conventions of language</td><td>45 minutes</td><td>45 minutes</td></tr>
-              <tr><td>Numeracy</td><td>50 minutes</td><td>65 minutes</td></tr>
+              <tr><td>Writing</td><td>42&nbsp;min</td><td>42&nbsp;min</td></tr>
+              <tr><td>Reading</td><td>50&nbsp;min</td><td>65&nbsp;min</td></tr>
+              <tr><td>Conventions of language</td><td>45&nbsp;min</td><td>45&nbsp;min</td></tr>
+              <tr><td>Numeracy</td><td>50&nbsp;min</td><td>65&nbsp;min</td></tr>
             </tbody>
           </table>
         </div>
