@@ -18,9 +18,9 @@ function BlogLayout({ post, children }: { post: typeof BLOG_POSTS[0]; children: 
             <article>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
                 <span style={{ background: post.categoryColor, color: post.categoryTextColor, fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999 }}>{post.category}</span>
-                <span style={{ fontSize: 12, color: "#888" }}>{post.date}</span>
-                <span style={{ fontSize: 12, color: "#888" }}>·</span>
-                <span style={{ fontSize: 12, color: "#888" }}>{post.readTime}</span>
+                <span style={{ fontSize: 12, color: "#6B675C" }}>{post.date}</span>
+                <span style={{ fontSize: 12, color: "#6B675C" }}>·</span>
+                <span style={{ fontSize: 12, color: "#6B675C" }}>{post.readTime}</span>
               </div>
               <h1 className="cu-h1 mb-3">{post.title}</h1>
               <p style={{ fontSize: 18, color: "#666", fontStyle: "italic", marginBottom: 32, lineHeight: 1.5 }}>{post.subtitle}</p>
@@ -30,7 +30,7 @@ function BlogLayout({ post, children }: { post: typeof BLOG_POSTS[0]; children: 
             </article>
             <div style={{ position: "sticky", top: 100 }}>
               <div style={{ background: "#EEEDFE", borderRadius: 20, padding: 24, marginBottom: 20 }}>
-                <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>FREE DIAGNOSTIC</div>
+                <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>FREE DIAGNOSTIC</div>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.6, marginBottom: 16 }}>
                   See exactly where your child stands. Free. No credit card.
                 </p>
@@ -45,7 +45,7 @@ function BlogLayout({ post, children }: { post: typeof BLOG_POSTS[0]; children: 
                     <Link key={p.slug} href={`/blog/${p.slug}`} style={{ textDecoration: "none" }}>
                       <div style={{ padding: "10px 14px", background: "#F5F2EC", borderRadius: 10 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, color: "#1A1A1A", marginBottom: 2, lineHeight: 1.3 }}>{p.title}</div>
-                        <div style={{ fontSize: 11, color: "#888" }}>{p.readTime}</div>
+                        <div style={{ fontSize: 11, color: "#6B675C" }}>{p.readTime}</div>
                       </div>
                     </Link>
                   ))}
@@ -116,7 +116,7 @@ export function BlogPostWhyWeBuilt() {
         <p>The market had plenty of "more practice". It had almost nothing that was genuinely diagnostic.</p>
 
         <h2>What we built instead</h2>
-        <p>ClassUp starts with a free diagnostic (about 15 minutes a subject) that maps your child's performance across three NAPLAN domains: <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link>, <Link href="/naplan-year-5-reading" style={{ color: "#7F77DD", fontWeight: 600 }}>Reading</Link>, and Language Conventions. The diagnostic does not just score them. It identifies the specific sub-skills that are weak, so the coaching that follows is targeted from the first session.</p>
+        <p>ClassUp starts with a free diagnostic (about 15 minutes a subject) that maps your child's performance across three NAPLAN domains: <Link href="/naplan-year-5-numeracy" style={{ color: "#534AB7", fontWeight: 600 }}>Numeracy</Link>, <Link href="/naplan-year-5-reading" style={{ color: "#534AB7", fontWeight: 600 }}>Reading</Link>, and Language Conventions. The diagnostic does not just score them. It identifies the specific sub-skills that are weak, so the coaching that follows is targeted from the first session.</p>
         <p>After the diagnostic, your child is matched with a coach, either Luna or Leo, who works on exactly those gaps. Not a fixed curriculum. Not a worksheet. A coach who gives a different question on the same skill until it is solid, and who explains the specific reasoning error, not just "incorrect".</p>
         <p>Sessions are short and fit around family life. What matters is that the practice is aimed at the right skills, so every session counts.</p>
 
@@ -126,7 +126,7 @@ export function BlogPostWhyWeBuilt() {
         <p>The diagnostic is free because we wanted every family to be able to see where their child actually stands, not just the families who can afford a private tutor. The ClassUp Coach Plan is $59 per month because that is what it costs to build and maintain something that actually works at this level of specificity.</p>
 
         <h3>A note on what ClassUp is not</h3>
-        <p>ClassUp is not a replacement for school. It is not a guarantee of a particular NAPLAN result. It is a targeted preparation tool for children in <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> who have specific, identifiable gaps in the skills NAPLAN tests. If your child's gaps are different from what NAPLAN covers, ClassUp is not the right tool. But if they are preparing for NAPLAN and you want to know exactly where to focus, this is what we built it for.</p>
+        <p>ClassUp is not a replacement for school. It is not a guarantee of a particular NAPLAN result. It is a targeted preparation tool for children in <Link href="/naplan-year-5" style={{ color: "#534AB7", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#534AB7", fontWeight: 600 }}>Year 7</Link> who have specific, identifiable gaps in the skills NAPLAN tests. If your child's gaps are different from what NAPLAN covers, ClassUp is not the right tool. But if they are preparing for NAPLAN and you want to know exactly where to focus, this is what we built it for.</p>
         <p>Kavya is our quality standard. She is also our most honest critic.</p>
         <InPostCTA />
       </div>
@@ -163,33 +163,33 @@ export function BlogPostWhatNAPLANTests() {
         schemaMarkup={BLOG_WHAT_SCHEMA}
       />
       <div className="blog-body">
-        <p>NAPLAN tests four specific domains: Numeracy, Reading, Language Conventions, and Writing. It does not test general intelligence, creativity, or your child's ability to learn new things. Understanding exactly what is and is not assessed is the most useful thing a parent can know before starting any preparation programme.</p>
+        <p>NAPLAN tests four specific domains: Numeracy, Reading, Language Conventions, and Writing. It does not test general intelligence, creativity, or your child's ability to learn new things. Understanding exactly what is and is not assessed is the most useful thing a parent can know before starting any preparation program.</p>
 
         <p><strong>ClassUp currently covers three of these four domains: Numeracy, Reading, and Language Conventions. We do not provide Writing coaching.</strong></p>
 
         <h2>The four domains</h2>
 
         <h3>Numeracy</h3>
-        <p>Numeracy covers three sub-domains: Number and Algebra, Measurement and Geometry, and Statistics and Probability. The questions are multiple choice and short answer. Since 2023, NAPLAN has been delivered as an adaptive online test, which means the difficulty of questions adjusts based on your child's responses. A child who answers correctly will see harder questions; one who struggles will see easier ones. The final score reflects both the number of correct answers and the difficulty of the questions attempted.</p>
-        <p>The most common <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> Numeracy gaps are place value with four-digit numbers, fractions and decimals, and area and perimeter. The most common <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> gaps are algebraic order of operations, negative numbers, and proportional reasoning. Knowing which sub-domain is weak is more useful than knowing the overall Numeracy score.</p>
+        <p>Numeracy covers six strands: number, algebra, measurement, space, statistics and probability. The questions are multiple choice, typed answers and on-screen tasks such as drag-and-drop. The online test is adaptive, which means the difficulty of questions adjusts based on your child's responses. A child who answers correctly will see harder questions; one who struggles will see easier ones. The final score reflects both the number of correct answers and the difficulty of the questions attempted.</p>
+        <p>The most common <Link href="/naplan-year-5" style={{ color: "#534AB7", fontWeight: 600 }}>Year 5</Link> Numeracy gaps are place value with four-digit numbers, fractions and decimals, and area and perimeter. The most common <Link href="/naplan-year-7" style={{ color: "#534AB7", fontWeight: 600 }}>Year 7</Link> gaps are algebraic order of operations, negative numbers, and proportional reasoning. Knowing which strand is weak is more useful than knowing the overall Numeracy score.</p>
 
         <h3>Reading</h3>
         <p>Reading tests comprehension across three text types: narrative, informational, and persuasive. Questions are designed to assess three cognitive processes. The first is locating and retrieving: the answer is in the text and the child needs to find it. The second is integrating and interpreting: the child needs to connect ideas from different parts of the text. The third is reflecting and evaluating: the child needs to think beyond the text, considering the author's purpose or the effect of a particular word choice.</p>
-        <p>Many children are strong at locating and retrieving but weaker at the higher-order processes. A child who reads fluently but scores below expectation in <Link href="/naplan-year-5-reading" style={{ color: "#7F77DD", fontWeight: 600 }}>Reading</Link> is usually struggling with integrating and evaluating, not with reading itself.</p>
+        <p>Many children are strong at locating and retrieving but weaker at the higher-order processes. A child who reads fluently but scores below expectation in <Link href="/naplan-year-5-reading" style={{ color: "#534AB7", fontWeight: 600 }}>Reading</Link> is usually struggling with integrating and evaluating, not with reading itself.</p>
 
         <h3>Language Conventions</h3>
         <p>Language Conventions covers spelling, grammar, and punctuation. The online test includes an audio component for spelling: your child hears the word read aloud and must type it correctly. This catches children who have learned to recognise correct spelling visually but cannot produce it from memory. If your child has only practised from printed materials, the audio component can be a genuine surprise.</p>
         <p>Grammar and punctuation questions cover sentence structure, verb tense, subject-verb agreement, apostrophes, commas, and capital letters. These are explicitly taught in the Australian Curriculum from Foundation year onwards, so gaps here usually reflect inconsistent practice rather than a fundamental misunderstanding.</p>
 
         <h3>Writing</h3>
-        <p>Writing is the only domain where your child produces an extended response. One piece of writing, 42 minutes, marked against 10 criteria covering audience, text structure, ideas, vocabulary, cohesion, paragraphing, sentence structure, punctuation, spelling, and character and setting (for narrative). The text type alternates between persuasive and narrative each year, though ACARA does not announce in advance which type will appear.</p>
+        <p>Writing is the only domain where your child produces an extended response. One piece of writing, 42 minutes, marked against 10 criteria covering audience, text structure, ideas, vocabulary, cohesion, paragraphing, sentence structure, punctuation, spelling, and character and setting (for narrative). The text type is either persuasive or narrative, and it is revealed on the day.</p>
 
         <h2>What NAPLAN does not test</h2>
         <p>NAPLAN does not test general knowledge, science, history, or any subject-specific content outside literacy and numeracy. It does not test oral communication, visual arts, or physical education. It does not measure effort, curiosity, or the ability to learn new things quickly.</p>
-        <p>This matters because parents sometimes interpret a low NAPLAN score as a reflection of their child's overall ability. It is not. NAPLAN is a narrow measure of specific, learnable skills that are explicitly taught in the Australian Curriculum. If your child is below the expected band for their year level, it means those specific skills need more targeted practice. It does not mean anything broader than that.</p>
+        <p>This matters because parents sometimes interpret a low NAPLAN score as a reflection of their child's overall ability. It is not. NAPLAN is a narrow measure of specific, learnable skills that are explicitly taught in the Australian Curriculum. If your child is below the expected level for their year, it means those specific skills need more targeted practice. It does not mean anything broader than that.</p>
 
         <h2>How to use this information</h2>
-        <p>The most useful thing you can do with this breakdown is identify which domain and which sub-domain is weakest for your child, and then focus preparation time there. A child who is strong in <Link href="/naplan-year-5-reading" style={{ color: "#7F77DD", fontWeight: 600 }}>Reading</Link> and <Link href="/naplan-year-5-language-conventions" style={{ color: "#7F77DD", fontWeight: 600 }}>Language Conventions</Link> but weak in <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link> should spend most of their preparation time on Numeracy, specifically on the sub-domain where the gap is largest. Generic practice papers spread time evenly across all domains, which is inefficient if the gaps are concentrated in one area.</p>
+        <p>The most useful thing you can do with this breakdown is identify which domain and which sub-domain is weakest for your child, and then focus preparation time there. A child who is strong in <Link href="/naplan-year-5-reading" style={{ color: "#534AB7", fontWeight: 600 }}>Reading</Link> and <Link href="/naplan-year-5-language-conventions" style={{ color: "#534AB7", fontWeight: 600 }}>Language Conventions</Link> but weak in <Link href="/naplan-year-5-numeracy" style={{ color: "#534AB7", fontWeight: 600 }}>Numeracy</Link> should spend most of their preparation time on Numeracy, specifically on the sub-domain where the gap is largest. Generic practice papers spread time evenly across all domains, which is inefficient if the gaps are concentrated in one area.</p>
         <InPostCTA />
       </div>
     </BlogLayout>
@@ -310,7 +310,7 @@ const BLOG_RESULTS_SCHEMA = [
   },
 ];
 
-const BLOG_LINK: React.CSSProperties = { color: "#7F77DD", fontWeight: 600 };
+const BLOG_LINK: React.CSSProperties = { color: "#534AB7", fontWeight: 600 };
 
 export function BlogPostReadResults() {
   const post = BLOG_POSTS.find((p) => p.slug === "how-to-read-naplan-results")!;
@@ -328,10 +328,10 @@ export function BlogPostReadResults() {
         <h2>The four proficiency levels (there are no more "bands")</h2>
         <p>Since 2023, NAPLAN results use four proficiency levels instead of the old ten bands. Each of your child's tests, Numeracy, Reading, Writing, and Conventions of Language, gets one of:</p>
         <ul>
-          <li><strong>Exceeding</strong>, your child's result is well above what's expected at their year level.</li>
-          <li><strong>Strong</strong>, your child's result meets the challenging-but-reasonable expectations for their year level. This is a good result.</li>
-          <li><strong>Developing</strong>, your child is working towards the expectations for their year level. Some skills need building.</li>
-          <li><strong>Needs additional support</strong>, your child's result suggests they're not yet meeting year-level expectations and would benefit from targeted help.</li>
+          <li><strong>Exceeding</strong>: your child's result is well above what's expected at their year level.</li>
+          <li><strong>Strong</strong>: your child's result meets the challenging-but-reasonable expectations for their year level. This is a good result.</li>
+          <li><strong>Developing</strong>: your child is working towards the expectations for their year level. Some skills need building.</li>
+          <li><strong>Needs additional support</strong>: your child's result suggests they're not yet meeting year-level expectations and would benefit from targeted help.</li>
         </ul>
         <p>Two things parents often misread. First, "Strong" is not second place: it means your child is where they should be. Second, "Developing" is not failing: it's a signal, arriving early enough in the year to act on. For a full breakdown of each level and how to read the report, see <Link href="/naplan/proficiency-levels-explained" style={BLOG_LINK}>proficiency levels explained</Link>.</p>
 
@@ -345,13 +345,13 @@ export function BlogPostReadResults() {
         <ul>
           <li><strong>Exceeding:</strong> celebrate it, then keep them stretched. Boredom is the risk, not gaps.</li>
           <li><strong>Strong:</strong> your child is on track. If you do anything, target the one or two areas where the school report or their teacher says they wobble, not a blanket program.</li>
-          <li><strong>Developing:</strong> this is the level where targeted help pays off most. Find the specific gaps and work on those, in short sessions, well before next March. Avoid the panic-buy of generic worksheet packs, practising everything is practising nothing.</li>
+          <li><strong>Developing:</strong> this is the level where targeted help pays off most. Find the specific gaps and work on those, in short sessions, well before next March. Avoid the panic-buy of generic worksheet packs: practising everything is practising nothing.</li>
           <li><strong>Needs additional support:</strong> talk to your child's teacher first. They see your child daily and the school may already have support in motion. Then build a simple, specific plan around the actual gaps. Progress at this level comes from precision and consistency, not volume.</li>
         </ul>
         <p>Whichever level your child sits at, the year-level hubs walk through preparation in context, <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN</Link> and <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN</Link>.</p>
 
         <h2>The question the report can't answer, "which gaps?"</h2>
-        <p>Whatever the level, the useful next step is the same: find out precisely where your child stands, skill by skill. That's what ClassUp's free diagnostic does, it maps your child's <Link href="/naplan-year-5-numeracy" style={BLOG_LINK}>numeracy</Link>, reading, and language conventions skills and gives you an honest report: what's solid, what's wobbly, and what to work on first. No inflated promises, no green-tick theatre. If your child is struggling with something, we tell you, because that's the whole point.</p>
+        <p>Whatever the level, the useful next step is the same: find out precisely where your child stands, skill by skill. That's what ClassUp's free diagnostic does: it maps your child's <Link href="/naplan-year-5-numeracy" style={BLOG_LINK}>numeracy</Link>, reading, and language conventions skills and gives you an honest report: what's solid, what's wobbly, and what to work on first. No inflated promises, no green-tick theatre. If your child is struggling with something, we tell you, because that's the whole point.</p>
         <InPostCTA />
 
         <h2>Frequently asked questions</h2>
@@ -529,7 +529,7 @@ export function BlogPostNaplan2027Dates() {
               </tr>
               <tr>
                 <td><strong>Conventions of Language</strong></td>
-                <td>Spelling (delivered by audio), grammar and punctuation</td>
+                <td>Spelling (partly by audio), grammar and punctuation</td>
               </tr>
               <tr>
                 <td><strong>Numeracy</strong></td>
@@ -575,13 +575,12 @@ export function BlogPostNaplan2027Dates() {
         <h2>How to prepare for NAPLAN 2027 (without overdoing it)</h2>
         <p>
           Here's the honest version, and it's backed by the education authorities themselves: excessive preparation or the use of
-          coaching providers is not recommended. NAPLAN assesses skills your child is already learning at school, it isn't a test
-          you cram for. The most useful preparation is calm familiarity with the format, and, if there are genuine gaps, some
+          coaching providers is not recommended. NAPLAN assesses skills your child is already learning at school. It isn't a test you cram for. The most useful preparation is calm familiarity with the format, and, if there are genuine gaps, some
           targeted practice on those specific areas rather than drilling everything.
         </p>
         <p>
           If you do want to prepare, the sensible order is: find out where your child actually stands first, then practise the
-          specific things that need work. That's exactly what ClassUp's free diagnostic is for, it maps your child's numeracy,
+          specific things that need work. That's exactly what ClassUp's free diagnostic is for: it maps your child's numeracy,
           reading and language conventions skills and gives you an honest picture of what's solid and what's wobbly, well before
           March. For year-level context, see our <Link href="/naplan-year-5" style={BLOG_LINK}>Year 5 NAPLAN</Link> and{" "}
           <Link href="/naplan-year-7" style={BLOG_LINK}>Year 7 NAPLAN</Link> guides.
@@ -598,8 +597,7 @@ export function BlogPostNaplan2027Dates() {
 
         <h2>See where your child stands before March, free.</h2>
         <p>
-          An honest diagnostic across numeracy, reading and language conventions, and a report that tells you the truth. About 30
-          minutes.
+          An honest diagnostic across numeracy, reading and language conventions, and a report that tells you the truth. About 15 minutes a subject.
         </p>
         <InPostCTA />
       </div>
@@ -631,7 +629,7 @@ const BLOG_FREE_PRACTICE_FAQ = [
   {
     question: "How much NAPLAN practice does my child need?",
     answer:
-      "Not a lot. A couple of familiarity sessions on the demo site, some focused practice on genuine weak areas, and understanding over repetition. Authorities advise against excessive drilling, it tends to raise stress more than results.",
+      "Not a lot. A couple of familiarity sessions on the demo site, some focused practice on genuine weak areas, and understanding over repetition. Authorities advise against excessive drilling, because it tends to raise stress more than results.",
   },
   {
     question: "Is there free NAPLAN practice for Year 5 and Year 7?",
@@ -729,7 +727,7 @@ export function BlogPostFreeNaplanPractice() {
         <ul>
           <li>
             <strong>"Free" mock tests that are really a sign-up funnel.</strong> Plenty of sites offer a free test as a hook into
-            a paid product. That's fine if you know that going in, just don't expect the free part to be the whole picture.
+            a paid product. That's fine if you know that going in. Just don't expect the free part to be the whole picture.
           </li>
           <li>
             <strong>Generic worksheet packs.</strong> Endless questions with no explanation. Your child gets six out of ten, and
@@ -776,8 +774,7 @@ export function BlogPostFreeNaplanPractice() {
         <h2>Why more questions isn't the answer</h2>
         <p>
           Here's the point most practice resources won't make, because it doesn't sell more worksheets: practising blind is
-          inefficient. A pile of questions gives you a score, not a diagnosis. Two children who both score six out of ten can have
-          completely different gaps, one wobbles on fractions, the other on multi-step reading. Drilling everything equally
+          inefficient. A pile of questions gives you a score, not a diagnosis. Two children who both score six out of ten can have completely different gaps: one wobbles on fractions, the other on inference. Drilling everything equally
           wastes the very time you're trying to use well.
         </p>
         <p>
@@ -1077,14 +1074,14 @@ export function BlogPostLunaVsLeo() {
         <p>Luna is particularly effective for children who get anxious about making mistakes. Her tone does not change based on how many times a child gets something wrong. She treats the fifth incorrect attempt the same way she treats the first: as information about where the gap is, not as a reflection of the child's ability. For children who have started to believe they are "bad at maths" or "bad at writing", this consistency matters more than it might appear.</p>
 
         <h3>Who tends to do well with Luna</h3>
-        <p>Children who prefer to understand the reason behind an answer before moving on. Children who find fast-paced sessions stressful. Children who have had negative experiences with tutors or teachers who showed frustration when they did not understand something quickly. Children who are in <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> and still building confidence in the core skills.</p>
+        <p>Children who prefer to understand the reason behind an answer before moving on. Children who find fast-paced sessions stressful. Children who have had negative experiences with tutors or teachers who showed frustration when they did not understand something quickly. Children who are in <Link href="/naplan-year-5" style={{ color: "#534AB7", fontWeight: 600 }}>Year 5</Link> and still building confidence in the core skills.</p>
 
         <h2>Leo</h2>
         <p>Leo is direct and energetic. He names mistakes quickly, explains concisely, and moves forward. He celebrates when your child gets something right, specifically rather than generically. He keeps the session moving so it never feels like homework. His explanations are shorter than Luna's, which suits children who find long explanations frustrating or who already have a partial understanding and just need the gap identified.</p>
         <p>Leo is particularly effective for children who get bored easily or who find slower-paced sessions demotivating. He frames each correct answer as a genuine win and each mistake as a puzzle to solve rather than a failure to avoid. For children who are competitive or who respond well to a sense of momentum, Leo's style tends to produce more consistent session attendance.</p>
 
         <h3>Who tends to do well with Leo</h3>
-        <p>Children who prefer to get an answer and move on rather than dwell on explanations. Children who find slower sessions frustrating. Children who are in <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> and already have a reasonable foundation but need to sharpen specific skills. Children who are motivated by a sense of progress and forward movement.</p>
+        <p>Children who prefer to get an answer and move on rather than dwell on explanations. Children who find slower sessions frustrating. Children who are in <Link href="/naplan-year-7" style={{ color: "#534AB7", fontWeight: 600 }}>Year 7</Link> and already have a reasonable foundation but need to sharpen specific skills. Children who are motivated by a sense of progress and forward movement.</p>
 
         <h2>How to help your child choose</h2>
         <p>Ask your child a simple question: "Do you prefer someone who explains things step by step, or someone who tells you quickly and moves on?" Most children know the answer immediately, and the answer is usually reliable.</p>
@@ -1092,7 +1089,7 @@ export function BlogPostLunaVsLeo() {
 
         <h2>The honest answer</h2>
         <p>The coach matters less than the consistency of practice. Both Luna and Leo are effective. The research on skill acquisition is clear that the most important variable is not the style of instruction but the frequency and quality of practice.</p>
-        <p>The best coach is the one your child will actually want to show up for. Read more about <Link href="/coaches/luna" style={{ color: "#7F77DD", fontWeight: 600 }}>Luna</Link> and <Link href="/coaches/leo" style={{ color: "#7F77DD", fontWeight: 600 }}>Leo</Link> on their coach pages.</p>
+        <p>The best coach is the one your child will actually want to show up for. Read more about <Link href="/coaches/luna" style={{ color: "#534AB7", fontWeight: 600 }}>Luna</Link> and <Link href="/coaches/leo" style={{ color: "#534AB7", fontWeight: 600 }}>Leo</Link> on their coach pages.</p>
         <p>If your child is indifferent between the two, start with Luna. If they find her too slow after a week, switch to Leo. The goal is to find the environment where your child does their best work, and then to make sure they show up to it consistently.</p>
         <InPostCTA />
       </div>
@@ -1140,12 +1137,12 @@ export function BlogPostNAPLANAnxiety() {
         <p>Intensive practice in the week before NAPLAN increases anxiety and rarely improves results. The skills tested in NAPLAN are built over months, not days. A child who has been practising consistently for eight weeks will not benefit from three extra practice papers in the final week. A child who has not been practising consistently will not close a meaningful gap in seven days. The week before NAPLAN is better spent on sleep, routine, and reassurance than on extra sessions.</p>
 
         <h3>Comparison with siblings or peers</h3>
-        <p>"Your brother got Band 7" or "your friend finished the whole paper" are not motivating statements for most children. They are anxiety-inducing ones. NAPLAN results vary significantly between children for reasons that have nothing to do with effort or intelligence, including the specific skills that happen to be tested in a given year and the particular gaps a child has at that point in time. Comparison adds pressure without adding useful information.</p>
+        <p>"Your brother got Exceeding" or "your friend finished the whole paper" are not motivating statements for most children. They are anxiety-inducing ones. NAPLAN results vary significantly between children for reasons that have nothing to do with effort or intelligence, including the specific skills that happen to be tested in a given year and the particular gaps a child has at that point in time. Comparison adds pressure without adding useful information.</p>
 
         <h2>What actually helps</h2>
 
         <h3>Preparation, started early</h3>
-        <p>The most effective way to reduce NAPLAN anxiety is genuine preparation, started well before the test. Children who feel prepared are less anxious. This is not a circular argument: it reflects the well-established relationship between competence and confidence. A child who has practised <Link href="/naplan-year-5-numeracy" style={{ color: "#7F77DD", fontWeight: 600 }}>Numeracy</Link> questions until they are automatic will not feel anxious about a numeracy question on the test. A child who has never practised them will.</p>
+        <p>The most effective way to reduce NAPLAN anxiety is genuine preparation, started well before the test. Children who feel prepared are less anxious. This is not a circular argument: it reflects the well-established relationship between competence and confidence. A child who has practised <Link href="/naplan-year-5-numeracy" style={{ color: "#534AB7", fontWeight: 600 }}>Numeracy</Link> questions until they feel familiar is less likely to be rattled by one on the day.</p>
         <p>The key word is "early". Preparation that starts in Term 1 for a March test gives your child time for steady, unhurried practice on the specific skills that need it. Preparation that starts in the week before the test is too late to build competence and too late to reduce anxiety.</p>
 
         <h3>Normalising mistakes during practice</h3>
@@ -1159,8 +1156,8 @@ export function BlogPostNAPLANAnxiety() {
         <p>A well-rested child performs better on any cognitive task than an exhausted one. In the week before NAPLAN, prioritise consistent sleep and a calm morning routine over extra practice sessions. The marginal benefit of one more practice paper is far smaller than the benefit of your child arriving at the test rested and calm.</p>
 
         <h2>A note on ClassUp and anxiety</h2>
-        <p>ClassUp is designed to reduce anxiety through preparation. The diagnostic tells your child exactly where they stand before the test, which removes the uncertainty that drives a lot of pre-NAPLAN anxiety. The coaching works on specific gaps across <Link href="/naplan-year-5" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link>, so your child can see their own improvement over time. Luna's coaching style is specifically designed to normalise mistakes as part of learning rather than as failures to avoid.</p>
-        <p>We are not a silver bullet for test anxiety, and we would not claim to be. But consistent, targeted preparation is the most evidence-based intervention available to parents, and that is what we are built to provide.</p>
+        <p>ClassUp is designed to reduce anxiety through preparation. The diagnostic tells your child exactly where they stand before the test, which removes the uncertainty that drives a lot of pre-NAPLAN anxiety. The coaching works on specific gaps across <Link href="/naplan-year-5" style={{ color: "#534AB7", fontWeight: 600 }}>Year 5</Link> and <Link href="/naplan-year-7" style={{ color: "#534AB7", fontWeight: 600 }}>Year 7</Link>, so your child can see their own improvement over time. Luna's coaching style is specifically designed to normalise mistakes as part of learning rather than as failures to avoid.</p>
+        <p>We are not a silver bullet for test anxiety, and we would not claim to be. What we can offer is calm, targeted practice. If your child's worry is strong or doesn't settle, talk to their teacher, the school counsellor or your GP.</p>
         <InPostCTA />
       </div>
     </BlogLayout>
@@ -1207,7 +1204,7 @@ export function BlogPostYear5MathsTerm2() {
         <p>Connecting fractions to decimals adds another layer. Children who understand that one-half equals 0.5 often struggle to explain why, or to extend that understanding to less familiar fractions like three-eighths. The connection between the fraction notation and the decimal notation needs to be made explicit, not assumed.</p>
 
         <h3>Multi-step problem solving</h3>
-        <p>Term 2 also introduces problems that require two or three steps to solve, rather than the single-operation questions that dominate earlier years. The challenge here is not always the maths itself, it is knowing which operations to apply and in what order. Children who are strong at arithmetic but weak at reading comprehension often struggle with multi-step problems because they misread what the question is asking.</p>
+        <p>Term 2 also introduces problems that require two or three steps to solve, rather than the single-operation questions that dominate earlier years. The challenge here is not always the maths itself. It is knowing which operations to apply and in what order. Children who are strong at arithmetic but weak at reading comprehension often struggle with multi-step problems because they misread what the question is asking.</p>
         <p>If your child gets the arithmetic right but the answer wrong, the problem is usually in how they are reading the question. Reading the problem aloud and identifying what is being asked before attempting any calculation is a simple strategy that helps most children at this stage.</p>
 
         <h2>Signs your child is struggling</h2>
@@ -1260,7 +1257,7 @@ export function BlogPostReadingCatchup() {
         schemaMarkup={BLOG_READING_CATCHUP_SCHEMA}
       />
       <div className="blog-body">
-        <p>If your child is a reluctant reader, you know the battle. They avoid books, they rush through reading homework, they claim they "don't understand" before they have even tried. If your child is behind in reading at age 10 to 12, they are usually not behind in decoding - they can read the words. The gap is in comprehension: understanding what the words mean together, inferring what is not stated, and thinking critically about what they have read. These are learnable skills, and they respond well to specific, low-pressure practice at home.</p>
+        <p>If your child is a reluctant reader, you know the battle. They avoid books, they rush through reading homework, they claim they "don't understand" before they have even tried. If your child is behind in reading at age 10 to 12, they are usually not behind in decoding: they can read the words. The gap is in comprehension: understanding what the words mean together, inferring what is not stated, and thinking critically about what they have read. These are learnable skills, and they respond well to specific, low-pressure practice at home.</p>
 
         <h2>Why comprehension gaps are different from decoding gaps</h2>
         <p>A child who cannot decode words needs phonics intervention, which is a specific and well-researched area. A child who can decode fluently but struggles to answer comprehension questions has a different problem. They can read the text, but they are not processing it at the level the questions require.</p>
@@ -1321,7 +1318,7 @@ export function BlogPostYear7MathsShock() {
 
         <h2>What actually changes</h2>
         <p>In primary school, maths is largely concrete. Problems involve real objects, familiar contexts, and single operations. The curriculum moves at a pace that allows most children to consolidate each concept before the next one arrives. Teachers have more time to identify individual gaps and address them.</p>
-        <p>In secondary school, maths becomes abstract much faster. Algebra, which most children encounter seriously for the first time in Year 7, requires thinking about unknown quantities and relationships rather than specific numbers. The pace of the curriculum increases significantly: a secondary maths class might cover in a week what a primary class covered in a term. And the class sizes are often larger, which means less individual attention when a child falls behind.</p>
+        <p>In secondary school, maths becomes abstract much faster. Algebra, which most children encounter seriously for the first time in Year 7, requires thinking about unknown quantities and relationships rather than specific numbers. The pace of the curriculum increases significantly: a secondary maths class often moves to a new topic before every student has mastered the last one. And the class sizes are often larger, which means less individual attention when a child falls behind.</p>
 
         <h3>The algebra wall</h3>
         <p>Algebra is the concept that causes the most difficulty in Year 7. The transition from arithmetic to algebra requires a shift in thinking that many children find genuinely difficult.</p>
@@ -1332,7 +1329,7 @@ export function BlogPostYear7MathsShock() {
         <p>The most common algebraic errors in Year 7 are: treating variables as labels rather than unknowns, applying arithmetic rules to algebraic expressions incorrectly, and struggling with the order of operations when expressions become more complex. Each of these is fixable with targeted practice, but they need to be identified specifically rather than addressed with general "more algebra" practice.</p>
 
         <h3>Negative numbers</h3>
-        <p>Negative numbers are another Year 7 sticking point. Most children have encountered negative numbers informally, temperature, debt, floors below ground level, but Year 7 requires them to operate with negative numbers formally: adding, subtracting, multiplying, and dividing. The rules for multiplying negative numbers in particular are counterintuitive, and children who try to apply their arithmetic intuition rather than learning the rules explicitly will make consistent errors.</p>
+        <p>Negative numbers are another Year 7 sticking point. Most children have encountered negative numbers informally, as temperatures, debts or floors below ground level, but Year 7 requires them to operate with negative numbers formally, starting with adding and subtracting them. The rules can feel counterintuitive, and children who try to apply their arithmetic intuition rather than learning the rules explicitly will make consistent errors.</p>
 
         <h2>Why the transition is harder than it looks</h2>
         <p>The difficulty of the Year 7 maths transition is often underestimated because children who struggled in primary school are expected to struggle, and children who were strong in primary school are expected to be fine. Neither assumption is reliable.</p>
@@ -1342,7 +1339,7 @@ export function BlogPostYear7MathsShock() {
         <h2>How parents can support the transition</h2>
         <p>The most important thing parents can do is normalise the difficulty. The Year 7 maths transition is hard for most children. It is not a sign that your child is not capable of secondary school maths. It is a sign that the curriculum has changed significantly and they need time to adjust.</p>
         <p>Practically, the most useful support is to help your child identify which specific concepts they are struggling with, rather than which topics they dislike. "I don't get algebra" is not actionable. "I don't understand why you can't just add the numbers when there's a letter in the equation" is. The more specific the gap, the more efficiently it can be addressed.</p>
-        <p>If your child is in <Link href="/naplan-year-7" style={{ color: "#7F77DD", fontWeight: 600 }}>Year 7</Link> and struggling with the pace of the curriculum, the gap is almost always in one or two specific areas rather than across the board. Finding those areas and working on them specifically, with a coach who can explain the concept in a different way when the first explanation does not land, is more efficient than working through the whole curriculum again from the beginning.</p>
+        <p>If your child is in <Link href="/naplan-year-7" style={{ color: "#534AB7", fontWeight: 600 }}>Year 7</Link> and struggling with the pace of the curriculum, the gap is almost always in one or two specific areas rather than across the board. Finding those areas and working on them specifically, with a coach who can explain the concept in a different way when the first explanation does not land, is more efficient than working through the whole curriculum again from the beginning.</p>
         <p>The transition is real, and it is hard. But it is also navigable, and most children who struggle in the first term of Year 7 find their footing by the end of the year if they get the right support early enough.</p>
         <InPostCTA />
       </div>
@@ -2441,7 +2438,7 @@ const BLOG_WRITING_FAQ = [
   {
     question: "Do students type or handwrite the writing test?",
     answer:
-      "Year 3 sits NAPLAN on paper, while Years 5, 7 and 9 sit it online. The NAP website's writing page doesn't spell out the writing format in more detail, so ask your child's school how it will run.",
+      "Years 5, 7 and 9 type the writing test online. Year 3 students write it on paper.",
   },
   {
     question: "How should my child prepare for NAPLAN writing?",

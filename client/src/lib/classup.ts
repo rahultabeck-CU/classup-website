@@ -67,7 +67,7 @@ export const SAMPLE_1: SampleQuestion = {
 // SAMPLE 2 -- Y5-NUM-04
 export const SAMPLE_2: SampleQuestion = {
   id: "Y5-NUM-04",
-  acara: "NA5.01 (Year 5: Apply knowledge of place value)",
+  acara: "Skill: place value",
   year: 5,
   domain: "Numeracy",
   subdomain: "Place Value",
@@ -88,7 +88,7 @@ export const SAMPLE_2: SampleQuestion = {
 // SAMPLE 3 -- Y7-2016-C01
 export const SAMPLE_3: SampleQuestion = {
   id: "Y7-2016-C01",
-  acara: "NA7.08 (Year 7: Algebraic expression order)",
+  acara: "Skill: order of operations in words",
   year: 7,
   domain: "Numeracy",
   subdomain: "Algebra: Order of Operations",
@@ -104,7 +104,7 @@ export const SAMPLE_3: SampleQuestion = {
   correct: "A",
   correctExplanation: "37",
   commonMistake:
-    "Children often add first, then double, calculating (16 + 5) x 2 = 42 (option C). The correct order: twice Grace's age comes first (2 x 16 = 32), THEN add 5 (32 + 5 = 37). The order of operations in the wording matters: twice X plus 5 means double first, add second.",
+    "Children often add first, then double, calculating (16 + 5) × 2 = 42 (option C). The correct order: twice Grace's age comes first (2 × 16 = 32), THEN add 5 (32 + 5 = 37). The order of operations in the wording matters: twice X plus 5 means double first, add second.",
 };
 
 // SAMPLE 4 -- Y9-PRAC-S3Q1
@@ -152,7 +152,7 @@ export const SAMPLE_5: SampleQuestion = {
 // SAMPLE 6 -- Y5-LC-001
 export const SAMPLE_6: SampleQuestion = {
   id: "Y5-LC-001",
-  acara: "AC9E5LY06",
+  acara: "Skill: spelling words from other languages",
   skill: "Year 5 Spelling: Uncommon Vowel Patterns",
   year: 5,
   domain: "Language Conventions",
@@ -177,7 +177,7 @@ export const SAMPLE_6: SampleQuestion = {
 // SAMPLE 7 -- Y7-LC-001
 export const SAMPLE_7: SampleQuestion = {
   id: "Y7-LC-001",
-  acara: "AC9E7LY07",
+  acara: "Skill: spelling words from other languages",
   skill: "Year 7 Spelling: Etymology (French Vowels)",
   year: 7,
   domain: "Language Conventions",

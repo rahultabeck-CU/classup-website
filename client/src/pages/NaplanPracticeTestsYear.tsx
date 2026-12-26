@@ -197,7 +197,7 @@ function PracticeTestsPage({ c }: { c: Cfg }) {
             {c.h1}
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 12 }}>{c.lead}</p>
-          <p style={{ fontSize: 14, color: "#888", marginBottom: 24 }}>Checked against the official pages on 12 December 2026.</p>
+          <p style={{ fontSize: 14, color: "#6B675C", marginBottom: 24 }}>Checked against the official pages on 12 December 2026.</p>
           <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 16, padding: "16px 32px" }}>
             {CTA_LABEL} &#8594;
           </a>
@@ -272,7 +272,7 @@ function PracticeTestsPage({ c }: { c: Cfg }) {
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             {CHECKS.map((item) => (
               <li key={item} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+                <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
                 <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>{item}</span>
               </li>
             ))}

@@ -278,7 +278,7 @@ export function SampleResult() {
                   width: "79%",
                   height: "100%",
                   borderRadius: "99px",
-                  background: "#7F77DD",
+                  background: "#6A61CF",
                 }}
               ></div>
             </div>
@@ -310,7 +310,7 @@ export function SampleResult() {
                   width: "77%",
                   height: "100%",
                   borderRadius: "99px",
-                  background: "#7F77DD",
+                  background: "#6A61CF",
                 }}
               ></div>
             </div>
@@ -596,7 +596,7 @@ export function PracticeTestsHomeSection() {
       >
         <div
           style={{
-            maxWidth: "1140px",
+            maxWidth: "1036px",
             margin: "0 auto",
             display: "flex",
             flexWrap: "wrap",

@@ -249,7 +249,7 @@ export default function NaplanPracticeTests() {
                 <circle cx="72" cy="56" r="31" fill="#F0A23A" />
                 <circle cx="146" cy="58" r="30" fill="#E8922A" />
                 <circle cx="109" cy="40" r="32" fill="#F6B04C" />
-                <path d="M100 14q10-14 24-10q-6 14-24 10z" fill="#639922" />
+                <path d="M100 14q10-14 24-10q-6 14-24 10z" fill="#4A7515" />
                 <circle cx="99" cy="30" r="6" fill="#FAC877" />
                 <path
                   d="M14 62h192c0 46-38 78-96 78S14 108 14 62z"
@@ -424,7 +424,7 @@ export default function NaplanPracticeTests() {
                 <circle cx="72" cy="56" r="31" fill="#F0A23A" />
                 <circle cx="146" cy="58" r="30" fill="#E8922A" />
                 <circle cx="109" cy="40" r="32" fill="#F6B04C" />
-                <path d="M100 14q10-14 24-10q-6 14-24 10z" fill="#639922" />
+                <path d="M100 14q10-14 24-10q-6 14-24 10z" fill="#4A7515" />
                 <circle cx="99" cy="30" r="6" fill="#FAC877" />
                 <path
                   d="M14 62h192c0 46-38 78-96 78S14 108 14 62z"

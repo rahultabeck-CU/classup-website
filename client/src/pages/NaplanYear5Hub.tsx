@@ -21,12 +21,12 @@ const HUB_FAQ = [
   {
     question: "What does Year 5 NAPLAN test?",
     answer:
-      "Four areas, all online: Numeracy; Reading; Writing; and Language Conventions (spelling, grammar and punctuation). The tests are adaptive, so the difficulty adjusts to your child as they answer.",
+      "Four areas, all online: Numeracy; Reading; Writing; and Language Conventions (spelling, grammar and punctuation). Apart from Writing, the tests are adaptive, so the difficulty adjusts to your child as they answer.",
   },
   {
     question: "How can I help my Year 5 child prepare for NAPLAN?",
     answer:
-      "Start by understanding where they actually stand, rather than drilling random questions. Practise the specific areas that need work, keep sessions short and calm, and remember NAPLAN measures progress, it isn't pass or fail. ClassUp's free diagnostic gives you that starting picture.",
+      "Start by understanding where they actually stand, rather than drilling random questions. Practise the specific areas that need work, keep sessions short and calm, and remember that NAPLAN is a snapshot, not pass or fail. ClassUp's free diagnostic gives you that starting picture.",
   },
   {
     question: "Is NAPLAN practice necessary?",
@@ -127,11 +127,11 @@ export default function NaplanYear5Hub() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -152,14 +152,14 @@ export default function NaplanYear5Hub() {
             }}
           >
             Year 5 NAPLAN practice that{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>tells you the truth.</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>tells you the truth.</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 680, marginBottom: 32 }}>
             A free diagnostic shows you exactly where your Year 5 child stands, the strengths and the gaps, then targeted
             practice helps them build on it. No inflated promises. Just an honest picture and a clear next step.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function NaplanYear5Hub() {
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 <Link href="/naplan-year-5-numeracy" style={LINK}>Year 5 Numeracy</Link>: number, algebra, measurement, space,
                 statistics and probability. By Year 5 this steps up: fractions, decimals, multi-step problems and reasoning,
@@ -182,20 +182,20 @@ export default function NaplanYear5Hub() {
               </span>
             </li>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 <Link href="/naplan-year-5-reading" style={LINK}>Reading</Link>: longer and more varied passages than Year 3,
                 testing whether your child can locate information, connect ideas across a text, and read between the lines.
               </span>
             </li>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 Writing: one writing task, marked against a set of criteria.
               </span>
             </li>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 Language Conventions:{" "}
                 <Link href="/naplan-year-5-language-conventions" style={LINK}>spelling, grammar and punctuation</Link>, including
@@ -333,7 +333,7 @@ export default function NaplanYear5Hub() {
             children who sailed through Year 3 hit a few walls in Year 5, and that's normal.
           </p>
           <p style={P}>
-            You don't need to know where the gaps are. That's what the diagnostic is for. Twenty minutes in, you'll have a
+            You don't need to know where the gaps are. That's what the diagnostic is for. About 15 minutes a subject, and you'll have a
             clearer picture of your child's literacy and numeracy than a term of worksheets would give you.
           </p>
           <div style={{ marginTop: 8 }}>
@@ -361,7 +361,7 @@ export default function NaplanYear5Hub() {
               { href: "/how-it-works", label: "How It Works", desc: "Diagnostic, honest report, then adaptive practice: the ClassUp loop end to end." },
               { href: "/methodology", label: "Methodology", desc: "Why targeted practice outperforms generic worksheets for NAPLAN preparation." },
               { href: "/blog/what-naplan-actually-tests", label: "What NAPLAN actually tests", desc: "A plain-English look at what each NAPLAN domain is really assessing." },
-              { href: "/blog/how-to-read-naplan-results", label: "How to read NAPLAN results", desc: "Make sense of bands and the national standard, and what to do next." },
+              { href: "/blog/how-to-read-naplan-results", label: "How to read NAPLAN results", desc: "Make sense of the four proficiency levels, and what to do next." },
             ].map((link) => (
               <Link key={link.href} href={link.href} style={{ textDecoration: "none" }}>
                 <div
@@ -372,7 +372,7 @@ export default function NaplanYear5Hub() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -400,9 +400,9 @@ export default function NaplanYear5Hub() {
               See where your Year 5 child really stands, free.
             </h2>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
-              No card games, no inflated promises. Just an honest diagnostic and a report you can trust, in about 15 minutes a subject.
+              No credit card, no inflated promises. Just an honest diagnostic and a report you can trust, in about 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

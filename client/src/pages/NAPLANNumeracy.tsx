@@ -30,7 +30,7 @@ const NUMERACY_SUBDOMAINS = [
     desc: "Data representation, data interpretation, probability, and chance. This sub-domain is introduced at Year 5. Questions typically involve reading graphs, interpreting data sets, and calculating simple probabilities.",
     years: "Y5-Y9",
     color: "#FAEEDA",
-    textColor: "#B36B0A",
+    textColor: "#8A4B00",
   },
 ];
 
@@ -143,7 +143,7 @@ export default function NAPLANNumeracy() {
                   <div key={sub.name} style={{ background: sub.color, borderRadius: 14, padding: "18px 20px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                       <div style={{ fontSize: 15, fontWeight: 800, color: "#1A1A1A" }}>{sub.name}</div>
-                      <span style={{ background: "#7F77DD", color: "#FFF", fontSize: 10, fontWeight: 700, padding: "3px 8px", borderRadius: 999 }}>{sub.years}</span>
+                      <span style={{ background: "#6A61CF", color: "#FFF", fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 999 }}>{sub.years}</span>
                     </div>
                     <p style={{ fontSize: 13, color: sub.textColor, lineHeight: 1.65, margin: 0 }}>{sub.desc}</p>
                   </div>
@@ -166,7 +166,7 @@ export default function NAPLANNumeracy() {
                   { mistake: "Multi-step problem shortcuts", example: "Solving only the first step of a two-step problem. 'How much change from $20 after buying 3 items at $4.50?' → calculating 3×4.50 but forgetting to subtract from 20." },
                 ].map((item) => (
                   <div key={item.mistake} style={{ background: "#FAEEDA", borderRadius: 12, padding: "14px 18px" }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#B36B0A", marginBottom: 4 }}>Common mistake: {item.mistake}</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#8A4B00", marginBottom: 4 }}>Common mistake: {item.mistake}</div>
                     <p style={{ fontSize: 13, color: "#7A4A00", lineHeight: 1.6, margin: 0 }} dangerouslySetInnerHTML={{ __html: item.example }} />
                   </div>
                 ))}
@@ -176,7 +176,7 @@ export default function NAPLANNumeracy() {
 
               {/* Founder note */}
               <div style={{ background: "#F5F2EC", borderRadius: 16, padding: "24px", marginBottom: 32, borderLeft: "4px solid #7F77DD" }}>
-                <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>A NOTE FROM KAVITHA</div>
+                <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>A NOTE FROM KAVITHA</div>
                 <p style={{ fontSize: 14, color: "#444", lineHeight: 1.7, marginBottom: 12 }}>
                   In six years of teaching Year 7 Maths, the most common Numeracy gap I saw was not
                   "doesn't understand fractions." It was "understands fractions in isolation but can't
@@ -192,7 +192,7 @@ export default function NAPLANNumeracy() {
                   is a word problem or a multi-step application. We don't ask "what is 3/4 as a decimal?"
                   We ask "Mia has 3/4 of a litre of juice. She pours 0.6L into a glass. How much is left?"
                 </p>
-                <p style={{ fontSize: 13, color: "#888", marginTop: 12 }}> - Rahul Tabeck, co-founder · Kavya's dad
+                <p style={{ fontSize: 13, color: "#6B675C", marginTop: 12 }}> - Rahul Tabeck, co-founder · Kavya's dad
                 </p>
               </div>
 
@@ -253,7 +253,7 @@ export default function NAPLANNumeracy() {
                 </div>
               </div>
               <div style={{ background: "#EEEDFE", borderRadius: 20, padding: 24 }}>
-                <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>FREE DIAGNOSTIC</div>
+                <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>FREE DIAGNOSTIC</div>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.6, marginBottom: 16 }}>
                   Find your child's specific Numeracy gaps. Free. No credit card.
                 </p>

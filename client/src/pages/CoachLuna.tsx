@@ -17,11 +17,11 @@ const LUNA_FAQ = [
   },
   {
     question: "Can my child switch from Luna to Leo?",
-    answer: "Yes. Your child can switch coaches at any time from the session screen. The coaching data carries over: Luna's notes on your child's gaps are visible to Leo, and vice versa. The switch doesn't reset anything.",
+    answer: "Yes. You can switch coaches at any time from the parent dashboard. The coaching data carries over: Luna's notes on your child's gaps are visible to Leo, and vice versa. The switch doesn't reset anything.",
   },
   {
     question: "Does Luna cover all four NAPLAN domains?",
-    answer: "Luna covers Numeracy, Reading, and Language Conventions. Writing is a separate module that both Luna and Leo support, but it works differently: the coach reviews a writing sample and gives structured feedback rather than question-by-question practice.",
+    answer: "Not all four. Luna covers Numeracy, Reading and Language Conventions. Writing is on our roadmap, and neither coach covers it yet.",
   },
   {
     question: "How does Luna explain a mistake?",
@@ -49,7 +49,7 @@ export default function CoachLuna() {
             <div>
               <CoachAvatar coach="luna" size={120} />
               <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 36, fontWeight: 800, color: "#1A1A1A", marginTop: 20, marginBottom: 4 }}>Luna</h1>
-              <div style={{ fontSize: 15, color: "#7F77DD", fontWeight: 600, marginBottom: 16 }}>Year 5 & Year 7 Coach</div>
+              <div style={{ fontSize: 15, color: "#534AB7", fontWeight: 600, marginBottom: 16 }}>Year 5 & Year 7 Coach</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
                 {[
                   { label: "Tone", value: "Warm, patient, encouraging" },
@@ -58,7 +58,7 @@ export default function CoachLuna() {
                   { label: "Best for", value: "Children who prefer calm, step-by-step explanations" },
                 ].map((item) => (
                   <div key={item.label} style={{ background: "#F5F2EC", borderRadius: 10, padding: "10px 14px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1 }}>{item.label}</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B675C", textTransform: "uppercase", letterSpacing: 1 }}>{item.label}</div>
                     <div style={{ fontSize: 14, color: "#1A1A1A", fontWeight: 600 }} dangerouslySetInnerHTML={{ __html: item.value }} />
                   </div>
                 ))}
@@ -76,9 +76,7 @@ export default function CoachLuna() {
                 they understand exactly what went wrong, not just that they got it wrong.
               </p>
               <p className="cu-body-card mb-4">
-                When your child answers a question incorrectly, Luna doesn't just show the correct answer. She
-                names the specific mistake, the exact reasoning error that led to the wrong choice.
-                and then gives a different question on the same skill. Not the same question again. A different
+                When your child answers a question incorrectly, Luna doesn't just show the correct answer. She names the specific mistake, the reasoning error that led to the wrong choice, and then gives a different question on the same skill. Not the same question again. A different
                 one. Until the skill is solid.
               </p>
               <p className="cu-body-card mb-4">
@@ -89,7 +87,7 @@ export default function CoachLuna() {
 
               {/* LEAN-FORWARD MOMENT */}
               <div style={{ background: "#EEEDFE", borderRadius: 16, padding: "24px", marginBottom: 24 }}>
-                <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>THE LEAN-FORWARD MOMENT</div>
+                <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>THE LEAN-FORWARD MOMENT</div>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.7, marginBottom: 12 }}>
                   Luna is designed around a specific moment we observed in our beta testing. A child would get
                   a question wrong, see the correct answer, and move on, without understanding why they
@@ -101,24 +99,23 @@ export default function CoachLuna() {
                   wrong." That moment is what Luna is designed to produce.
                 </p>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.7, margin: 0, fontStyle: "italic" }}>
-                  "A wrong answer is information. It tells us exactly where to go next. There's no such thing
-                  as a wasted question, every mistake is a map."
+                  "A wrong answer is information. It tells us exactly where to go next. There's no such thing as a wasted question. Every mistake is a map."
                 </p>
-                <p style={{ fontSize: 13, color: "#7F77DD", marginTop: 8, fontStyle: "italic" }}> - Luna's coaching system prompt
+                <p style={{ fontSize: 13, color: "#534AB7", marginTop: 8, fontStyle: "italic" }}> - How Luna thinks about mistakes
                 </p>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }} className="luna-stats-grid">
                 {[
                   { num: "3", label: "Domains covered", sub: "Numeracy, Reading, Language Conventions" },
-                  { num: "15min", label: "Typical session length", sub: "Designed to fit after school" },
+                  { num: "30 min", label: "Typical session length", sub: "Designed to fit after school" },
                   { num: "Y5 + Y7", label: "Year levels", sub: "Deep ACARA alignment for both" },
                   { num: "Always", label: "Adapts to gaps", sub: "Every next question is personalised" },
                 ].map((stat) => (
                   <div key={stat.label} style={{ background: "#F5F2EC", borderRadius: 12, padding: "16px 18px" }}>
                     <div style={{ fontSize: 22, fontWeight: 800, color: "#1A1A1A", marginBottom: 2 }}>{stat.num}</div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#444", marginBottom: 2 }}>{stat.label}</div>
-                    <div style={{ fontSize: 12, color: "#888" }}>{stat.sub}</div>
+                    <div style={{ fontSize: 12, color: "#6B675C" }}>{stat.sub}</div>
                   </div>
                 ))}
               </div>

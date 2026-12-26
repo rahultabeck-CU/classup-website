@@ -22,7 +22,7 @@ const HUB_FAQ = [
   {
     question: "What does Year 7 NAPLAN test?",
     answer:
-      "Four areas, all online: Numeracy; Reading; Writing; and Language Conventions (spelling, grammar and punctuation). The tests are adaptive, so difficulty adjusts to your child as they answer.",
+      "Four areas, all online: Numeracy; Reading; Writing; and Language Conventions (spelling, grammar and punctuation). Apart from Writing, the tests are adaptive, so difficulty adjusts to your child as they answer.",
   },
   {
     question: "Why is Year 7 NAPLAN harder than Year 5?",
@@ -32,12 +32,12 @@ const HUB_FAQ = [
   {
     question: "Do Year 7 NAPLAN results affect my child's schooling?",
     answer:
-      "NAPLAN is mainly a progress snapshot, it isn't pass or fail, and it doesn't decide your child's future. Some schools do use results as one input among many when they think about support or class grouping, so it's worth taking seriously without treating it as high-stakes. A calm, honest look at where your child stands is the healthiest way to approach it.",
+      "NAPLAN is mainly a progress snapshot. It isn't pass or fail, and it doesn't decide your child's future. Some schools do use results as one input among many when they think about support or class grouping, so it's worth taking seriously without treating it as high-stakes. A calm, honest look at where your child stands is the healthiest way to approach it.",
   },
   {
     question: "How can I help my Year 7 child prepare for NAPLAN?",
     answer:
-      "Start by understanding where they actually stand, rather than drilling random questions. Practise the specific areas that need work, keep sessions short and low-pressure, and remember They're adjusting to high school at the same time. ClassUp's free diagnostic gives you that starting picture.",
+      "Start by understanding where they actually stand, rather than drilling random questions. Practise the specific areas that need work, keep sessions short and low-pressure, and remember they're adjusting to high school at the same time. ClassUp's free diagnostic gives you that starting picture.",
   },
   {
     question: "Which subjects does ClassUp cover for Year 7?",
@@ -135,11 +135,11 @@ export default function NaplanYear7Hub() {
               ].map((crumb, i, arr) => (
                 <li key={crumb.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {crumb.href ? (
-                    <Link href={crumb.href} style={{ fontSize: 13, color: "#7F77DD", textDecoration: "none", fontWeight: 600 }}>
+                    <Link href={crumb.href} style={{ fontSize: 13, color: "#534AB7", textDecoration: "none", fontWeight: 600 }}>
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span style={{ fontSize: 13, color: "#888" }}>{crumb.label}</span>
+                    <span style={{ fontSize: 13, color: "#6B675C" }}>{crumb.label}</span>
                   )}
                   {i < arr.length - 1 && <span style={{ fontSize: 13, color: "#CCC" }}>›</span>}
                 </li>
@@ -160,15 +160,15 @@ export default function NaplanYear7Hub() {
             }}
           >
             Year 7 NAPLAN practice that{" "}
-            <em style={{ fontStyle: "italic", color: "#7F77DD" }}>tells you the truth.</em>
+            <em style={{ fontStyle: "italic", color: "#534AB7" }}>tells you the truth.</em>
           </h1>
           <p style={{ fontSize: 18, color: "#444", lineHeight: 1.7, maxWidth: 700, marginBottom: 32 }}>
-            Year 7 is the first NAPLAN of high school, new teachers, higher expectations, and a real step up in difficulty. A
+            Year 7 is the first NAPLAN of high school: new teachers, higher expectations and a real step up in difficulty. A
             free diagnostic shows you exactly where your child stands, then targeted practice helps them build on it. No
             inflated promises. Just an honest picture and a clear next step.
           </p>
           <PrimaryCTA />
-          <p style={{ fontSize: 13, color: "#888", marginTop: 14 }}>
+          <p style={{ fontSize: 13, color: "#6B675C", marginTop: 14 }}>
             First 100 families this summer · Your child's first name is all we ask for · About 15 minutes a subject
           </p>
         </div>
@@ -184,14 +184,14 @@ export default function NaplanYear7Hub() {
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", maxWidth: 760, display: "flex", flexDirection: "column", gap: 14 }}>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 <Link href="/naplan-year-7-numeracy" style={LINK}>Year 7 Numeracy</Link>: the jump is real: proper algebra, ratio and
                 rate, fractions and decimals used fluently, and multi-step problems that reward reasoning, not just recall.
               </span>
             </li>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 <Link href="/naplan-year-7-reading" style={LINK}>Reading</Link>: longer, denser passages, including persuasive and
                 analytical texts. Your child has to weigh an author's purpose, follow an argument, and connect ideas across
@@ -199,13 +199,13 @@ export default function NaplanYear7Hub() {
               </span>
             </li>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 Writing: one task, either a narrative or a persuasive piece, marked against set criteria.
               </span>
             </li>
             <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <span style={{ color: "#7F77DD", fontWeight: 800, marginTop: 1 }}>•</span>
+              <span style={{ color: "#534AB7", fontWeight: 800, marginTop: 1 }}>•</span>
               <span style={{ fontSize: 16, color: "#444", lineHeight: 1.7 }}>
                 Language Conventions:{" "}
                 <Link href="/naplan-year-7-language-conventions" style={LINK}>spelling, grammar and punctuation</Link> move past the
@@ -235,8 +235,7 @@ export default function NaplanYear7Hub() {
             drilling for its own sake doesn't help. But there's a difference between cramming and understanding.
           </p>
           <p style={P}>
-            ClassUp starts the other way around. First we work out what your child needs. Then we practise it, an approach we
-            explain in our <Link href="/methodology" style={LINK}>methodology</Link>.
+            ClassUp starts the other way around. First we work out what your child needs. Then we practise it. It's an approach we explain in our <Link href="/methodology" style={LINK}>methodology</Link>.
           </p>
         </div>
       </section>
@@ -338,12 +337,12 @@ export default function NaplanYear7Hub() {
         <div className="container" style={{ maxWidth: 1000 }}>
           <h2 style={H2}>The high-school jump is real, and normal</h2>
           <p style={P}>
-            Year 7 is a genuine leap. One teacher becomes many. Routines reset. Expectations climb, more independence, clearer
+            Year 7 is a genuine leap. One teacher becomes many. Routines reset. Expectations climb: more independence, clearer
             working-out in maths, deeper interpretation in reading. Plenty of children who cruised through primary school hit a
             few walls in Year 7, and that's completely normal.
           </p>
           <p style={P}>
-            You don't need to know where the gaps are. That's what the diagnostic is for. Twenty minutes in, you'll have a
+            You don't need to know where the gaps are. That's what the diagnostic is for. About 15 minutes a subject, and you'll have a
             clearer picture of your child's literacy and numeracy than a term of guesswork would give you, and enough time to
             do something useful with it before March.
           </p>
@@ -373,7 +372,7 @@ export default function NaplanYear7Hub() {
               { href: "/methodology", label: "Methodology", desc: "Why targeted practice outperforms generic worksheets for NAPLAN preparation." },
               { href: "/blog/year-7-high-school-maths-shock", label: "Year 7 high-school maths shock", desc: "Algebra, ratio and multi-step reasoning arrive fast. What the Year 7 jump looks like." },
               { href: "/blog/what-naplan-actually-tests", label: "What NAPLAN actually tests", desc: "A plain-English look at what each NAPLAN domain is really assessing." },
-              { href: "/blog/how-to-read-naplan-results", label: "How to read NAPLAN results", desc: "Make sense of bands and the national standard, and what to do next." },
+              { href: "/blog/how-to-read-naplan-results", label: "How to read NAPLAN results", desc: "Make sense of the four proficiency levels, and what to do next." },
               { href: "/naplan-year-7", label: "Full Year 7 NAPLAN test guide", desc: "What Year 7 NAPLAN tests and how to prepare honestly." },
             ].map((link) => (
               <Link key={link.href} href={link.href} style={{ textDecoration: "none" }}>
@@ -385,7 +384,7 @@ export default function NaplanYear7Hub() {
                 >
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#1A1A1A", marginBottom: 6, lineHeight: 1.35 }}>{link.label}</div>
                   <p style={{ fontSize: 13, color: "#666", lineHeight: 1.6, margin: 0 }}>{link.desc}</p>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#7F77DD", marginTop: 12 }}>Read &#8594;</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#534AB7", marginTop: 12 }}>Read &#8594;</div>
                 </div>
               </Link>
             ))}
@@ -413,9 +412,9 @@ export default function NaplanYear7Hub() {
               See where your Year 7 child really stands, free.
             </h2>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 32, maxWidth: 560, marginLeft: "auto", marginRight: "auto", lineHeight: 1.65 }}>
-              No card games, no inflated promises. Just an honest diagnostic and a report you can trust, in about 15 minutes a subject.
+              No credit card, no inflated promises. Just an honest diagnostic and a report you can trust, in about 15 minutes a subject.
             </p>
-            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#7F77DD", color: "#FFF" }}>
+            <a href={DIAGNOSTIC_URL} className="cu-btn-primary" style={{ fontSize: 17, padding: "18px 40px", background: "#6A61CF", color: "#FFF" }}>
               {CTA_LABEL} &#8594;
             </a>
             <div style={{ marginTop: 16 }}>

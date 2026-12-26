@@ -31,7 +31,7 @@ export default function Methodology() {
 
           {/* FOUNDER NOTE */}
           <div className="cu-card-large" style={{ padding: "24px 28px", marginBottom: 40, borderLeft: "3px solid #7F77DD" }}>
-            <div className="cu-eyebrow mb-3" style={{ color: "#7F77DD" }}>WHY WE BUILT IT THIS WAY</div>
+            <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>WHY WE BUILT IT THIS WAY</div>
             <p style={{ fontSize: 15, fontStyle: "italic", color: "#2A2A2A", lineHeight: 1.8, marginBottom: 16 }}>
               "The standard approach to test prep is: give children more practice. More worksheets. More questions.
               More time. The assumption is that volume produces improvement.
@@ -48,7 +48,7 @@ export default function Methodology() {
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <FounderAvatar initial="R" size={36} colour="#1A1A1A" />
-              <div style={{ fontSize: 13, color: "#888" }}>Rahul, co-founder</div>
+              <div style={{ fontSize: 13, color: "#6B675C" }}>Rahul, co-founder</div>
             </div>
           </div>
 
@@ -71,9 +71,7 @@ export default function Methodology() {
                 </p>
                 <p className="cu-body-card mb-4">
                   The diagnostic covers Numeracy, Reading, and Language Conventions. It takes about 15
-                  minutes a subject and can be paused and resumed across up to three sittings. The adaptive format
-                  means the questions get harder or easier based on your child's responses, the same
-                  format as the real NAPLAN test.
+                  minutes a subject and can be paused and resumed across up to three sittings. Each subject is a short set of questions across the skills NAPLAN covers, pitched so your child feels capable rather than examined.
                 </p>
                 <p className="cu-body-card mb-4">
                   The output is a single-screen report that shows exactly where your child is solid and where
@@ -101,14 +99,13 @@ export default function Methodology() {
                 <h2 className="cu-h2-card mb-3">Name the specific mistake.</h2>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {["Not just 'wrong'", "Exact error", "Plain English", "Every question"].map((tag) => (
-                    <span key={tag} style={{ background: "#FAEEDA", color: "#B36B0A", fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999 }}>{tag}</span>
+                    <span key={tag} style={{ background: "#FAEEDA", color: "#8A4B00", fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999 }}>{tag}</span>
                   ))}
                 </div>
               </div>
               <div>
                 <p className="cu-body-card mb-4">
-                  When a child gets a question wrong, ClassUp doesn't just show the correct answer. The coach
-                  names the specific mistake, the exact reasoning error that led to the wrong choice.
+                  When a child gets a question wrong, ClassUp doesn't just show the correct answer. The coach names the specific mistake: the reasoning error that led to the wrong choice.
                 </p>
                 <p className="cu-body-card mb-4">
                   Every question in our bank has a "common mistake" explanation written specifically for it.
@@ -122,9 +119,7 @@ export default function Methodology() {
                 </p>
                 <p className="cu-body-card">
                   The common mistake explanations in our question bank are developed by our content team
-                  in Melbourne and reviewed by Australian educators against ACARA standards. They are
-                  developed, reviewed, and refined based on what children actually say when they get
-                  these questions wrong.
+                  in Melbourne and checked for accuracy, year level and fit with the Australian Curriculum before a question reaches a child.
                 </p>
               </div>
             </div>
@@ -157,14 +152,12 @@ export default function Methodology() {
               </div>
               <div>
                 <p className="cu-body-card mb-4">
-                  After naming the mistake, the coach gives a different question on the same skill. Not the
-                  same question again, a different one. This forces genuine understanding rather than
+                  After naming the mistake, the coach gives a different question on the same skill, never the same question again. This forces genuine understanding rather than
                   answer memorisation.
                 </p>
                 <p className="cu-body-card mb-4">
                   The coach continues with different questions on the same skill until your child gets it
-                  right consistently. "Consistently" means three correct answers in a row, from different
-                  question types. Then it moves on. No wasted time on skills that are already solid. No
+                  right consistently. Then it moves on. No wasted time on skills that are already solid. No
                   skipping skills that are still shaky.
                 </p>
                 <p className="cu-body-card mb-4">
@@ -208,7 +201,7 @@ export default function Methodology() {
                 <p className="cu-body-card mb-4">
                   Parents also have access to a dashboard that shows the same information in more detail:
                   skill-by-skill progress, session history, and upcoming focus areas. You can see every question
-                  your child answered, every mistake, and every explanation the coach gave.
+                  your child answered, their answer, and the right one.
                 </p>
                 <p className="cu-body-card">
                   The reporting is honest because we think parents deserve to know exactly what is happening.
@@ -231,9 +224,9 @@ export default function Methodology() {
             {[
               {
                 title: "We don't teach the full curriculum",
-                body: "ClassUp covers the four NAPLAN domains: Numeracy, Reading, Language Conventions, and Writing. It does not cover Science, History, Geography, or any other subject. It is a NAPLAN preparation tool, not a general tutoring service.",
+                body: "ClassUp covers three of the four NAPLAN domains: Numeracy, Reading and Language Conventions. Writing is on the roadmap. It does not cover Science, History, Geography, or any other subject. It is a NAPLAN preparation tool, not a general tutoring service.",
                 color: "#FAEEDA",
-                textColor: "#B36B0A",
+                textColor: "#8A4B00",
               },
               {
                 title: "We don't do volume practice",
@@ -250,7 +243,7 @@ export default function Methodology() {
               {
                 title: "We don't replace specialist support",
                 body: "If your child has a diagnosed learning difficulty, ClassUp will help but is not sufficient on its own. The coaching is designed for children who are capable but have gaps, not children who need specialist educational support.",
-                color: "#F5F2EC",
+                color: "#FFFFFF",
                 textColor: "#444",
               },
             ].map((item) => (
@@ -264,7 +257,7 @@ export default function Methodology() {
           {/* ACARA alignment */}
           <div className="cu-card-large" style={{ padding: "40px", marginBottom: 48 }}>
             <div className="cu-eyebrow mb-4">CONTENT QUALITY</div>
-            <h2 className="cu-h2-card mb-4">ACARA-aligned. Developed in Melbourne. Reviewed by Australian educators.</h2>
+            <h2 className="cu-h2-card mb-4">ACARA-aligned. Developed in Melbourne. Checked before your child sees it.</h2>
             <p className="cu-body-card mb-6">
               Every question in our bank is mapped to an ACARA code, the Australian Curriculum framework
               that NAPLAN itself is built on. This means we can tell you not just that a question is "Year 5
@@ -274,7 +267,7 @@ export default function Methodology() {
               {[
                 { title: "ACARA code mapping", body: "Every question is mapped to an ACARA code. No generic year-level filler. No questions that test skills outside the NAPLAN framework." },
                 { title: "Australian content", body: "All passages, contexts, and names are Australian. No imported US or UK content. No questions that reference non-Australian contexts or currency." },
-                { title: "Common mistake research", body: "Every question's common mistake explanation is based on analysis of how Australian children actually answer that question type. Not guesswork. Not generic advice." },
+                { title: "Common mistakes explained", body: "Every question's explanation names the slip behind the tempting wrong answers, written for that question. Not generic advice." },
                 { title: "Internal review process", body: "All content undergoes strict internal review before publication. Questions that don't meet our standards don't ship. We would rather have fewer questions than wrong ones." },
               ].map((item) => (
                 <div key={item.title} style={{ background: "#F5F2EC", borderRadius: 14, padding: "20px 24px" }}>
