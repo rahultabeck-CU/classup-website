@@ -241,7 +241,7 @@ export default function Roadmap() {
         <div className="container" style={{ maxWidth: 1120 }}>
           <div className="roadmap-top-grid">
             {/* Commitment panel */}
-            <div style={{ background: "#1A1A1A", borderRadius: 24, padding: "44px 44px", display: "flex", flexDirection: "column" }}>
+            <div style={{ background: "#1A1A1A", borderRadius: 24, padding: "clamp(28px, 7vw, 44px) clamp(22px, 7vw, 44px)", display: "flex", flexDirection: "column" }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#B5AFF0", textTransform: "uppercase", letterSpacing: 2, marginBottom: 20 }}>
                 OUR COMMITMENT
               </div>
@@ -395,7 +395,7 @@ export default function Roadmap() {
           align-items: stretch;
         }
         @media (max-width: 860px) {
-          .roadmap-top-grid { grid-template-columns: 1fr; }
+          .roadmap-top-grid { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 900px) {
           .roadmap-card-grid { grid-template-columns: 1fr 1fr; }
