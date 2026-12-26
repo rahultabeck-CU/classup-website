@@ -1,4 +1,4 @@
-import { FEEDBACK_URL } from "@/components/ClassUpUI";
+import { FEEDBACK_URL, feedbackMessage } from "@/components/ClassUpUI";
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
@@ -28,7 +28,7 @@ export function Contact() {
         body: JSON.stringify({
           kind: form.subject === "bug" ? "problem" : form.subject === "feedback" ? "feedback" : "question",
           channel: "text",
-          message: `Contact form${form.subject ? ` (${form.subject})` : ""} from ${form.name.trim()}\n\n${form.message.trim()}`,
+          message: feedbackMessage(`Contact form${form.subject ? ` (${form.subject})` : ""} from ${form.name.trim()}: ${form.message.trim()}`),
           contactEmail: form.email.trim(),
           page: "/contact",
         }),
