@@ -89,9 +89,9 @@ export default function CoachLuna() {
               <div style={{ background: "#EEEDFE", borderRadius: 16, padding: "24px", marginBottom: 24 }}>
                 <div className="cu-eyebrow mb-3" style={{ color: "#534AB7" }}>THE LEAN-FORWARD MOMENT</div>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.7, marginBottom: 12 }}>
-                  Luna is designed around a specific moment we observed in our beta testing. A child would get
-                  a question wrong, see the correct answer, and move on, without understanding why they
-                  got it wrong. Two questions later, they'd get the same type of question wrong again.
+                  Luna is designed around a specific moment. A child gets a question wrong, sees the correct
+                  answer, and moves on without understanding why they got it wrong. Two questions later,
+                  they get the same type of question wrong again.
                 </p>
                 <p style={{ fontSize: 14, color: "#26215C", lineHeight: 1.7, marginBottom: 12 }}>
                   The lean-forward moment is when a child reads Luna's mistake explanation and says "oh, I see."

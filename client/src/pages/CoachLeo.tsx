@@ -91,10 +91,9 @@ export default function CoachLeo() {
               <div style={{ background: "#EAF3DE", borderRadius: 16, padding: "24px", marginBottom: 24 }}>
                 <div className="cu-eyebrow mb-3" style={{ color: "#4A7515" }}>LEO'S COACHING PHILOSOPHY</div>
                 <p style={{ fontSize: 14, color: "#2A3A1A", lineHeight: 1.7, marginBottom: 12 }}>
-                  Leo is built around a different observation from our beta testing. Some children,
-                  particularly children who are confident and fast-moving, found Luna's detailed
-                  explanations frustrating. They wanted to know the mistake and move on. They learned by doing,
-                  not by reading.
+                  Leo is built around a different idea. Some children, particularly children who are confident
+                  and fast-moving, find detailed explanations frustrating. They want to know the mistake
+                  and move on. They learn by doing, not by reading.
                 </p>
                 <p style={{ fontSize: 14, color: "#2A3A1A", lineHeight: 1.7, marginBottom: 12 }}>
                   Leo's lean-forward moment is different from Luna's. It's not "oh, I see." It's "okay, let
