@@ -503,6 +503,59 @@ export default function NaplanPracticeTests() {
           </div>
         </section>
         <section
+          style={{
+            background: "#EEEDFE",
+            padding: "clamp(34px, 6.4cqi, 92px) clamp(20px, 5cqi, 70px)",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: "1140px",
+              margin: "0 auto",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "clamp(36px, 5cqi, 72px)",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ flex: "1 1 330px", minWidth: "0" }}>
+              <h2
+                style={{
+                  margin: "0 0 16px",
+                  fontSize: "clamp(30px, 3.6cqi, 46px)",
+                  lineHeight: "1.08",
+                  letterSpacing: "-0.03em",
+                  fontWeight: "800",
+                }}
+              >
+                <span className="ln">You get the truth,</span>{" "}
+                <span className="ln">in plain English.</span>
+              </h2>
+              <p
+                style={{
+                  margin: "0 0 18px",
+                  fontSize: "18px",
+                  color: "#444444",
+                }}
+              >
+                The result is on your screen as soon as they hand the test in,
+                and in your inbox too. Where they were strong, where marks
+                slipped away, how they used the time, and what to work on next.
+              </p>
+              <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
+                <strong style={{ color: "#1A1A1A" }}>
+                  Your child never sees a level.
+                </strong>{" "}
+                They see what they got right in each area and what to practise
+                next. The level is for you.
+              </p>
+            </div>
+            <div style={{ flex: "1.1 1 340px", minWidth: "0" }}>
+              <SampleResult />
+            </div>
+          </div>
+        </section>
+        <section
           id="look"
           style={{
             background: "#1A1A1A",
@@ -1212,59 +1265,6 @@ export default function NaplanPracticeTests() {
                   </article>
                 </React.Fragment>
               ))}
-            </div>
-          </div>
-        </section>
-        <section
-          style={{
-            background: "#EEEDFE",
-            padding: "clamp(34px, 6.4cqi, 92px) clamp(20px, 5cqi, 70px)",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "1140px",
-              margin: "0 auto",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "clamp(36px, 5cqi, 72px)",
-              alignItems: "center",
-            }}
-          >
-            <div style={{ flex: "1 1 330px", minWidth: "0" }}>
-              <h2
-                style={{
-                  margin: "0 0 16px",
-                  fontSize: "clamp(30px, 3.6cqi, 46px)",
-                  lineHeight: "1.08",
-                  letterSpacing: "-0.03em",
-                  fontWeight: "800",
-                }}
-              >
-                <span className="ln">Then you get the truth,</span>{" "}
-                <span className="ln">in plain English.</span>
-              </h2>
-              <p
-                style={{
-                  margin: "0 0 18px",
-                  fontSize: "18px",
-                  color: "#444444",
-                }}
-              >
-                The result is on your screen as soon as they hand the test in,
-                and in your inbox too. Where they were strong, where marks
-                slipped away, how they used the time, and what to work on next.
-              </p>
-              <p style={{ margin: "0", fontSize: "18px", color: "#444444" }}>
-                <strong style={{ color: "#1A1A1A" }}>
-                  Your child never sees a level.
-                </strong>{" "}
-                They see what they got right in each area and what to practise
-                next. The level is for you.
-              </p>
-            </div>
-            <div style={{ flex: "1.1 1 340px", minWidth: "0" }}>
-              <SampleResult />
             </div>
           </div>
         </section>
